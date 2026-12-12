@@ -19,8 +19,11 @@
 #people .rank{display:grid;grid-template-columns:1fr auto auto;gap:8px;text-align:right;align-items:center;padding:8px 4px;width:100%;font-size:14px}
 .rank span:first-child{text-align:left}.rank i{display:block;height:5px;background:#34705d;border-radius:4px}
 #people a{text-decoration:underline;padding:0;font-size:13px}
+header nav{margin-left:auto}#reserve{white-space:nowrap;background:#ffda99;color:#183f35;font-weight:700}#reserve:hover,#reserve:focus-visible{background:#fff0cf}
+@media(max-width:900px){header small{display:none}}
+@media(max-width:540px){header{display:grid;grid-template-columns:1fr auto;gap:0;height:auto;padding-top:7px}#reserve{grid-area:1/2;font-size:14px;padding:10px}header nav{grid-column:1/-1;width:100%}header nav button{flex:1;padding:9px}main{min-height:calc(100dvh - 92px)}}
 </style>
-<header><div><strong>◇ 雲端上的Tayal</strong> <small>宜蘭・大同鄉十村導覽</small></div><nav><button onclick="show(-1)">全鄉總覽</button><button onclick="show(-1);search.focus();search.scrollIntoView({block:'start'})">探索十村</button></nav></header>
+<header><div><strong>◇ 雲端上的Tayal</strong> <small>宜蘭・大同鄉十村導覽</small></div><nav><button onclick="show(-1)">全鄉總覽</button><button onclick="show(-1);search.focus();search.scrollIntoView({block:'start'})">探索十村</button></nav><a id="reserve" href="https://suyang6869.github.io/atayal/" target="_blank" rel="noopener noreferrer">線上預約導覽 ↗</a></header>
 <main><aside><div id="hero"></div><div id="info"></div><div id="people"></div>
 <div class="row"><h3>十村探索</h3><a id="weather" target="_blank" rel="noopener" href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=10002110">大同鄉天氣 ↗</a></div>
 <input type="search" placeholder="搜尋村名或景點，例如 翠峰湖" id="search" aria-label="搜尋村名或景點" oninput="render()"><div id="list"></div>
