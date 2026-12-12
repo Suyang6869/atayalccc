@@ -22,14 +22,14 @@
 header nav{margin-left:auto}#reserve{white-space:nowrap;background:#ffda99;color:#183f35;font-weight:700}#reserve:hover,#reserve:focus-visible{background:#fff0cf}
 @media(max-width:900px){header small{display:none}}
 @media(max-width:540px){header{display:grid;grid-template-columns:1fr auto;gap:0;height:auto;padding-top:7px}#reserve{grid-area:1/2;font-size:14px;padding:10px}header nav{grid-column:1/-1;width:100%}header nav button{flex:1;padding:9px}main{min-height:calc(100dvh - 92px)}}
-</style>
+#tools #outside{grid-column:1/-1;background:#183f35;color:white;font-size:14px;padding:9px}#outside[hidden]{display:none}</style>
 <header><div><strong>◇ 雲端上的Tayal</strong> <small>宜蘭・大同鄉十村導覽</small></div><nav><button onclick="show(-1)">全鄉總覽</button><button onclick="show(-1);search.focus();search.scrollIntoView({block:'start'})">探索十村</button></nav><a id="reserve" href="https://suyang6869.github.io/atayal/" target="_blank" rel="noopener noreferrer">線上預約導覽 ↗</a></header>
 <main><aside><div id="hero"></div><div id="info"></div><div id="people"></div>
 <div class="row"><h3>十村探索</h3><a id="weather" target="_blank" rel="noopener" href="https://www.cwa.gov.tw/V8/C/W/Town/Town.html?TID=10002110">大同鄉天氣 ↗</a></div>
 <input type="search" placeholder="搜尋村名或景點，例如 翠峰湖" id="search" aria-label="搜尋村名或景點" oninput="render()"><div id="list"></div>
 <details><summary>資料來源與旅行提醒</summary>景點依大同鄉公所《隱山旅人》圖面分區導讀，包含周邊景點，村界、開放情形與交通請以主管機關公告為準。原圖為舊版，請勿依舊班表或 QR 碼安排行程。<br>
 <a href="https://tthhr.e-land.gov.tw/default.aspx" target="_blank">大同鄉戶政事務所（全鄉）</a> · <a href="https://civil.e-land.gov.tw/cp.aspx?n=8908" target="_blank">縣府人口統計</a><br><a href="https://stats.moe.gov.tw/files/ebook/basic/112/112basic.pdf#page=246" target="_blank">教育部土地面積統計</a> · <a href="https://open-meteo.com/" target="_blank">天氣 Open-Meteo</a>（崙埤附近模式估計，山區各地有差異）</details></aside>
-<article><iframe title="Google 地圖" id="map" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div id="paper" hidden><img id="artwork" alt="大同鄉隱山旅人手繪導覽原圖"><button id="zoom" onclick="magnify()">放大 ＋</button></div><div id="tools"><div id="hint">看不到地圖？按「重試」或另開 Google 地圖。</div><button onclick="retryMap()" id="google">重試</button><button onclick="mode(true)" id="draw">手繪原圖</button><a class="go" id="openMap" target="_blank" rel="noopener">另開 Google 地圖 ↗</a></div></article></main>
+<article><iframe title="Google 地圖" id="map" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div id="paper" hidden><img id="artwork" alt="大同鄉隱山旅人手繪導覽原圖"><button id="zoom" onclick="magnify()">放大 ＋</button></div><div id="tools"><a id="outside" hidden>用手機瀏覽器開啟導覽 ↗</a><div id="hint">看不到地圖？按「重試」或另開 Google 地圖。</div><button onclick="retryMap()" id="google">重試</button><button onclick="mode(true)" id="draw">手繪原圖</button><a class="go" id="openMap" target="_blank" rel="noopener">另開 Google 地圖 ↗</a></div></article></main>
 <script>
 const data=[
 ['崙埤','泰雅文化','從鄉公所所在的崙埤出發，在泰雅生活館認識部落的織作與生活，再沿九寮溪看溪谷林相。','泰雅生活館|九寮溪生態教育步道|泰雅大橋'],
@@ -44,6 +44,18 @@ const data=[
 ['南山','高山菜園','南山部落又名埤亞南。往思源埡口方向，沿途能看到高冷蔬菜田與山林交錯的景觀。','埤亞南菜區|南山神木|思源埡口']
 ]
 let current=-1
+const inLine=/\bLine\//i.test(navigator.userAgent)
+const external=document.getElementById('outside')
+function lineURL(url){
+ const u=new URL(url)
+ u.searchParams.set('openExternalBrowser','1')
+ return u.href
+}
+if(inLine){
+ external.hidden=false
+ external.href=lineURL(location.href)
+ document.getElementById('reserve').href=lineURL(document.getElementById('reserve').href)
+}
 let paperMode=false, mapUrl='', pending, targetName=''
 function mode(p){
  paperMode=p
@@ -51,6 +63,7 @@ function mode(p){
  google.className=p?'':'active';draw.className=p?'active':''
  google.textContent=p?'Google 地圖':'重試'
  hint.textContent=p?'另開 Google 地圖查看「'+targetName+'」':'看不到地圖？按「重試」或另開 Google 地圖。'
+ if(inLine&&!p)hint.textContent='地圖空白？請用手機瀏覽器開啟，或另開地圖。'
  if(p)clearTimeout(pending)
 }
 window.addEventListener('online',()=>{if(!paperMode&&mapUrl)retryMap()})
@@ -72,6 +85,13 @@ function locate(q,z){
  targetName=q||'大同鄉'
  const value=encodeURIComponent(pins[q]||('宜蘭縣大同鄉 '+q).trim())
  openMap.href='https://www.google.com/maps/search/?api=1&query='+value
+ if(inLine){
+ openMap.href=lineURL(openMap.href)
+ openMap.target='_self'
+ const u=new URL(location.href)
+ u.searchParams.set('spot',q)
+ external.href=lineURL(u.href)
+ }
  mapUrl='https://www.google.com/maps?q='+value+'&hl=zh-TW&z='+z+'&output=embed'
  clearTimeout(pending);mode(paperMode)
  if(!paperMode)pending=setTimeout(retryMap,280)
@@ -112,6 +132,14 @@ const art='data:image/webp;base64,'+'UklGRjQLBwBXRUJQVlA4WAoAAAAgAAAA/gcAngUASUN
 document.getElementById('artwork').src=art;
 document.documentElement.style.setProperty('--art','url('+art+')');
 show(-1)
+const requested=new URL(location.href).searchParams.get('spot')
+if(requested){
+ for(const [i,[n,,,places]] of data.entries()){
+ if(requested===n+'村'){show(i);break}
+ const idx=places.split('|').findIndex(x=>requested===x||requested===n+'村 '+x)
+ if(idx>=0){show(i);document.getElementById('spots').children[idx].click();break}
+ }
+}
 async function forecast(){try{let {current:c}=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude=24.677&longitude=121.605&current=temperature_2m,weather_code&timezone=Asia%2FTaipei')).json();let w=c.weather_code;weather.textContent='崙埤 '+Math.round(c.temperature_2m)+'°C '+(w===0?'晴':w<=3?'多雲':w<=48?'霧':w>=95?'雷雨':w>=71&&w<=77?'雪':'雨')+' '+c.time.slice(11)+' ↗'}catch{weather.textContent='大同鄉天氣預報 ↗'}}
 forecast();setInterval(forecast,900000)
 </script></html>
