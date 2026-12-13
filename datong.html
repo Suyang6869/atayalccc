@@ -78,6 +78,9 @@
   #detail p{margin:0;color:#e6e1d2;font-size:13.5px;line-height:1.65}
   #detail .meta{margin-top:8px;display:grid;gap:4px;font-size:12.5px;color:var(--ink-dim);line-height:1.5}
   #detail .meta b{color:var(--ink)}
+  #detail .d-status{margin-top:10px;background:rgba(217,164,65,.14);border:1px solid rgba(217,164,65,.55);border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.65;color:#f3e3bd}
+  #detail .d-status[hidden]{display:none}
+  #detail .d-status a{color:#f0c877;font-weight:800}
   .d-nav{display:flex;gap:8px;margin-top:10px}
   .d-nav button,.d-nav a{flex:1;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-weight:700;font-size:13.5px;padding:10px 6px;min-height:44px;text-align:center;text-decoration:none;display:grid;place-items:center}
   .fulltext-btn{display:none}
@@ -204,6 +207,7 @@
     #detail h3{font-size:20px}
     #detail p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.65}
     #detail .meta{display:none;font-size:13.5px}
+    #detail .d-status{font-size:13.5px;padding:10px 12px}
     /* 「看全文」：點了就地展開完整敘述 + 詳細資訊（地址/開放/看點），
        面板長高並可上下滑讀，上一站/導航/下一站固定在底部不被捲走 */
     .fulltext-btn{display:block;width:100%;margin-top:12px;min-height:50px;border-radius:12px;border:1px solid rgba(217,164,65,.65);background:rgba(217,164,65,.14);color:#f0c877;font-size:16px;font-weight:800;letter-spacing:.08em}
@@ -286,6 +290,7 @@
     <div class="d-tag" id="dTag">歡迎來到大同鄉 · Google 地圖版</div>
     <h3 id="dTitle">宜蘭西南的山地鄉，泰雅族的家</h3>
     <p id="dDesc">大同鄉位於宜蘭縣西南部，面積約 657 平方公里，蘭陽溪貫穿全境，太平山、明池、棲蘭都在這裡。全鄉人口約 6,041 人（2026 年 5 月底），原住民約占 85%、以泰雅族為主，客家約占 9%、主要聚居松羅村玉蘭社區，其餘漢人約占 6%。這一版底圖直接用 Google 地圖：地形圖層看得到山的立體陰影，衛星圖層看得到真實山林。現在有 26 個景點，十個村也都有介紹：點地圖上橘色的村名，或切到「十個村」分頁；人口與族群比例點上方「人口族群」。從清單挑一站，或按「自動導覽」跟著走一圈。手機直式時，下方只留一小條介紹，地圖不會被蓋住；要選景點，點「展開清單」，清單會佔滿畫面，一列一個大按鈕，上下滑就好。</p>
+    <div class="d-status" id="dStatus" hidden></div>
     <div class="meta" id="dMeta"><div><b>人口：</b>6,041 人 · 2,098 戶（2026 年 5 月底戶籍統計）</div><div><b>族群：</b>原住民 85.0%（泰雅族為主）· 客家約 8.6% · 其他漢人約 6.4%</div></div>
     <button id="btnFullText" class="fulltext-btn" type="button" aria-expanded="false" aria-controls="dDesc dMeta">看全文 ▼</button>
     <div class="d-nav">
@@ -435,7 +440,8 @@ var SPOTS=[
   meta:[['泉質','弱鹼性碳酸氫鈉泉'],['看點','泡湯、溫泉煮蛋、多望溪']]},
  {id:'taiping',n:11,name:'太平山國家森林遊樂區',cat:'nature',tag:'高山森林 · 太平村',lat:24.55769,lng:121.49925,
   desc:'昔日台灣三大林場之一，海拔約 2,000 公尺。必訪翠峰湖——全台最大的高山湖泊，還有蹦蹦車、太平山莊、檜木原始林步道，一趟把高山森林收齊。切到衛星圖層，可以直接看到翠峰湖的湖面。',
-  meta:[['海拔','約 2,000 公尺'],['看點','翠峰湖、蹦蹦車、太平山莊、雲海']]},
+  meta:[['海拔','約 2,000 公尺'],['看點','翠峰湖、蹦蹦車、太平山莊、雲海']],
+  status:'⚠ 狀態註記（2026-12-08 林業及自然保育署宜蘭分署官方公告）：蹦蹦車只局部行駛到 1 公里處原車折返、見晴懷古步道只開放到 750 公尺、茂興懷舊步道暫停開放，公告未載明恢復日期。出發前請再查最新公告：'},
  {id:'siji',n:12,name:'四季部落',cat:'culture',tag:'泰雅部落 · 四季村',lat:24.48847,lng:121.42547,
   desc:'台7甲線沿線的泰雅部落（Skikun），海拔約 800 公尺，周邊是高冷蔬菜與溫帶水果產區，附近有神代池與四季林道。',
   meta:[['海拔','約 800 公尺'],['看點','高冷蔬菜、神代池、四季林道']]},
@@ -468,10 +474,12 @@ var SPOTS=[
   meta:[['海拔','約 1,840 公尺'],['步道','環湖步道約 3.95 公里'],['看點','湖面倒影、山毛櫸、雲霧']]},
  {id:'jianqing',name:'見晴懷古步道',cat:'nature',tag:'鐵道步道 · 太平村',lat:24.49352,lng:121.53612,
   desc:'太平山最受歡迎的步道，沿舊森林鐵路路基而行，吊橋、鐵軌與苔蘚包覆的枕木一路相伴。步道全長約 0.9 公里平緩好走，天晴時可遠眺蘭陽平原與龜山島，起霧時則像走進雲端。',
-  meta:[['步道','全長約 0.9 公里'],['看點','舊鐵道、吊橋、雲海與蘭陽平原遠景']]},
+  meta:[['步道','全長約 0.9 公里'],['看點','舊鐵道、吊橋、雲海與蘭陽平原遠景']],
+  status:'⚠ 狀態註記（2026-12-08 林業及自然保育署宜蘭分署官方公告）：見晴懷古步道目前只局部開放到 750 公尺（全長約 0.9 公里），走到開放終點請原路折返；公告未載明恢復日期。出發前請再查最新公告：'},
  {id:'bengbeng',name:'太平山莊 · 蹦蹦車',cat:'culture',tag:'山莊與小火車 · 太平村',lat:24.49285,lng:121.53503,
   desc:'海拔約 2,000 公尺的太平山莊是園區中心，紅葉階梯、中央階梯兩旁楓紅是招牌畫面。蹦蹦車是昔日運材小火車改成的觀光列車，從太平山站開往茂興站，穿梭在檜木林與雲霧之間，班次有限建議提早排隊。',
-  meta:[['海拔','約 2,000 公尺'],['看點','蹦蹦車、紅葉階梯、雲海日出']]},
+  meta:[['海拔','約 2,000 公尺'],['看點','蹦蹦車、紅葉階梯、雲海日出']],
+  status:'⚠ 狀態註記（2026-12-08 林業及自然保育署宜蘭分署官方公告）：蹦蹦車目前只局部行駛到 1 公里處原車折返，無法抵達茂興站，茂興懷舊步道暫停開放；公告未載明恢復日期。出發前請再查最新公告：'},
  {id:'liumaian',name:'留茂安 · 嘉蘭蔬菜區',cat:'culture',tag:'高冷蔬菜 · 茂安村',lat:24.53254,lng:121.45209,
   desc:'茂安村的留茂安（Lumoan）與加蘭灣（Kinuran）聚落在台7甲線下方，海拔約 600 公尺。嘉蘭蔬菜專業區夏秋一片翠綠，高麗菜田順著山坡鋪開，是後山高冷蔬菜的代表風景。',
   meta:[['海拔','約 600 公尺'],['特產','高冷蔬菜'],['聚落','留茂安、加蘭灣']]},
@@ -568,7 +576,8 @@ var SPOT_EN={
   meta:[['Spring type','Mildly alkaline sodium bicarbonate spring'],['Highlights','Bathing, hot-spring eggs, Duowang Creek']]},
  taiping:{name:'Taipingshan National Forest Recreation Area 太平山國家森林遊樂區',tag:'High-mountain forest · Taiping Village',
   desc:'Once one of Taiwan’s three great logging areas, at about 2,000 m. Don’t miss Cuifeng Lake, Taiwan’s largest high-mountain lake, plus the Bong Bong Train, Taipingshan Villa and the old-growth cypress trail — a whole high-mountain forest in one trip. Switch to the satellite layer and you can see Cuifeng Lake itself.',
-  meta:[['Elevation','About 2,000 m'],['Highlights','Cuifeng Lake, Bong Bong Train, Taipingshan Villa, sea of clouds']]},
+  meta:[['Elevation','About 2,000 m'],['Highlights','Cuifeng Lake, Bong Bong Train, Taipingshan Villa, sea of clouds']],
+  status:'⚠ Status note (official notice from the Yilan Branch, Forestry and Nature Conservation Agency, 8 Dec 2026): the Bong Bong Train runs only part-way and turns back at the 1 km mark, the Jianqing Historic Trail is open only to 750 m, and the Maoxing Historic Trail is temporarily closed. The notice gives no reopening date — please check the latest official notice before you go: '},
  siji:{name:'Siji Tribe 四季部落',tag:'Tayal tribe · Siji Village',
   desc:'A Tayal tribe (Skikun) along Provincial Highway 7A at about 800 m, surrounded by highland-vegetable and temperate-fruit farms, with Shendai Pond and the Siji Forest Road nearby.',
   meta:[['Elevation','About 800 m'],['Highlights','Highland vegetables, Shendai Pond, Siji Forest Road']]},
@@ -601,10 +610,12 @@ var SPOT_EN={
   meta:[['Elevation','About 1,840 m'],['Trail','Lakeside loop about 3.95 km'],['Highlights','Lake reflections, Taiwan beech, mist']]},
  jianqing:{name:'Jianqing Historic Trail 見晴懷古步道',tag:'Railway trail · Taiping Village',
   desc:'Taipingshan’s most popular trail, following the old forest-railway bed, with a suspension bridge, rails and moss-covered sleepers along the way. The roughly 0.9 km path is gentle and easy; on clear days you can see the Lanyang Plain and Turtle Island, and in mist it feels like walking through clouds.',
-  meta:[['Trail','About 0.9 km'],['Highlights','Old railway, suspension bridge, sea of clouds and views over the Lanyang Plain']]},
+  meta:[['Trail','About 0.9 km'],['Highlights','Old railway, suspension bridge, sea of clouds and views over the Lanyang Plain']],
+  status:'⚠ Status note (official notice from the Yilan Branch, Forestry and Nature Conservation Agency, 8 Dec 2026): the Jianqing Historic Trail is currently open only to 750 m (full length about 0.9 km); please turn back at the end of the open section. The notice gives no reopening date — please check the latest official notice before you go: '},
  bengbeng:{name:'Taipingshan Villa · Bong Bong Train 太平山莊 · 蹦蹦車',tag:'Villa & little train · Taiping Village',
   desc:'Taipingshan Villa, at about 2,000 m, is the center of the recreation area; the maples along the Red Leaf Stairs and Central Stairs are its signature scene. The Bong Bong Train, a former timber train turned sightseeing ride, runs from Taipingshan Station to Maoxing Station through cypress forest and mist — services are limited, so queue early.',
-  meta:[['Elevation','About 2,000 m'],['Highlights','Bong Bong Train, Red Leaf Stairs, sunrise over a sea of clouds']]},
+  meta:[['Elevation','About 2,000 m'],['Highlights','Bong Bong Train, Red Leaf Stairs, sunrise over a sea of clouds']],
+  status:'⚠ Status note (official notice from the Yilan Branch, Forestry and Nature Conservation Agency, 8 Dec 2026): the Bong Bong Train currently runs only part-way and turns back at the 1 km mark, so it cannot reach Maoxing Station, and the Maoxing Historic Trail is temporarily closed. The notice gives no reopening date — please check the latest official notice before you go: '},
  liumaian:{name:'Liumaoan · Jialan Vegetable Area 留茂安 · 嘉蘭蔬菜區',tag:'Highland vegetables · Maoan Village',
   desc:'The Liumaoan and Jialanwan (Kinuran) settlements of Maoan Village lie below Provincial Highway 7A at about 600 m. In summer and autumn the Jialan vegetable zone is a sweep of green, cabbage fields spread down the slopes — the signature landscape of the back-range highland vegetables.',
   meta:[['Elevation','About 600 m'],['Specialty','Highland vegetables'],['Settlements','Liumaoan, Jialanwan']]},
@@ -722,6 +733,7 @@ function metaHTML(meta){
 function renderWelcome(){
   var w = lang==='en' ? WELCOME_EN : WELCOME_ZH;
   dTag.textContent=w.tag; dTitle.textContent=w.title; dDesc.textContent=w.desc; dMeta.innerHTML=w.meta;
+  var ds=document.getElementById('dStatus'); if(ds){ ds.innerHTML=''; ds.hidden=true; }
   btnGnav.href='https://www.google.com/maps/search/?api=1&query=24.68058,121.60734';
   btnGnav.textContent = lang==='en' ? 'Google Directions' : 'Google 導航';
 }
@@ -812,7 +824,14 @@ VILLAGES.forEach(function(v){
 /* ---------- 清單 / 詳情 / 飛行 ---------- */
 var listEl=document.getElementById('list');
 var currentId=null, currentIdx=-1;
-var dTag=document.getElementById('dTag'), dTitle=document.getElementById('dTitle'), dDesc=document.getElementById('dDesc'), dMeta=document.getElementById('dMeta'), btnGnav=document.getElementById('btnGnav');
+var dTag=document.getElementById('dTag'), dTitle=document.getElementById('dTitle'), dDesc=document.getElementById('dDesc'), dMeta=document.getElementById('dMeta'), dStatus=document.getElementById('dStatus'), btnGnav=document.getElementById('btnGnav');
+/* 有日期的官方狀態註記（太平山/見晴/蹦蹦車）：文字在資料的 status 欄位，官方連結在此統一附上 */
+function renderStatus(t){
+  if(t && t.status){
+    dStatus.innerHTML=t.status+'<a href="https://tps.forest.gov.tw/TPSWeb/wSite/ct?xItem=7110&amp;ctNode=251&amp;mp=1" target="_blank" rel="noopener">'+(lang==='en'?'Taipingshan official status page (in Chinese)':'太平山官網場域狀態（115.12.8版）')+'</a>';
+    dStatus.hidden=false;
+  } else { dStatus.innerHTML=''; dStatus.hidden=true; }
+}
 var panel=document.getElementById('panel');
 function selectSpot(id, fly, collapseOnMobile){
   var sp=null, idx=-1;
@@ -822,6 +841,7 @@ function selectSpot(id, fly, collapseOnMobile){
   var t=spotText(sp);
   dTag.textContent=(lang==='en'?'Stop '+sp.n+' · ':'第 '+sp.n+' 站 · ')+t.tag;
   dTitle.textContent=t.name; dDesc.textContent=t.desc;
+  renderStatus(t);
   dMeta.innerHTML=metaHTML(t.meta);
   btnGnav.href='https://www.google.com/maps/search/?api=1&query='+(sp.navLat||sp.lat)+','+(sp.navLng||sp.lng);
   btnGnav.textContent=t.navLabel||(lang==='en'?'Google Directions':'Google 導航');
@@ -851,6 +871,7 @@ function selectVillage(id, fly, collapseOnMobile){
   dTag.textContent=(lang==='en'?'10 Villages · ':'十個村 · ')+(idx+1)+' / 10 · '+t.region;
   dTitle.textContent=lang==='en' ? t.name+' ('+t.atayal+')' : t.name+'（'+t.atayal+'）';
   dDesc.textContent=t.desc;
+  renderStatus(null);
   dMeta.innerHTML=metaHTML(t.meta);
   btnGnav.href='https://www.google.com/maps/search/?api=1&query='+v.lat+','+v.lng;
   btnGnav.textContent=lang==='en'?'Google Directions':'Google 導航';
