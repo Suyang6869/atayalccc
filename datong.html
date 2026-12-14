@@ -27,18 +27,32 @@
   .leaflet-control-attribution a{color:#3c4043!important}
   .leaflet-control-zoom{border:0!important;box-shadow:0 2px 10px rgba(0,0,0,.35)!important;border-radius:12px!important;overflow:hidden}
   .leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:44px!important;font-size:20px!important;color:#202124!important;border:0!important}
-  /* Google-style pins */
+  /* 景點圖釘：依分類上色（文化部落紫、山林自然綠、溫泉橘），
+     白色圓圈裡是站號，右上角小徽章是分類圖示，一眼分得出來 */
   .gpin-wrap{background:transparent;border:0}
-  .gpin{position:relative;width:38px;height:48px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
-  .gpin .body{position:absolute;inset:0;background:#ea4335;border:2px solid #fff;border-radius:50% 50% 50% 6px;transform:rotate(-45deg)}
-  .gpin .num{position:absolute;left:0;right:0;top:7px;text-align:center;color:#fff;font-weight:900;font-size:15px}
-  .gpin-wrap.sel .gpin .body{background:#7a130c}
-  .gpin-wrap.sel .gpin{transform:scale(1.18)}
+  .gpin{position:relative;width:40px;height:50px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+  .gpin .body{position:absolute;inset:0;border:2.5px solid #fff;border-radius:50% 50% 50% 6px;transform:rotate(-45deg)}
+  .gpin.cat-culture .body{background:linear-gradient(135deg,#a855f7,#7c3aed)}
+  .gpin.cat-nature .body{background:linear-gradient(135deg,#4ade80,#16a34a)}
+  .gpin.cat-spring .body{background:linear-gradient(135deg,#fb923c,#ea580c)}
+  .gpin .num{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+  .gpin.cat-culture .num{color:#6d28d9}
+  .gpin.cat-nature .num{color:#15803d}
+  .gpin.cat-spring .num{color:#c2410c}
+  .gpin .cat-ico{position:absolute;right:-7px;top:-7px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:grid;place-items:center;font-size:12px;line-height:1}
+  .gpin-wrap.sel .gpin{transform:scale(1.24);animation:pinBounce .55s ease-in-out infinite alternate}
+  .gpin-wrap.sel .gpin .body{border-color:var(--gold);border-width:3.5px}
+  @keyframes pinBounce{from{margin-top:0}to{margin-top:-7px}}
+  @media (prefers-reduced-motion:reduce){.gpin-wrap.sel .gpin{animation:none}.vlab.sel{animation:none}}
   .gpin-wrap.dim{opacity:.25}
-  .vlab{background:#cf4a2e;color:#fff;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.12em;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.4);text-align:center}
+  /* 村標籤：青綠色膠囊＋小房子徽章，跟景點圖釘形狀顏色都不同；
+     標籤置中在村位置上方，小三角指向村的位置 */
   .vlab-wrap{background:transparent;border:0}
-  .vlab{cursor:pointer}
-  .vlab.sel{background:#7a130c;outline:2px solid #fff;transform:scale(1.12)}
+  .vlab{position:relative;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;border:2px solid #fff;border-radius:999px;padding:4px 13px 4px 5px;font-size:13px;font-weight:800;letter-spacing:.1em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45);cursor:pointer;transform:translate(-50%,calc(-100% - 7px))}
+  .vlab .house{width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;line-height:1;flex:none}
+  .vlab::after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:5px solid transparent;border-top:7px solid #0f766e;border-bottom:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+  .vlab.sel{background:linear-gradient(135deg,#0d9488,#115e59);border-color:var(--gold);border-width:3px;transform:translate(-50%,calc(-100% - 7px)) scale(1.16);animation:vlabPulse .8s ease-in-out infinite alternate}
+  @keyframes vlabPulse{from{box-shadow:0 2px 8px rgba(0,0,0,.45)}to{box-shadow:0 0 0 7px rgba(217,164,65,.45),0 2px 8px rgba(0,0,0,.45)}}
   html[lang="en"] .vlab{letter-spacing:.02em}
   html[lang="en"] .titlebox .loc{letter-spacing:.04em}
   html[lang="en"] #detail .d-tag{letter-spacing:.02em}
@@ -97,12 +111,24 @@
   .filters{display:flex;gap:6px;padding:10px 14px 8px;flex-wrap:wrap;flex:none}
   .fbtn{border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;min-height:38px}
   .fbtn.active{background:#f2efe6;color:#14261c;border-color:#f2efe6}
+  /* 分類按鈕前的小圓點，顏色對應地圖圖釘 */
+  .fbtn::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .fbtn[data-f="all"]::before{background:conic-gradient(#7c3aed 0 33%,#16a34a 33% 66%,#ea580c 66% 100%)}
+  .fbtn[data-f="culture"]::before{background:#7c3aed}
+  .fbtn[data-f="nature"]::before{background:#16a34a}
+  .fbtn[data-f="spring"]::before{background:#ea580c}
   #list{overflow-y:auto;padding:2px 10px 12px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;-webkit-overflow-scrolling:touch}
   /* flex:none — 清單項目高度隨字級撐開、由清單捲動，
      不能被 flex 壓扁到文字溢出疊到下一列 */
   .spot{display:flex;flex:none;gap:10px;text-align:left;width:100%;background:rgba(255,255,255,.05);border:1px solid transparent;border-radius:12px;padding:10px;color:var(--ink);align-items:flex-start;min-height:44px}
   .spot.sel{border-color:var(--red2);background:rgba(212,58,47,.16)}
   .spot .num{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none;margin-top:2px}
+  /* 清單站號顏色跟地圖圖釘一致：文化紫、自然綠、溫泉橘、村青綠 */
+  #list .spot[data-cat="culture"] .num{background:#7c3aed}
+  #list .spot[data-cat="nature"] .num{background:#16a34a}
+  #list .spot[data-cat="spring"] .num{background:#ea580c}
+  .spot.village .num{background:#0f766e}
+  .spot.village.sel{border-color:#2dd4bf;background:rgba(20,184,166,.16)}
   .spot .s-main{flex:1;min-width:0}
   .spot .s-name{display:block;font-size:15px;font-weight:700;line-height:1.35}
   .spot .s-desc{display:block;color:var(--ink-dim);font-size:12px;line-height:1.5;margin-top:3px}
@@ -187,12 +213,12 @@
     .titlebox h1{font-size:20px}
     .titlebox p{display:none}
     .titlebox .loc{font-size:10.5px;letter-spacing:.06em}
-    /* tall-button grid: overview + wide tour button, then villages /
-       population / original-map — no ragged wrap, nothing hidden behind
+    /* tall-button grid: overview + wide tour button, then population /
+       original-map / language — no ragged wrap, nothing hidden behind
        the layer switcher */
     .topactions{margin-left:0;margin-top:0;width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:8px}
     html[lang="en"] .tbtn{font-size:12.5px}
-    .tbtn{grid-column:span 3;padding:10px 2px;font-size:13.5px;min-height:50px;text-align:center}
+    .tbtn{grid-column:span 4;padding:10px 2px;font-size:13.5px;min-height:50px;text-align:center}
     #btnOverview{grid-column:span 4}
     #btnTour{grid-column:span 8}
     /* layer switcher: vertical stack on the right edge, below the header,
@@ -437,7 +463,7 @@
 </style>
 </head>
 <body>
-<div id="map" aria-label="Google 地圖底圖：宜蘭縣大同鄉，可拖曳平移、雙指或滾輪縮放，點紅色圖釘看景點介紹"></div>
+<div id="map" aria-label="Google 地圖底圖：宜蘭縣大同鄉，可拖曳平移、雙指或滾輪縮放，點彩色圖釘看景點介紹，點青綠色村名標籤看村莊介紹"></div>
 
 <header>
   <div class="weave"></div>
@@ -445,12 +471,11 @@
     <div class="titlebox">
       <div class="loc" id="locLine">宜蘭縣 · 大同鄉 · 泰雅生活館 · GOOGLE MAPS 底圖</div>
       <h1 id="mainTitle">大同鄉 3D 地圖導覽</h1>
-      <p id="introText">底圖就是 Google 地圖本身：切到「地形」圖層，山會有立體陰影、等高線感的起伏，蘭陽溪、台7線、台7甲線都是真實道路與位置。拖曳平移、滾輪／雙指縮放，點紅色圖釘看 22 個景點，點橘色村名標籤看十個村的介紹，鏡頭就會飛過去。</p>
+      <p id="introText">底圖就是 Google 地圖本身：切到「地形」圖層，山會有立體陰影、等高線感的起伏，蘭陽溪、台7線、台7甲線都是真實道路與位置。拖曳平移、滾輪／雙指縮放，點彩色圖釘看 22 個景點（文化紫、自然綠、溫泉橘），點青綠色村名標籤看十個村的介紹，鏡頭就會飛過去。自動導覽先介紹村、再走該村的景點，一村一村走完。</p>
     </div>
     <div class="topactions">
       <button class="tbtn" id="btnOverview" type="button">⛰ 全鄉總覽</button>
       <button class="tbtn" id="btnTour" type="button">▶ 自動導覽（5秒）</button>
-      <button class="tbtn" id="btnVillages" type="button">🏘 十個村</button>
       <button class="tbtn" id="btnPop" type="button">👥 人口族群</button>
       <button class="tbtn" id="btnMap" type="button">🗺 原圖對照</button>
       <button class="tbtn" id="btnLang" type="button" aria-label="Switch to English">🌐 English</button>
@@ -471,7 +496,7 @@
   <section id="detail" aria-live="polite">
     <div class="d-tag" id="dTag">歡迎來到大同鄉 · Google 地圖版</div>
     <h3 id="dTitle">宜蘭西南的山地鄉，泰雅族的家</h3>
-    <p id="dDesc">大同鄉位於宜蘭縣西南部，面積約 657 平方公里，蘭陽溪貫穿全境，太平山、明池、棲蘭都在這裡。全鄉人口約 6,041 人（2026 年 5 月底），原住民約占 85%、以泰雅族為主，客家約占 9%、主要聚居松羅村玉蘭社區，其餘漢人約占 6%。這一版底圖直接用 Google 地圖：地形圖層看得到山的立體陰影，衛星圖層看得到真實山林。現在有 22 個景點，照村莊順序一村一村走、不跳來跳去，十個村也都有介紹：點地圖上橘色的村名，或切到「十個村」分頁；人口與族群比例點上方「人口族群」。從清單挑一站，或按「自動導覽」跟著走一圈；想先看實景長什麼樣，點介紹卡的「看景點照片」就會連到 Google 地圖看那個地點的照片。手機直式時，下方只留一小條介紹，地圖不會被蓋住；要選景點，點「展開清單」，清單會佔滿畫面，一列一個大按鈕，上下滑就好。</p>
+    <p id="dDesc">大同鄉位於宜蘭縣西南部，面積約 657 平方公里，蘭陽溪貫穿全境，太平山、明池、棲蘭都在這裡。全鄉人口約 6,041 人（2026 年 5 月底），原住民約占 85%、以泰雅族為主，客家約占 9%、主要聚居松羅村玉蘭社區，其餘漢人約占 6%。這一版底圖直接用 Google 地圖：地形圖層看得到山的立體陰影，衛星圖層看得到真實山林。現在有 22 個景點，照村莊順序一村一村走、不跳來跳去，十個村也都有介紹：點地圖上青綠色的村名，或切到「十個村介紹」分頁；人口與族群比例點上方「人口族群」。從清單挑一站，或按「自動導覽」跟著走一圈——自動導覽會先介紹村、再走該村的當地景點，十個村加 22 個景點共 32 站；想先看實景長什麼樣，點介紹卡的「看景點照片」就會連到 Google 地圖看那個地點的照片。手機直式時，下方只留一小條介紹，地圖不會被蓋住；要選景點，點「展開清單」，清單會佔滿畫面，一列一個大按鈕，上下滑就好。</p>
     <div class="d-status" id="dStatus" hidden></div>
     <div class="meta" id="dMeta"><div><b>人口：</b>6,041 人 · 2,098 戶（2026 年 5 月底戶籍統計）</div><div><b>族群：</b>原住民 85.0%（泰雅族為主）· 客家約 8.6% · 其他漢人約 6.4%</div></div>
     <div class="detail-actions">
@@ -836,8 +861,8 @@ var VILLAGE_EN={
 var EN_HTML={
  locLine:'YILAN · DATONG · TAYAL LIVING HALL · GOOGLE MAPS',
  mainTitle:'Datong Township 3D Map Guide',
- introText:'The base map is Google Maps itself: switch to the Terrain layer and the mountains gain shaded relief and contour-like form; the Lanyang River and Provincial Highways 7 and 7A are real roads in their real places. Drag to pan, scroll or pinch to zoom, tap a red pin for 22 sights, or tap an orange village label for introductions to all ten villages — the camera flies there.',
- btnOverview:'⛰ Overview', btnVillages:'🏘 Villages', btnPop:'👥 People', btnMap:'🗺 Hand map',
+ introText:'The base map is Google Maps itself: switch to the Terrain layer and the mountains gain shaded relief and contour-like form; the Lanyang River and Provincial Highways 7 and 7A are real roads in their real places. Drag to pan, scroll or pinch to zoom, tap a colored pin for 22 sights (purple culture, green nature, orange springs), or tap a teal village label for introductions to all ten villages — the camera flies there. The auto tour introduces each village first, then visits its sights, village by village.',
+ btnOverview:'⛰ Overview', btnPop:'👥 People', btnMap:'🗺 Hand map',
  gmCredit:'Base map © Google Maps · Sights at their real coordinates',
  tabSpots:'Sights (22)', tabVillages:'10 Villages',
  fAll:'All', fCulture:'Culture', fNature:'Nature', fSpring:'Springs',
@@ -865,7 +890,7 @@ var EN_HTML={
 };
 var EN_GM={terrain:'Terrain',satellite:'Satellite',hybrid:'Hybrid',roadmap:'Map'};
 var EN_ARIA={
- map:'Google Maps base map of Datong Township, Yilan County. Drag to pan, pinch or scroll to zoom, tap a red pin for a sight introduction.',
+ map:'Google Maps base map of Datong Township, Yilan County. Drag to pan, pinch or scroll to zoom, tap a colored pin for a sight introduction or a teal village label for a village introduction.',
  gmModes:'Google Maps layer', panel:'Guide sights', modeTabs:'Guide mode', spotFilters:'Sight categories',
  mapModal:'Original Datong mountain map for comparison', popModal:'Datong population and ethnic composition',
  mmZoombar:'Original map zoom controls', mmZoomIn:'Zoom in on the original map', mmZoomOut:'Zoom out on the original map',
@@ -876,7 +901,7 @@ var EN_TITLE='Datong Township 3D Map Guide — Yilan County';
 var WELCOME_EN={
  tag:'Welcome to Datong · Google Maps edition',
  title:'A mountain township in southwest Yilan, home of the Tayal',
- desc:'Datong Township lies in southwest Yilan County, covering about 657 km², with the Lanyang River running its length; Taipingshan, Mingchi and Qilan are all here. The population is about 6,041 (end of May 2026): Indigenous people make up about 85%, mostly Tayal; Hakka about 9%, concentrated in the Yulan community of Songluo Village; and other Han about 6%. This edition uses Google Maps as its base: the Terrain layer shows the mountains’ shaded relief, the Satellite layer the real forest. There are 22 sights, ordered village by village so the tour never jumps around, and all ten villages have introductions — tap an orange village name on the map or switch to the “10 Villages” tab; for population and ethnic composition, tap “People” above. Pick a stop from the list, or press “Auto tour” and ride the loop; to see what a place really looks like first, tap “Map photos” on its card to open that place’s photos on Google Maps. On a portrait phone only a slim introduction bar stays at the bottom so the map is never covered; to choose a sight, tap “Open list” and the list fills the screen, one big button per row — just scroll.',
+ desc:'Datong Township lies in southwest Yilan County, covering about 657 km², with the Lanyang River running its length; Taipingshan, Mingchi and Qilan are all here. The population is about 6,041 (end of May 2026): Indigenous people make up about 85%, mostly Tayal; Hakka about 9%, concentrated in the Yulan community of Songluo Village; and other Han about 6%. This edition uses Google Maps as its base: the Terrain layer shows the mountains’ shaded relief, the Satellite layer the real forest. There are 22 sights, ordered village by village so the tour never jumps around, and all ten villages have introductions — tap a teal village name on the map or switch to the “10 Villages” tab; for population and ethnic composition, tap “People” above. Pick a stop from the list, or press “Auto tour” and ride the loop — the tour introduces each village first, then visits that village’s sights, 32 stops in all (10 villages + 22 sights); to see what a place really looks like first, tap “Map photos” on its card to open that place’s photos on Google Maps. On a portrait phone only a slim introduction bar stays at the bottom so the map is never covered; to choose a sight, tap “Open list” and the list fills the screen, one big button per row — just scroll.',
  meta:'<div><b>Population:</b> 6,041 people · 2,098 households (household registration, end of May 2026)</div><div><b>Ethnic composition:</b> Indigenous 85.0% (mostly Tayal) · Hakka about 8.6% · Other Han about 6.4%</div>'
 };
 /* capture the Chinese originals before anything changes them */
@@ -1029,10 +1054,13 @@ document.querySelectorAll('.gm-modes button').forEach(function(mb){
   });
 });
 
-/* ---------- 圖釘與村標籤 ---------- */
+/* ---------- 圖釘與村標籤 ----------
+   景點圖釘依分類上色＋小徽章（文化部落🧶織布、山林自然🌲、溫泉♨️），
+   村標籤是青綠色膠囊＋🏠，兩種標記形狀與顏色都不同，一眼分得出來 */
+var CAT_ICO={culture:'🧶',nature:'🌲',spring:'♨️'};
 function pinIcon(sp, sel){
-  return L.divIcon({className:'gpin-wrap'+(sel?' sel':''), iconSize:[38,48], iconAnchor:[19,46],
-    html:'<div class="gpin"><div class="body"></div><div class="num">'+sp.n+'</div></div>'});
+  return L.divIcon({className:'gpin-wrap'+(sel?' sel':''), iconSize:[40,50], iconAnchor:[20,48],
+    html:'<div class="gpin cat-'+sp.cat+'"><div class="body"></div><div class="num">'+sp.n+'</div><div class="cat-ico" aria-hidden="true">'+CAT_ICO[sp.cat]+'</div></div>'});
 }
 var markers={};
 SPOTS.forEach(function(sp){
@@ -1043,7 +1071,8 @@ SPOTS.forEach(function(sp){
 });
 var villageMarkers={};
 function villageIcon(v,sel){
-  return L.divIcon({className:'vlab-wrap', iconSize:null, html:'<div class="vlab'+(sel?' sel':'')+'">'+(lang==='en'?VILLAGE_EN[v.id].short:v.name)+'</div>'});
+  return L.divIcon({className:'vlab-wrap', iconSize:null,
+    html:'<div class="vlab'+(sel?' sel':'')+'"><span class="house" aria-hidden="true">🏠</span>'+(lang==='en'?VILLAGE_EN[v.id].short:v.name)+'</div>'});
 }
 VILLAGES.forEach(function(v){
   var vm=L.marker([v.lat,v.lng],{icon:villageIcon(v,false), title:villageText(v).name+'介紹', zIndexOffset:500}).addTo(map);
@@ -1071,7 +1100,7 @@ function selectSpot(id, fly, collapseOnMobile){
   var sp=null, idx=-1;
   SPOTS.forEach(function(s,i){ if(s.id===id){sp=s;idx=i;} });
   if(!sp) return;
-  currentId=id; currentIdx=idx; view={type:'spot',id:id};
+  currentId=id; currentIdx=idx; view={type:'spot',id:id}; syncTourIdx('spot',id);
   var t=spotText(sp);
   dTag.textContent=(lang==='en'?'Stop '+sp.n+' · ':'第 '+sp.n+' 站 · ')+t.tag;
   dTitle.textContent=t.name; dDesc.textContent=t.desc;
@@ -1081,6 +1110,8 @@ function selectSpot(id, fly, collapseOnMobile){
   setPhotoLink(sp.q, sp.name);
   document.querySelectorAll('#list .spot').forEach(function(el){ el.classList.toggle('sel', el.dataset.id===id); if(el.dataset.id===id && window.innerWidth>820) el.scrollIntoView({block:'nearest'}); });
   SPOTS.forEach(function(s){ markers[s.id].setIcon(pinIcon(s, s.id===id)); if(s.id===id) markers[s.id].setZIndexOffset(1000); else markers[s.id].setZIndexOffset(0); });
+  /* 同一時間只有一個標記在跳：選景點時村標籤回到一般樣式 */
+  VILLAGES.forEach(function(x){ villageMarkers[x.id].setIcon(villageIcon(x,false)); villageMarkers[x.id].setZIndexOffset(500); });
   if(window.innerWidth<=820 && collapseOnMobile){ setSheet(false); }
   if(fly){
     map.flyTo([sp.lat,sp.lng], Math.max(map.getZoom(),13), {duration:1.4});
@@ -1104,7 +1135,7 @@ function selectVillage(id, fly, collapseOnMobile){
   var v=null, idx=-1;
   VILLAGES.forEach(function(x,i){ if(x.id===id){v=x;idx=i;} });
   if(!v) return;
-  villageIdx=idx; view={type:'village',id:id};
+  villageIdx=idx; view={type:'village',id:id}; syncTourIdx('village',id);
   var t=villageText(v);
   dTag.textContent=(lang==='en'?'10 Villages · ':'十個村 · ')+(idx+1)+' / 10 · '+t.region;
   dTitle.textContent=lang==='en' ? t.name+' ('+t.atayal+')' : t.name+'（'+t.atayal+'）';
@@ -1114,7 +1145,9 @@ function selectVillage(id, fly, collapseOnMobile){
   setBookingLink();
   setPhotoLink('宜蘭縣大同鄉'+v.name, v.name);
   document.querySelectorAll('.spot.village').forEach(function(el){ el.classList.toggle('sel', el.dataset.id===id); if(el.dataset.id===id && window.innerWidth>820) el.scrollIntoView({block:'nearest'}); });
-  VILLAGES.forEach(function(x){ villageMarkers[x.id].setIcon(villageIcon(x, x.id===id)); });
+  VILLAGES.forEach(function(x){ villageMarkers[x.id].setIcon(villageIcon(x, x.id===id)); villageMarkers[x.id].setZIndexOffset(x.id===id?900:500); });
+  /* 同一時間只有一個標記在跳：選村時景點圖釘回到一般樣式 */
+  SPOTS.forEach(function(s){ markers[s.id].setIcon(pinIcon(s,false)); markers[s.id].setZIndexOffset(0); });
   if(window.innerWidth<=820 && collapseOnMobile){ setSheet(false); }
   if(fly){
     map.flyTo([v.lat,v.lng], Math.max(map.getZoom(),12), {duration:1.4});
@@ -1139,41 +1172,76 @@ panel.addEventListener('focusin',function(e){
 });
 document.getElementById('tabSpots').addEventListener('click',function(){ setMode('spots'); });
 document.getElementById('tabVillages').addEventListener('click',function(){ setMode('villages'); if(villageIdx<0) selectVillage(VILLAGES[0].id,true,false); });
-document.getElementById('btnVillages').addEventListener('click',function(){
-  setMode('villages');
-  if(window.innerWidth<=820) setSheet(true,true);
-  if(villageIdx<0) selectVillage(VILLAGES[0].id,true,false); else overview();
-});
-
 document.getElementById('btnPrev').addEventListener('click',function(){
+  /* 自動導覽進行中：上一站／下一站照導覽順序（村→該村景點）走 */
+  if(tourTimer){ stepTour(-1); restartTourTimer(); return; }
   if(mode==='villages'){ var vi=villageIdx<=0?VILLAGES.length-1:villageIdx-1; selectVillage(VILLAGES[vi].id,true,false); return; }
   var i=currentIdx<=0?SPOTS.length-1:currentIdx-1; selectSpot(SPOTS[i].id,true,false);
 });
 document.getElementById('btnNext').addEventListener('click',function(){
+  if(tourTimer){ stepTour(1); restartTourTimer(); return; }
   if(mode==='villages'){ var vi=villageIdx<0?0:(villageIdx+1)%VILLAGES.length; selectVillage(VILLAGES[vi].id,true,false); return; }
   var i=currentIdx<0?0:(currentIdx+1)%SPOTS.length; selectSpot(SPOTS[i].id,true,false);
 });
-document.querySelectorAll('.fbtn').forEach(function(fb){
-  fb.addEventListener('click',function(){
-    document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('active');});
-    fb.classList.add('active');
-    var f=fb.dataset.f;
-    refreshSpotFilter();
-    SPOTS.forEach(function(sp){
-      var show=(f==='all'||sp.cat===f);
-      if(show){ if(!map.hasLayer(markers[sp.id])) markers[sp.id].addTo(map); }
-      else if(map.hasLayer(markers[sp.id])) map.removeLayer(markers[sp.id]);
-    });
+function applySpotFilter(f){
+  document.querySelectorAll('.fbtn').forEach(function(x){ x.classList.toggle('active', x.dataset.f===f); });
+  refreshSpotFilter();
+  SPOTS.forEach(function(sp){
+    var show=(f==='all'||sp.cat===f);
+    if(show){ if(!map.hasLayer(markers[sp.id])) markers[sp.id].addTo(map); }
+    else if(map.hasLayer(markers[sp.id])) map.removeLayer(markers[sp.id]);
   });
+}
+document.querySelectorAll('.fbtn').forEach(function(fb){
+  fb.addEventListener('click',function(){ applySpotFilter(fb.dataset.f); });
 });
-/* 自動導覽 */
-var tourTimer=null, tourBtn=document.getElementById('btnTour');
+/* 自動導覽：先介紹村、再走該村的當地景點，一村一村走完，
+   十個村＋22 個景點共 32 站（茂安村目前沒有景點站，介紹完直接下一村）。
+   每 5 秒一站，循環播放；導覽中按上一站／下一站也照這個順序。 */
+var TOUR=[];
+VILLAGES.forEach(function(v){
+  TOUR.push({type:'village',id:v.id});
+  SPOTS.forEach(function(sp){ if(sp.vil===v.id) TOUR.push({type:'spot',id:sp.id}); });
+});
+var tourTimer=null, tourIdx=-1, tourBtn=document.getElementById('btnTour');
+function tourIndexOf(type,id){
+  if(!TOUR) return -1;
+  for(var i=0;i<TOUR.length;i++){ if(TOUR[i].type===type && TOUR[i].id===id) return i; }
+  return -1;
+}
+/* 手動點清單／標記選站時，導覽位置跟著同步，下一站不會跳回舊位置 */
+function syncTourIdx(type,id){ var i=tourIndexOf(type,id); if(i>=0) tourIdx=i; }
+function appendTourTag(){
+  dTag.textContent += (lang==='en'?' · Auto tour ':' · 自動導覽 ')+(tourIdx+1)+' / '+TOUR.length;
+}
+function showTourStop(i){
+  tourIdx=((i%TOUR.length)+TOUR.length)%TOUR.length;
+  var stop=TOUR[tourIdx];
+  if(stop.type==='village'){ setMode('villages'); selectVillage(stop.id,true,false); }
+  else { setMode('spots'); selectSpot(stop.id,true,false); }
+  appendTourTag();
+}
+function stepTour(dir){ showTourStop(tourIdx+dir); }
+function restartTourTimer(){
+  if(tourTimer) clearInterval(tourTimer);
+  tourTimer=setInterval(function(){ stepTour(1); },5000);
+}
 function stopTour(){ if(tourTimer){clearInterval(tourTimer);tourTimer=null;} tourBtn.classList.remove('active'); tourBtn.textContent=lang==='en'?'▶ Auto tour (5s)':'▶ 自動導覽（5秒）'; }
 tourBtn.addEventListener('click',function(){
   if(tourTimer){ stopTour(); return; }
   tourBtn.classList.add('active'); tourBtn.textContent=lang==='en'?'⏸ Stop tour':'⏸ 停止導覽';
-  setMode('spots'); var i=currentIdx<0?0:currentIdx; selectSpot(SPOTS[i].id,true,false);
-  tourTimer=setInterval(function(){ i=(i+1)%SPOTS.length; selectSpot(SPOTS[i].id,true,false); },5000);
+  /* 先把分類篩選回到「全部」，免得被篩掉的景點在導覽中看不到圖釘 */
+  applySpotFilter('all');
+  /* 從目前所在的村開始：先介紹村，再走該村景點；還沒選站就從崙埤村開始 */
+  var start=0;
+  if(view.type==='village') start=tourIndexOf('village',view.id);
+  else if(view.type==='spot'){
+    var sp=null;
+    SPOTS.forEach(function(s){ if(s.id===view.id) sp=s; });
+    if(sp) start=tourIndexOf('village',sp.vil);
+  }
+  showTourStop(start<0?0:start);
+  restartTourTimer();
 });
 map.on('dragstart',function(){ if(tourTimer) stopTour(); });
 
@@ -1397,12 +1465,13 @@ function applyLang(next){
   });
   VILLAGES.forEach(function(v){
     var vm=villageMarkers[v.id];
-    vm.setIcon(villageIcon(v, VILLAGES[villageIdx]===v));
+    vm.setIcon(villageIcon(v, view.type==='village' && VILLAGES[villageIdx]===v));
     if(vm.options) vm.options.title=villageText(v).name+(lang==='en'?' introduction':'介紹');
   });
   if(view.type==='spot') selectSpot(view.id,false,false);
   else if(view.type==='village') selectVillage(view.id,false,false);
   else renderWelcome();
+  if(tourTimer) appendTourTag();
 }
 document.getElementById('btnLang').addEventListener('click',function(){
   applyLang(lang==='en' ? 'zh' : 'en');
