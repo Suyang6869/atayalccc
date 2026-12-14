@@ -84,8 +84,16 @@
   .d-nav{display:flex;gap:8px;margin-top:10px}
   .d-nav button,.d-nav a{flex:1;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font-weight:700;font-size:13.5px;padding:10px 6px;min-height:44px;text-align:center;text-decoration:none;display:grid;place-items:center}
   .fulltext-btn{display:none}
+  /* 看全文 + 看照片並排一列：手機介紹卡高度不增加，上一站／預約導覽／下一站不會被擠出畫面 */
+  .detail-actions{display:flex;gap:8px;margin-top:12px}
+  .detail-actions .fulltext-btn{flex:1;margin-top:0}
+  .gphoto{flex:1;display:grid;place-items:center;min-height:46px;border-radius:12px;border:1px solid rgba(26,115,232,.65);background:rgba(26,115,232,.16);color:#a8c7fa;font-size:15px;font-weight:800;letter-spacing:.04em;text-decoration:none;text-align:center;padding:6px 4px}
+  .gphoto:active{background:rgba(26,115,232,.32)}
+  /* 景點清單的村名分組標題：一村一村介紹，看得出現在走到哪個村 */
+  .vgroup{flex:none;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.1em;padding:12px 6px 0}
+  #list .vgroup:first-child{padding-top:4px}
   .d-nav .primary{background:var(--red);border-color:var(--red);color:#fff}
-  .d-nav a.gnav{background:#1a73e8;border-color:#1a73e8;color:#fff}
+  .d-nav a.gnav{flex:1.6;background:#1a73e8;border-color:#1a73e8;color:#fff;line-height:1.25}
   .filters{display:flex;gap:6px;padding:10px 14px 8px;flex-wrap:wrap;flex:none}
   .fbtn{border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;min-height:38px}
   .fbtn.active{background:#f2efe6;color:#14261c;border-color:#f2efe6}
@@ -211,9 +219,11 @@
     #detail .meta{display:none;font-size:13.5px}
     #detail .d-status{font-size:13.5px;padding:10px 12px}
     /* 「看全文」：點了就地展開完整敘述 + 詳細資訊（地址/開放/看點），
-       面板長高並可上下滑讀，上一站/導航/下一站固定在底部不被捲走 */
+       面板長高並可上下滑讀，上一站/預約導覽/下一站固定在底部不被捲走 */
     .fulltext-btn{display:block;width:100%;margin-top:12px;min-height:50px;border-radius:12px;border:1px solid rgba(217,164,65,.65);background:rgba(217,164,65,.14);color:#f0c877;font-size:16px;font-weight:800;letter-spacing:.08em}
     .fulltext-btn:active{background:rgba(217,164,65,.3)}
+    .gphoto{min-height:50px;font-size:16px}
+    .vgroup{font-size:15.5px;padding:14px 4px 0}
     #panel.detail-open:not(.open){max-height:78dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
     #panel.detail-open #detail p{display:block;-webkit-line-clamp:unset;overflow:visible}
     #panel.detail-open #detail .meta{display:grid}
@@ -261,7 +271,7 @@
      大電視／大螢幕（1441px 以上），字級與按鈕逐段放大；
      遙控器方向鍵選到的按鈕給金色粗框，看得清楚現在選到哪。 */
   button:focus-visible,a:focus-visible,.leaflet-marker-icon:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
-  .spot:focus-visible,.tbtn:focus-visible,.fbtn:focus-visible,.modeTabs button:focus-visible,.d-nav button:focus-visible,.d-nav a:focus-visible,.fulltext-btn:focus-visible{background:rgba(217,164,65,.32)}
+  .spot:focus-visible,.tbtn:focus-visible,.fbtn:focus-visible,.modeTabs button:focus-visible,.d-nav button:focus-visible,.d-nav a:focus-visible,.fulltext-btn:focus-visible,.gphoto:focus-visible{background:rgba(217,164,65,.32)}
   /* 直式平板：沿用手機版面，字與按鈕再放大一級 */
   @media (min-width:600px) and (max-width:820px) and (orientation:portrait){
     .titlebox h1{font-size:24px}
@@ -278,6 +288,7 @@
     #detail .meta{font-size:15px}
     #detail .d-status{font-size:15px;padding:12px 14px}
     .fulltext-btn{font-size:17px;min-height:54px}
+    .gphoto{font-size:17px;min-height:54px}
     .d-nav button,.d-nav a{font-size:17px;min-height:60px}
     #panel.open .modeTabs{top:60px}
     .modeTabs button{font-size:17.5px;min-height:56px}
@@ -328,6 +339,8 @@
     #detail .d-status{font-size:14px;line-height:1.65;padding:10px 12px}
     .fulltext-btn{display:block;width:100%;margin-top:10px;min-height:46px;border-radius:12px;border:1px solid rgba(217,164,65,.65);background:rgba(217,164,65,.14);color:#f0c877;font-size:15px;font-weight:800;letter-spacing:.08em}
     .fulltext-btn:active{background:rgba(217,164,65,.3)}
+    .detail-actions{margin-top:10px}
+    .vgroup{font-size:13.5px}
     #panel.detail-open #detail{flex:0 1 auto;min-height:0;max-height:60%;overflow-y:auto;overscroll-behavior:contain}
     #panel.detail-open #detail p{display:block;-webkit-line-clamp:unset;overflow:visible}
     #panel.detail-open #detail .meta{display:grid}
@@ -376,6 +389,8 @@
     #detail .meta{font-size:15px}
     #detail .d-status{font-size:15.5px;padding:11px 13px}
     .fulltext-btn{font-size:16px;min-height:50px}
+    .gphoto{font-size:16px;min-height:50px}
+    .vgroup{font-size:15px}
     .d-nav button,.d-nav a{font-size:16.5px;min-height:52px}
     .modeTabs button{font-size:16.5px;min-height:50px}
     .fbtn{font-size:15px;min-height:46px}
@@ -395,6 +410,8 @@
     #detail h3{font-size:21px}
     #detail p{font-size:14.5px}
     .fulltext-btn{min-height:42px;margin-top:8px;font-size:14px}
+    .gphoto{min-height:42px;font-size:14px}
+    .detail-actions{margin-top:8px}
     .d-nav{margin-top:8px}
     .d-nav button,.d-nav a{min-height:44px;font-size:14px}
     .modeTabs{padding-top:8px}
@@ -426,13 +443,13 @@
   <div class="weave"></div>
   <div class="topbar">
     <div class="titlebox">
-      <div class="loc" id="locLine">宜蘭縣 · 大同鄉 · 泰雅族原鄉 · GOOGLE MAPS 底圖</div>
+      <div class="loc" id="locLine">宜蘭縣 · 大同鄉 · 泰雅生活館 · GOOGLE MAPS 底圖</div>
       <h1 id="mainTitle">大同鄉 3D 地圖導覽</h1>
-      <p id="introText">底圖就是 Google 地圖本身：切到「地形」圖層，山會有立體陰影、等高線感的起伏，蘭陽溪、台7線、台7甲線都是真實道路與位置。拖曳平移、滾輪／雙指縮放，點紅色圖釘看 26 個景點，點橘色村名標籤看十個村的介紹，鏡頭就會飛過去。</p>
+      <p id="introText">底圖就是 Google 地圖本身：切到「地形」圖層，山會有立體陰影、等高線感的起伏，蘭陽溪、台7線、台7甲線都是真實道路與位置。拖曳平移、滾輪／雙指縮放，點紅色圖釘看 22 個景點，點橘色村名標籤看十個村的介紹，鏡頭就會飛過去。</p>
     </div>
     <div class="topactions">
       <button class="tbtn" id="btnOverview" type="button">⛰ 全鄉總覽</button>
-      <button class="tbtn" id="btnTour" type="button">▶ 自動導覽（7秒）</button>
+      <button class="tbtn" id="btnTour" type="button">▶ 自動導覽（5秒）</button>
       <button class="tbtn" id="btnVillages" type="button">🏘 十個村</button>
       <button class="tbtn" id="btnPop" type="button">👥 人口族群</button>
       <button class="tbtn" id="btnMap" type="button">🗺 原圖對照</button>
@@ -450,22 +467,25 @@
 <div id="gmCredit">底圖 © Google Maps · 景點位置為真實座標</div>
 
 <aside id="panel" data-mode="spots" aria-label="導覽景點">
-  <button id="sheetHandle" type="button" aria-expanded="false"><span class="lbl" id="handleLbl">景點清單（26）</span><span class="grip" aria-hidden="true"></span><span id="handleTxt">展開清單 ▲</span></button>
+  <button id="sheetHandle" type="button" aria-expanded="false"><span class="lbl" id="handleLbl">景點清單（22）</span><span class="grip" aria-hidden="true"></span><span id="handleTxt">展開清單 ▲</span></button>
   <section id="detail" aria-live="polite">
     <div class="d-tag" id="dTag">歡迎來到大同鄉 · Google 地圖版</div>
     <h3 id="dTitle">宜蘭西南的山地鄉，泰雅族的家</h3>
-    <p id="dDesc">大同鄉位於宜蘭縣西南部，面積約 657 平方公里，蘭陽溪貫穿全境，太平山、明池、棲蘭都在這裡。全鄉人口約 6,041 人（2026 年 5 月底），原住民約占 85%、以泰雅族為主，客家約占 9%、主要聚居松羅村玉蘭社區，其餘漢人約占 6%。這一版底圖直接用 Google 地圖：地形圖層看得到山的立體陰影，衛星圖層看得到真實山林。現在有 26 個景點，十個村也都有介紹：點地圖上橘色的村名，或切到「十個村」分頁；人口與族群比例點上方「人口族群」。從清單挑一站，或按「自動導覽」跟著走一圈。手機直式時，下方只留一小條介紹，地圖不會被蓋住；要選景點，點「展開清單」，清單會佔滿畫面，一列一個大按鈕，上下滑就好。</p>
+    <p id="dDesc">大同鄉位於宜蘭縣西南部，面積約 657 平方公里，蘭陽溪貫穿全境，太平山、明池、棲蘭都在這裡。全鄉人口約 6,041 人（2026 年 5 月底），原住民約占 85%、以泰雅族為主，客家約占 9%、主要聚居松羅村玉蘭社區，其餘漢人約占 6%。這一版底圖直接用 Google 地圖：地形圖層看得到山的立體陰影，衛星圖層看得到真實山林。現在有 22 個景點，照村莊順序一村一村走、不跳來跳去，十個村也都有介紹：點地圖上橘色的村名，或切到「十個村」分頁；人口與族群比例點上方「人口族群」。從清單挑一站，或按「自動導覽」跟著走一圈；想先看實景長什麼樣，點介紹卡的「看景點照片」就會連到 Google 地圖看那個地點的照片。手機直式時，下方只留一小條介紹，地圖不會被蓋住；要選景點，點「展開清單」，清單會佔滿畫面，一列一個大按鈕，上下滑就好。</p>
     <div class="d-status" id="dStatus" hidden></div>
     <div class="meta" id="dMeta"><div><b>人口：</b>6,041 人 · 2,098 戶（2026 年 5 月底戶籍統計）</div><div><b>族群：</b>原住民 85.0%（泰雅族為主）· 客家約 8.6% · 其他漢人約 6.4%</div></div>
-    <button id="btnFullText" class="fulltext-btn" type="button" aria-expanded="false" aria-controls="dDesc dMeta">看全文 ▼</button>
+    <div class="detail-actions">
+      <button id="btnFullText" class="fulltext-btn" type="button" aria-expanded="false" aria-controls="dDesc dMeta">看全文 ▼</button>
+      <a id="btnGphoto" class="gphoto" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%9C%E8%98%AD%E7%B8%A3%E5%A4%A7%E5%90%8C%E9%84%89" target="_blank" rel="noopener" aria-label="在 Google 地圖看大同鄉的照片">📷 看地圖照片</a>
+    </div>
     <div class="d-nav">
       <button id="btnPrev" type="button">← 上一站</button>
-      <a id="btnGnav" class="gnav" href="https://www.google.com/maps/search/?api=1&amp;query=24.68058,121.60734" target="_blank" rel="noopener">Google 導航</a>
+      <a id="btnGnav" class="gnav" href="https://suyang6869.github.io/atayal/" target="_blank" rel="noopener" aria-label="前往泰雅生活館館內線上預約導覽（另開新視窗）">館內線上預約導覽</a>
       <button id="btnNext" class="primary" type="button">下一站 →</button>
     </div>
   </section>
   <div class="modeTabs" id="modeTabs" role="group" aria-label="導覽模式">
-    <button type="button" id="tabSpots" class="active">景點導覽（26）</button>
+    <button type="button" id="tabSpots" class="active">景點導覽（22）</button>
     <button type="button" id="tabVillages">十個村介紹</button>
   </div>
   <div class="filters" id="spotFilters" role="group" aria-label="景點分類">
@@ -476,7 +496,7 @@
   </div>
   <div id="list"></div>
   <div id="villageList"></div>
-  <div class="srcnote" id="srcnote">村落與景點資料整理自 <a href="https://www.datong-travel.tw/attraction_village_list.php" target="_blank" rel="noopener">大同鄉公所「隱山旅人」</a>、<a href="https://travel.yilan.gov.tw/zh-tw/district-fun/10/" target="_blank" rel="noopener">宜蘭勁好玩</a> 與林業保育署公開資訊；26 個景點與十個村標點於 2026-12-14 逐一對照官方地址與地圖查證（芃芃溫泉、棲蘭神木園等管制或野溪地點，導航指向停車場／棲蘭山莊等合法入口）；人口與族群比例見上方「人口族群」（宜蘭縣政府民政處 2026 年 5 月戶籍統計、客委會客家人口調查推估）。出發前請再確認園區開放與路況公告。</div>
+  <div class="srcnote" id="srcnote">村落與景點資料整理自 <a href="https://www.datong-travel.tw/attraction_village_list.php" target="_blank" rel="noopener">大同鄉公所「隱山旅人」</a>、<a href="https://travel.yilan.gov.tw/zh-tw/district-fun/10/" target="_blank" rel="noopener">宜蘭勁好玩</a> 與林業保育署公開資訊；22 個景點與十個村標點對照官方地址與地圖查證（松羅國家步道標步道入口、樂水百年隧道標羅東林鐵隧道口；芃芃溫泉、棲蘭神木園等管制或野溪地點，請依現場公告由合法入口前往）；人口與族群比例見上方「人口族群」（宜蘭縣政府民政處 2026 年 5 月戶籍統計、客委會客家人口調查推估）。出發前請再確認園區開放與路況公告。</div>
 </aside>
 
 <section id="mapModal" hidden role="dialog" aria-modal="true" aria-label="大同鄉親山地圖原圖對照">
@@ -544,12 +564,12 @@ var errBox=document.getElementById('err');
 errBox.addEventListener('click',function(){ errBox.style.display='none'; });
 window.onerror=function(m){ errBox.style.display='block'; errBox.textContent=(lang==='en'?'Something went wrong while loading: ':'畫面載入遇到問題：')+m+(lang==='en'?'\nPlease check your connection and reload (the Google Maps base map needs internet).':'\n請確認網路連線後重新整理（Google 地圖底圖需要網路）。'); };
 
-/* 地圖函式庫載入失敗時（網路不穩）仍讓清單、介紹與導航連結可用：
+/* 地圖函式庫載入失敗時（網路不穩）仍讓清單、介紹與預約導覽連結可用：
    用一個無動作的替身頂替地圖，清單選擇不跟著一起壞掉。 */
 var L=window.L;
 if(!L){
   errBox.style.display='block'; errBox.dataset.fallback='1';
-  errBox.textContent=lang==='en'?'The base map failed to load — please check your connection and reload. The sight list and Google directions below still work. (Tap to close)':'地圖底圖載入失敗，請確認網路後重新整理；下方景點清單與 Google 導航仍可使用。（點此關閉）';
+  errBox.textContent=lang==='en'?'The base map failed to load — please check your connection and reload. The sight list and online tour booking below still work. (Tap to close)':'地圖底圖載入失敗，請確認網路後重新整理；下方景點清單與館內線上預約導覽仍可使用。（點此關閉）';
   L={
     tileLayer:function(){ return {addTo:function(){return this;}}; },
     latLngBounds:function(){ return {}; },
@@ -571,96 +591,86 @@ if(!L){
   };
 }
 
-/* ---------- 景點資料：真實經緯度（2026-12-14 逐站對照官方地址／地圖查證修正） ---------- */
+/* ---------- 景點資料：真實經緯度（2026-12-14 逐站對照官方地址／地圖查證修正）
+   順序照村莊一村一村走（崙埤→松羅→復興→英士→樂水→太平→寒溪→茂安→四季→南山），
+   自動導覽與上一站／下一站都依這個順序，不跳來跳去；vil 是所屬村（清單分組標題用），
+   q 是「看景點照片」連到 Google 地圖該地點照片頁的搜尋字 ---------- */
 var SPOTS=[
- {id:'hall',n:1,name:'泰雅生活館',cat:'culture',tag:'文化館舍 · 崙埤村',lat:24.68058,lng:121.60734,
+ {id:'hall',vil:'lunpi',q:'宜蘭縣大同鄉泰雅生活館',name:'泰雅生活館',cat:'culture',tag:'文化館舍 · 崙埤村',lat:24.68058,lng:121.60734,
   desc:'大同鄉認識泰雅文化的起點。館內有傳統家屋、織布工藝與部落生活常設展，廣場旁就是傳統穀倉，是部落活動與市集的中心。在親山地圖上，它畫在最南端崙埤村旁，是全鄉的門口。',
   meta:[['地址','宜蘭縣大同鄉崙埤村朝陽 60 號'],['開放','週二至週日 08:00–17:00，週一休館'],['電話','03-9802143']]},
- {id:'jiuliao',n:2,name:'九寮溪生態園區',cat:'nature',tag:'溪谷步道 · 崙埤村',lat:24.67276,lng:121.60108,
+ {id:'jiuliao',vil:'lunpi',q:'宜蘭縣大同鄉九寮溪生態園區',name:'九寮溪生態園區',cat:'nature',tag:'溪谷步道 · 崙埤村',lat:24.67276,lng:121.60108,
   desc:'沿九寮溪而建的生態步道，林相原始、溪水清澈，終點是落差約 30 公尺的戈霸瀑布。步道平緩好走，是親子與生態觀察的熱門路線。',
   meta:[['步道','全長約 1.5 公里，來回約 1.5 小時'],['看點','戈霸瀑布、溪流生態、原始林相']]},
- {id:'yulan',n:3,name:'玉蘭茶園',cat:'culture',tag:'茶園景觀 · 松羅村',lat:24.66561,lng:121.59289,
+ {id:'yulan',vil:'songluo-v',q:'宜蘭縣大同鄉玉蘭茶園',name:'玉蘭茶園',cat:'culture',tag:'茶園景觀 · 松羅村',lat:24.66561,lng:121.59289,
   desc:'蘭陽溪畔的梯田茶園，玉蘭地區以高山茶聞名。站在茶園觀景台可以俯瞰蘭陽溪谷與對岸山巒，採茶季能看見茶農在綠浪間工作。',
   meta:[['地址','宜蘭縣大同鄉松羅村鹿場路 1 號'],['特產','玉蘭高山茶'],['看點','梯田茶園、蘭陽溪谷全景']]},
- {id:'songluo',n:4,name:'松羅國家步道',cat:'nature',tag:'溪畔步道 · 松羅村',lat:24.66080,lng:121.57154,
+ {id:'songluo',vil:'songluo-v',q:'宜蘭縣大同鄉松羅國家步道',name:'松羅國家步道',cat:'nature',tag:'溪畔步道 · 松羅村',lat:24.66872,lng:121.56318,
   desc:'沿松羅溪而行的國家步道，溪水清澈、林蔭濃密，沿途有原始闊葉林與溪流生態，是大同鄉中段最親近的一條森林步道。',
-  meta:[['步道','全長約 2 公里'],['看點','松羅溪、原始闊葉林、溪流生態']]},
- {id:'hanxi',n:5,name:'寒溪部落',cat:'culture',tag:'泰雅部落 · 寒溪村',lat:24.60990,lng:121.68753,
-  desc:'大同鄉最靠近平地的泰雅部落之一，以橫跨寒溪的吊橋聞名。部落裡有教會、文化健康站與部落廚房，旁邊就是古魯林道。',
-  meta:[['看點','寒溪吊橋、部落聚落、古魯林道'],['位置','寒溪村']]},
- {id:'qingshui',n:6,name:'清水地熱公園',cat:'spring',tag:'地熱煮食 · 復興村清水溪畔',lat:24.61181,lng:121.63657,
+  meta:[['標記位置','步道入口（停車場後沿產業道路步行約 1.5 公里）'],['步道','全長約 2 公里'],['看點','松羅溪、原始闊葉林、溪流生態']]},
+ {id:'songluohu',vil:'songluo-v',q:'宜蘭縣大同鄉松蘿湖',name:'松蘿湖（十七歲少女之湖）',cat:'nature',tag:'高山湖泊 · 松羅村登山口',lat:24.69210,lng:121.53376,
+  desc:'海拔約 1,230 公尺的高山沼澤湖，泰雅語意為「松羅村的水池」，終年雲霧繚繞，被稱為「十七歲少女之湖」。湖在雪山山脈稜線上，要從松羅村玉蘭產業道路的登山口走約 5.4 公里山徑才能到，不是開車直達的景點。',
+  meta:[['海拔','約 1,230 公尺'],['路線','登山口單程約 5.4 公里，來回需一整天'],['提醒','山地經常管制區，需依法申請入山；雨後山徑泥濘']]},
+ {id:'qingshui',vil:'fuxing',q:'宜蘭縣大同鄉清水地熱公園',name:'清水地熱公園',cat:'spring',tag:'地熱煮食 · 復興村清水溪畔',lat:24.61181,lng:121.63657,
   desc:'清水溪畔的地熱公園，熱泉與蒸氣從地底湧出，可以用溫泉水煮蛋、煮玉米，還有泡腳池暖腳，是人氣停靠點。',
   meta:[['地址','宜蘭縣大同鄉三星路八段 501 巷 150 號'],['看點','地熱煮蛋、煮玉米、泡腳池'],['位置','復興村清水溪畔']]},
- {id:'fanfan',n:7,name:'芃芃（梵梵）溫泉',cat:'spring',tag:'野溪溫泉 · 英士村',lat:24.61661,lng:121.52164,navLat:24.61291,navLng:121.52572,navLabel:'導航到停車場',
+ {id:'fanfan',vil:'yingshi',q:'宜蘭縣大同鄉英士村芃芃溫泉',name:'芃芃（梵梵）溫泉',cat:'spring',tag:'野溪溫泉 · 英士村',lat:24.61661,lng:121.52164,
   desc:'藏在蘭陽溪支流芃芃溪（梵梵溪）河床邊的天然野溪溫泉，泉水從溪畔湧出，旅人以石塊圍成一池池溫泉，一邊泡湯一邊聽溪水聲。水量隨季節變化，出發前請留意天氣與溪況。',
   meta:[['類型','天然野溪溫泉（免費）'],['入口','四季國小英士分校停車場，步行約 15–20 分鐘'],['提醒','雨後溪水易暴漲，請注意安全']]},
- {id:'qilan',n:8,name:'棲蘭神木園',cat:'nature',tag:'神木園 · 太平村 100 線林道',lat:24.59195,lng:121.43875,navLat:24.58016,navLng:121.49239,navLabel:'導航到棲蘭山莊',
-  desc:'棲蘭神木園是全台知名的檜木神木群，園內近百棵千年紅檜與扁柏，許多以歷史人物命名。神木園在 100 線林道約 12 公里處的管制區內，不能自行開車前往，開放期間由棲蘭山莊搭專車接送；蔣公行館在棲蘭山莊一帶。',
-  meta:[['看點','千年神木園、檜木林'],['位置','太平村 100 線林道約 12K，管制區'],['前往','棲蘭山莊預約專車（導航到山莊）']],
-  status:'⚠ 狀態註記（2026-12-13 查核，退輔會官方報導）：「棲蘭及明池遊憩設施 ROT 促參案」已由六福旅遊集團接手，神木園等設施將於兩年內分三階段整建、視工程進度逐步開放。整建期間不要以可入園、住宿或搭專車為前提規劃行程，出發前請再查最新公告：',
-  statusUrl:'https://epaper.vac.gov.tw/zh-tw/C/3471%7C1/34157/1/Publish.htm',statusLink:'退輔會官方報導'},
- {id:'mingchi',n:9,name:'明池森林遊樂區',cat:'nature',tag:'高山湖泊 · 英士村',lat:24.65052,lng:121.47347,
+ {id:'mingchi',vil:'yingshi',q:'宜蘭縣大同鄉明池森林遊樂區',name:'明池森林遊樂區',cat:'nature',tag:'高山湖泊 · 英士村',lat:24.65052,lng:121.47347,
   desc:'海拔約 1,150 公尺的高山湖泊，四周檜木林環抱，湖面常有薄霧，被稱為「北橫明珠」。園內有明池神木與靜石園、慈園等庭園造景，秋冬雲霧最有仙氣。',
   meta:[['海拔','約 1,150 公尺'],['看點','明池湖、明池神木（約 1,500 年）']],
   status:'⚠ 狀態註記（2026-12-13 查核，交通部觀光署官方資訊）：明池森林遊樂區因整修暫時休園、不對外營運，預計 2028-04-29 前全區開放，重新開園時間以園區公告為準。出發前請再查最新公告：',
   statusUrl:'https://www.taiwan.net.tw/m1.aspx?id=623&sno=0001016',statusLink:'交通部觀光署明池頁面'},
- {id:'jiuzhize',n:10,name:'鳩之澤溫泉',cat:'spring',tag:'山林溫泉 · 太平村',lat:24.54581,lng:121.50831,
-  desc:'太平山山腳下的溫泉，舊名「燒水」，泉水屬弱鹼性碳酸泉，可以泡湯、煮蛋，旁邊就是多望溪與鳩之澤自然步道。',
-  meta:[['泉質','弱鹼性碳酸氫鈉泉'],['看點','泡湯、溫泉煮蛋、多望溪']]},
- {id:'taiping',n:11,name:'太平山國家森林遊樂區',cat:'nature',tag:'高山森林 · 太平村（土場入口）',lat:24.55769,lng:121.49925,
-  desc:'昔日台灣三大林場之一，海拔約 2,000 公尺。必訪翠峰湖——全台最大的高山湖泊，還有蹦蹦車、太平山莊、檜木原始林步道，一趟把高山森林收齊。切到衛星圖層，可以直接看到翠峰湖的湖面。',
-  meta:[['標記位置','土場售票站一帶的園區入口'],['海拔','太平山莊約 2,000 公尺'],['看點','翠峰湖、蹦蹦車、太平山莊、雲海']],
-  status:'⚠ 狀態註記（2026-12-08 林業及自然保育署宜蘭分署官方公告）：蹦蹦車只局部行駛到 1 公里處原車折返、見晴懷古步道只開放到 750 公尺、茂興懷舊步道暫停開放，公告未載明恢復日期。出發前請再查最新公告：'},
- {id:'siji',n:12,name:'四季部落',cat:'culture',tag:'泰雅部落 · 四季村',lat:24.48847,lng:121.42547,
-  desc:'台7甲線沿線的泰雅部落（Skikun），海拔約 800 公尺，周邊是高冷蔬菜與溫帶水果產區，附近有神代池與四季林道。',
-  meta:[['海拔','約 800 公尺'],['看點','高冷蔬菜、神代池、四季林道']]},
- {id:'nanshan',n:13,name:'南山部落',cat:'culture',tag:'泰雅部落 · 南山村',lat:24.44135,lng:121.38055,
-  desc:'台7甲線上的泰雅部落，海拔約 1,200 公尺，是前往武陵、福壽山與梨山的重要中繼站。部落周邊是高冷蔬菜產區，夏天滿山高麗菜田，清晨常被雲霧包圍。',
-  meta:[['海拔','約 1,200 公尺'],['特產','高冷蔬菜（高麗菜）'],['位置','台7甲線中繼站']] },
- {id:'songluohu',name:'松蘿湖（十七歲少女之湖）',cat:'nature',tag:'高山湖泊 · 松羅村登山口',lat:24.69210,lng:121.53376,navLat:24.67576,navLng:121.57323,navLabel:'導航到登山口',
-  desc:'海拔約 1,230 公尺的高山沼澤湖，泰雅語意為「松羅村的水池」，終年雲霧繚繞，被稱為「十七歲少女之湖」。湖在雪山山脈稜線上，要從松羅村玉蘭產業道路的登山口走約 5.4 公里山徑才能到，不是開車直達的景點。',
-  meta:[['海拔','約 1,230 公尺'],['路線','登山口單程約 5.4 公里，來回需一整天'],['提醒','山地經常管制區，需依法申請入山；雨後山徑泥濘']]},
- {id:'hanxibridge',name:'寒溪吊橋',cat:'culture',tag:'地標吊橋 · 寒溪村',lat:24.61219,lng:121.68776,
-  desc:'橫跨番社坑溪的鋼索吊橋，全長 324 公尺，是宜蘭縣最長的吊橋。橋身漆上泰雅菱形圖騰——祖靈之眼，站在橋中央，溪谷與部落聚落一覽無遺，是寒溪村最醒目的地標。',
-  meta:[['長度','324 公尺，宜蘭縣最長吊橋'],['看點','祖靈之眼圖騰、番社坑溪谷']]},
- {id:'hanxishrine',name:'寒溪神社遺跡',cat:'culture',tag:'縣定古蹟 · 寒溪村',lat:24.60930,lng:121.68737,
-  desc:'日治時期在寒溪部落設立的神社遺跡，現存石碑與基座，默默述說理蕃政策下部落的歷史。已公告為宜蘭縣定古蹟，就在寒溪吊橋旁的聚落裡，順遊時請保持安靜、勿攀爬遺構。',
-  meta:[['身分','宜蘭縣定古蹟'],['位置','寒溪巷，吊橋旁聚落內']]},
- {id:'gulu',name:'古魯林道',cat:'nature',tag:'林道生態 · 寒溪村',lat:24.59239,lng:121.68024,
-  desc:'寒溪村後山的林道，沿番社坑溪上游深入山林，林相完整、溪水冰涼。原圖上標在寒溪村旁，是認識寒溪生態與舊部落路徑的一條山路，雨後路況濕滑，請量力而行。',
-  meta:[['看點','溪谷林相、山林生態'],['提醒','林道路況隨天氣變化，出發前先確認']]},
- {id:'lesui',name:'樂水部落 · 百年隧道',cat:'culture',tag:'林鐵遺跡 · 樂水村',lat:24.60064,lng:121.52874,
-  desc:'樂水村由碼崙、智腦、東壘三個部落組成，太平山林業興盛時森林小火車經過這裡，羅東林鐵的百年隧道至今還在，已列入宜蘭縣歷史建築。村裡還有大同鄉唯一成片的水稻田，收割時金黃稻浪與山景相映。',
-  meta:[['部落','碼崙 Kbanun、智腦 Chinau、東壘 Tolui'],['看點','百年隧道（歷史建築）、水稻田、林鐵記憶']]},
- {id:'qilanzhuang',name:'棲蘭山莊',cat:'culture',tag:'山莊據點 · 太平村',lat:24.58016,lng:121.49239,
+ {id:'lesui',vil:'lesui-v',q:'宜蘭縣大同鄉羅東林鐵八號隧道',name:'樂水部落 · 百年隧道（羅東林鐵7號隧道）',cat:'culture',tag:'林鐵遺跡 · 樂水村',lat:24.58825,lng:121.51456,
+  desc:'樂水村由碼崙、智腦、東壘三個部落組成，太平山林業興盛時森林小火車經過這裡。標記位置就是羅東林鐵7號隧道（智腦隧道，文資登錄名「羅東林鐵八號隧道」），在智腦部落西南方蘭陽溪堤防旁，人工素掘的百年隧道至今還在，已列入宜蘭縣歷史建築。村裡還有大同鄉唯一成片的水稻田，收割時金黃稻浪與山景相映。',
+  meta:[['位置','羅東林鐵7號隧道（智腦隧道；文資登錄名「羅東林鐵八號隧道」），智腦部落西南方約 350 公尺、蘭陽溪堤防旁'],['部落','碼崙 Kbanun、智腦 Chinau、東壘 Tolui'],['看點','百年隧道（歷史建築）、水稻田、林鐵記憶']]},
+ {id:'qilanzhuang',vil:'taiping-v',q:'宜蘭縣大同鄉棲蘭山莊',name:'棲蘭山莊',cat:'culture',tag:'山莊據點 · 太平村',lat:24.58016,lng:121.49239,
   desc:'台7線旁的棲蘭山莊，是進棲蘭神木園的門戶：神木園在管制林道深處，不能自行開車前往，開放期間需事先預約、由山莊搭專車接送。山莊一帶也是北橫與中橫宜蘭支線交會的休息點。',
   meta:[['地址','宜蘭縣大同鄉太平村泰雅路四段 6 號'],['提醒','神木園需預約專車；出發前確認園區開放公告']],
   status:'⚠ 狀態註記（2026-12-13 查核，退輔會官方報導）：「棲蘭及明池遊憩設施 ROT 促參案」已由六福旅遊集團接手，棲蘭山莊、神木園等設施將於兩年內分三階段整建、視工程進度逐步開放。整建期間不要以可入園、住宿或搭神木園專車為前提規劃行程，出發前請再查最新公告：',
   statusUrl:'https://epaper.vac.gov.tw/zh-tw/C/3471%7C1/34157/1/Publish.htm',statusLink:'退輔會官方報導'},
- {id:'tuchang',name:'土場車站',cat:'culture',tag:'林業車站 · 太平村',lat:24.57285,lng:121.49642,
+ {id:'qilan',vil:'taiping-v',q:'宜蘭縣大同鄉棲蘭神木園',name:'棲蘭神木園',cat:'nature',tag:'神木園 · 太平村 100 線林道',lat:24.59195,lng:121.43875,
+  desc:'棲蘭神木園是全台知名的檜木神木群，園內近百棵千年紅檜與扁柏，許多以歷史人物命名。神木園在 100 線林道約 12 公里處的管制區內，不能自行開車前往，開放期間由棲蘭山莊搭專車接送；蔣公行館在棲蘭山莊一帶。',
+  meta:[['看點','千年神木園、檜木林'],['位置','太平村 100 線林道約 12K，管制區'],['前往','棲蘭山莊預約專車']],
+  status:'⚠ 狀態註記（2026-12-13 查核，退輔會官方報導）：「棲蘭及明池遊憩設施 ROT 促參案」已由六福旅遊集團接手，神木園等設施將於兩年內分三階段整建、視工程進度逐步開放。整建期間不要以可入園、住宿或搭專車為前提規劃行程，出發前請再查最新公告：',
+  statusUrl:'https://epaper.vac.gov.tw/zh-tw/C/3471%7C1/34157/1/Publish.htm',statusLink:'退輔會官方報導'},
+ {id:'tuchang',vil:'taiping-v',q:'宜蘭縣大同鄉土場車站',name:'土場車站',cat:'culture',tag:'林業車站 · 太平村',lat:24.57285,lng:121.49642,
   desc:'太平山林業時代的木材集散地，「土場」就是卸材、集材的場地，昔日羅東林鐵與太平山森林鐵路在此交會轉運檜木。如今是上太平山、鳩之澤前的門戶，站房與鐵道遺跡還留著林業年代的味道。',
   meta:[['看點','舊車站、林鐵遺跡'],['位置','台7甲線旁，太平山入口門戶']]},
- {id:'cuifeng',name:'翠峰湖',cat:'nature',tag:'高山湖泊 · 太平村',lat:24.51329,lng:121.60668,
-  desc:'台灣最大的高山湖泊，海拔約 1,840 公尺，湖面隨季節漲縮，清晨常有薄霧與倒影。環湖步道全長約 3.95 公里，沿途是檜木林與苔蘚世界，秋天還有山毛櫸步道的金黃林相。切到衛星圖層可以直接看到湖面。',
-  meta:[['海拔','約 1,840 公尺'],['步道','環湖步道約 3.95 公里'],['看點','湖面倒影、山毛櫸、雲霧']]},
- {id:'jianqing',name:'見晴懷古步道',cat:'nature',tag:'鐵道步道 · 太平村',lat:24.50547,lng:121.52579,
+ {id:'taiping',vil:'taiping-v',q:'宜蘭縣大同鄉太平山國家森林遊樂區',name:'太平山國家森林遊樂區',cat:'nature',tag:'高山森林 · 太平村（土場入口）',lat:24.55769,lng:121.49925,
+  desc:'昔日台灣三大林場之一，海拔約 2,000 公尺。必訪翠峰湖——全台最大的高山湖泊，還有蹦蹦車、太平山莊、檜木原始林步道，一趟把高山森林收齊。切到衛星圖層，可以直接看到翠峰湖的湖面。',
+  meta:[['標記位置','土場售票站一帶的園區入口'],['海拔','太平山莊約 2,000 公尺'],['看點','翠峰湖、蹦蹦車、太平山莊、雲海']],
+  status:'⚠ 狀態註記（2026-12-08 林業及自然保育署宜蘭分署官方公告）：蹦蹦車只局部行駛到 1 公里處原車折返、見晴懷古步道只開放到 750 公尺、茂興懷舊步道暫停開放，公告未載明恢復日期。出發前請再查最新公告：'},
+ {id:'jiuzhize',vil:'taiping-v',q:'宜蘭縣大同鄉鳩之澤溫泉',name:'鳩之澤溫泉',cat:'spring',tag:'山林溫泉 · 太平村',lat:24.54581,lng:121.50831,
+  desc:'太平山山腳下的溫泉，舊名「燒水」，泉水屬弱鹼性碳酸泉，可以泡湯、煮蛋，旁邊就是多望溪與鳩之澤自然步道。',
+  meta:[['泉質','弱鹼性碳酸氫鈉泉'],['看點','泡湯、溫泉煮蛋、多望溪']]},
+ {id:'jianqing',vil:'taiping-v',q:'宜蘭縣大同鄉見晴懷古步道',name:'見晴懷古步道',cat:'nature',tag:'鐵道步道 · 太平村',lat:24.50547,lng:121.52579,
   desc:'太平山最受歡迎的步道，沿舊森林鐵路路基而行，吊橋、鐵軌與苔蘚包覆的枕木一路相伴。步道全長約 0.9 公里平緩好走，天晴時可遠眺蘭陽平原與龜山島，起霧時則像走進雲端。',
   meta:[['入口','宜專一線 23.1K（太平山莊前約 2 公里）'],['步道','全長約 0.9 公里'],['看點','舊鐵道、吊橋、雲海與蘭陽平原遠景']],
   status:'⚠ 狀態註記（2026-12-08 林業及自然保育署宜蘭分署官方公告）：見晴懷古步道目前只局部開放到 750 公尺（全長約 0.9 公里），走到開放終點請原路折返；公告未載明恢復日期。出發前請再查最新公告：'},
- {id:'bengbeng',name:'太平山莊 · 蹦蹦車',cat:'culture',tag:'山莊與小火車 · 太平村',lat:24.49283,lng:121.53581,
+ {id:'bengbeng',vil:'taiping-v',q:'太平山蹦蹦車',name:'太平山莊 · 蹦蹦車',cat:'culture',tag:'山莊與小火車 · 太平村',lat:24.49283,lng:121.53581,
   desc:'海拔約 2,000 公尺的太平山莊是園區中心，紅葉階梯、中央階梯兩旁楓紅是招牌畫面。蹦蹦車是昔日運材小火車改成的觀光列車，從太平山站開往茂興站，穿梭在檜木林與雲霧之間，班次有限建議提早排隊。',
   meta:[['海拔','約 2,000 公尺'],['看點','蹦蹦車、紅葉階梯、雲海日出']],
   status:'⚠ 狀態註記（2026-12-08 林業及自然保育署宜蘭分署官方公告）：蹦蹦車目前只局部行駛到 1 公里處原車折返，無法抵達茂興站，茂興懷舊步道暫停開放；公告未載明恢復日期。出發前請再查最新公告：'},
- {id:'liumaian',name:'留茂安 · 嘉蘭蔬菜區',cat:'culture',tag:'高冷蔬菜 · 茂安村',lat:24.53254,lng:121.45209,
-  desc:'茂安村的留茂安（Lumoan）與加蘭灣（Kinuran）聚落在台7甲線下方，海拔約 600 公尺。嘉蘭蔬菜專業區夏秋一片翠綠，高麗菜田順著山坡鋪開，是後山高冷蔬菜的代表風景。',
-  meta:[['海拔','約 600 公尺'],['特產','高冷蔬菜'],['聚落','留茂安、加蘭灣']]},
- {id:'jialuo',name:'加羅湖（散落的珍珠）',cat:'nature',tag:'高山湖群 · 四季村',lat:24.47417,lng:121.47861,navLat:24.48425,navLng:121.44094,navLabel:'導航到登山口',
+ {id:'cuifeng',vil:'taiping-v',q:'宜蘭縣大同鄉翠峰湖',name:'翠峰湖',cat:'nature',tag:'高山湖泊 · 太平村',lat:24.51329,lng:121.60668,
+  desc:'台灣最大的高山湖泊，海拔約 1,840 公尺，湖面隨季節漲縮，清晨常有薄霧與倒影。環湖步道全長約 3.95 公里，沿途是檜木林與苔蘚世界，秋天還有山毛櫸步道的金黃林相。切到衛星圖層可以直接看到湖面。',
+  meta:[['海拔','約 1,840 公尺'],['步道','環湖步道約 3.95 公里'],['看點','湖面倒影、山毛櫸、雲霧']]},
+ {id:'hanxibridge',vil:'hanxi-v',q:'宜蘭縣大同鄉寒溪吊橋',name:'寒溪吊橋',cat:'culture',tag:'地標吊橋 · 寒溪村',lat:24.61219,lng:121.68776,
+  desc:'橫跨番社坑溪的鋼索吊橋，全長 324 公尺，是宜蘭縣最長的吊橋。橋身漆上泰雅菱形圖騰——祖靈之眼，站在橋中央，溪谷與部落聚落一覽無遺，是寒溪村最醒目的地標。',
+  meta:[['長度','324 公尺，宜蘭縣最長吊橋'],['看點','祖靈之眼圖騰、番社坑溪谷']]},
+ {id:'hanxishrine',vil:'hanxi-v',q:'宜蘭縣大同鄉寒溪神社遺跡',name:'寒溪神社遺跡',cat:'culture',tag:'縣定古蹟 · 寒溪村',lat:24.60930,lng:121.68737,
+  desc:'日治時期在寒溪部落設立的神社遺跡，現存石碑與基座，默默述說理蕃政策下部落的歷史。已公告為宜蘭縣定古蹟，就在寒溪吊橋旁的聚落裡，順遊時請保持安靜、勿攀爬遺構。',
+  meta:[['身分','宜蘭縣定古蹟'],['位置','寒溪巷，吊橋旁聚落內']]},
+ {id:'gulu',vil:'hanxi-v',q:'宜蘭縣大同鄉寒溪村古魯林道',name:'古魯林道',cat:'nature',tag:'林道生態 · 寒溪村',lat:24.59239,lng:121.68024,
+  desc:'寒溪村後山的林道，沿番社坑溪上游深入山林，林相完整、溪水冰涼。原圖上標在寒溪村旁，是認識寒溪生態與舊部落路徑的一條山路，雨後路況濕滑，請量力而行。',
+  meta:[['看點','溪谷林相、山林生態'],['提醒','林道路況隨天氣變化，出發前先確認']]},
+ {id:'jialuo',vil:'siji-v',q:'宜蘭縣大同鄉加羅湖',name:'加羅湖（散落的珍珠）',cat:'nature',tag:'高山湖群 · 四季村',lat:24.47417,lng:121.47861,
   desc:'海拔約 2,250 公尺的高山湖群，傳說是仙女打翻明鏡、碎片灑落山間而成，被稱為「散落的珍珠」。要從四季林道登山口走兩天一夜才能抵達，下午易起霧下雨，是登山客的夢幻祕境，不是一般觀光步道。',
   meta:[['海拔','約 2,250 公尺'],['路線','四季林道進出，約兩天一夜'],['提醒','山地經常管制區，需申請入山證']]},
- {id:'siyuan',name:'思源埡口',cat:'nature',tag:'分水嶺鞍部 · 南山村',lat:24.39673,lng:121.35660,
+ {id:'siyuan',vil:'nanshan-v',q:'宜蘭縣大同鄉思源埡口',name:'思源埡口',cat:'nature',tag:'分水嶺鞍部 · 南山村',lat:24.39673,lng:121.35660,
   desc:'台7甲線最高點的鞍部，海拔約 1,940 公尺，是蘭陽溪與大甲溪的分水嶺，也是宜蘭與台中的縣界。站在埡口，一邊回望南山部落與蘭陽溪谷，一邊就是通往武陵、梨山的路，冬天偶有霧淞。',
   meta:[['海拔','約 1,940 公尺'],['看點','分水嶺、縣界、雲霧與霧淞'],['位置','台7甲線，南山村往武陵方向']]}
-
 ];
 SPOTS.forEach(function(sp,i){ sp.n=i+1; });
 var VILLAGES=[
@@ -726,19 +736,16 @@ var SPOT_EN={
   meta:[['Address','No. 1 Luchang Rd., Songluo Village, Datong Township, Yilan County'],['Specialty','Yulan high-mountain tea'],['Highlights','Terraced tea gardens, Lanyang River valley panorama']]},
  songluo:{name:'Songluo National Trail 松羅國家步道',tag:'Creekside trail · Songluo Village',
   desc:'A national trail following Songluo Creek, with clear water and deep shade. Old-growth broadleaf forest and creek ecology line the way — the most approachable forest trail in central Datong.',
-  meta:[['Trail','About 2 km'],['Highlights','Songluo Creek, old-growth broadleaf forest, creek ecology']]},
- hanxi:{name:'Hanxi Tribe 寒溪部落',tag:'Tayal tribe · Hanxi Village',
-  desc:'One of the Tayal tribes closest to the lowlands, known for the suspension bridge across the Hanxi. The tribe has a church, a cultural health station and a tribal kitchen, with the Gulu Forest Road nearby.',
-  meta:[['Highlights','Hanxi Suspension Bridge, tribal settlement, Gulu Forest Road'],['Location','Hanxi Village']]},
+  meta:[['Marker','Trailhead (about 1.5 km on foot from the parking area along the farm road)'],['Trail','About 2 km'],['Highlights','Songluo Creek, old-growth broadleaf forest, creek ecology']]},
  qingshui:{name:'Qingshui Geothermal Park 清水地熱公園',tag:'Geothermal cooking · Qingshui Creek, Fuxing Village',
   desc:'A geothermal park beside Qingshui Creek, where hot springs and steam rise from underground. Cook eggs and corn in the spring water and warm your feet in the soaking pool — a very popular stop.',
   meta:[['Address','No. 150, Lane 501, Sec. 8, Sansing Rd., Datong Township, Yilan County'],['Highlights','Geothermal eggs and corn, foot-soaking pool'],['Location','Banks of Qingshui Creek, Fuxing Village']]},
- fanfan:{name:'Bonbon (Fanfan) Hot Spring 芃芃（梵梵）溫泉',tag:'Wild hot spring · Yingshi Village',navLabel:'Parking directions',
+ fanfan:{name:'Bonbon (Fanfan) Hot Spring 芃芃（梵梵）溫泉',tag:'Wild hot spring · Yingshi Village',
   desc:'A natural wild hot spring hidden beside Bonbon (Fanfan) Creek, a tributary of the Lanyang River. Spring water wells up along the bank and visitors ring it with stones into small pools, soaking to the sound of the creek. Water levels change with the season — check the weather and creek conditions before you go.',
   meta:[['Type','Natural wild hot spring (free)'],['Access','Park at Siji Elementary School, Yingshi Branch; about 15–20 minutes on foot'],['Note','Creek levels rise quickly after rain — take care']]},
- qilan:{name:'Qilan Sacred Tree Garden 棲蘭神木園',tag:'Sacred trees · Forest Road 100, Taiping Village',navLabel:'Directions to Qilan Villa',
+ qilan:{name:'Qilan Sacred Tree Garden 棲蘭神木園',tag:'Sacred trees · Forest Road 100, Taiping Village',
   desc:'One of Taiwan’s best-known groves of sacred cypress trees: nearly a hundred thousand-year-old Taiwan red cypress and hinoki, many named after historical figures. The garden lies about 12 km along controlled Forest Road 100 and cannot be reached by private car; during opening periods a reserved shuttle runs from Qilan Villa, where the Chiang Kai-shek lodge also stands.',
-  meta:[['Highlights','Millennium sacred-tree garden, cypress forest'],['Location','About km 12 of Forest Road 100, Taiping Village (controlled area)'],['Access','Reserved shuttle from Qilan Villa (directions lead to the villa)']],
+  meta:[['Highlights','Millennium sacred-tree garden, cypress forest'],['Location','About km 12 of Forest Road 100, Taiping Village (controlled area)'],['Access','Reserved shuttle from Qilan Villa']],
   status:'⚠ Status note (checked 13 Dec 2026, Veterans Affairs Council official report): the Qilan and Mingchi recreation facilities ROT project has been taken over by Leofoo Tourism Group. The Sacred Tree Garden and other facilities will be renovated in three phases over two years and reopened gradually as work progresses. While renovation is under way, do not plan on being able to enter, stay overnight, or ride the shuttle — please check the latest official notice before you go: ',
   statusUrl:'https://epaper.vac.gov.tw/zh-tw/C/3471%7C1/34157/1/Publish.htm',statusLink:'Veterans Affairs Council official report (in Chinese)'},
  mingchi:{name:'Mingchi Forest Recreation Area 明池森林遊樂區',tag:'Mountain lake · Yingshi Village',
@@ -753,13 +760,7 @@ var SPOT_EN={
   desc:'Once one of Taiwan’s three great logging areas, at about 2,000 m. Don’t miss Cuifeng Lake, Taiwan’s largest high-mountain lake, plus the Bong Bong Train, Taipingshan Villa and the old-growth cypress trail — a whole high-mountain forest in one trip. Switch to the satellite layer and you can see Cuifeng Lake itself.',
   meta:[['Marker','Park entrance by the Tuchang ticket station'],['Elevation','Taipingshan Villa about 2,000 m'],['Highlights','Cuifeng Lake, Bong Bong Train, Taipingshan Villa, sea of clouds']],
   status:'⚠ Status note (official notice from the Yilan Branch, Forestry and Nature Conservation Agency, 8 Dec 2026): the Bong Bong Train runs only part-way and turns back at the 1 km mark, the Jianqing Historic Trail is open only to 750 m, and the Maoxing Historic Trail is temporarily closed. The notice gives no reopening date — please check the latest official notice before you go: '},
- siji:{name:'Siji Tribe 四季部落',tag:'Tayal tribe · Siji Village',
-  desc:'A Tayal tribe (Skikun) along Provincial Highway 7A at about 800 m, surrounded by highland-vegetable and temperate-fruit farms, with Shendai Pond and the Siji Forest Road nearby.',
-  meta:[['Elevation','About 800 m'],['Highlights','Highland vegetables, Shendai Pond, Siji Forest Road']]},
- nanshan:{name:'Nanshan Tribe 南山部落',tag:'Tayal tribe · Nanshan Village',
-  desc:'A Tayal tribe on Provincial Highway 7A at about 1,200 m, an important way station for Wuling, Fushoushan and Lishan. Highland vegetables surround the tribe; in summer the hills are covered in cabbage fields, and mornings often begin wrapped in mist.',
-  meta:[['Elevation','About 1,200 m'],['Specialty','Highland vegetables (cabbage)'],['Location','Way station on Provincial Highway 7A']]},
- songluohu:{name:'Songluo Lake 松蘿湖 (Seventeen-Year-Old Girl’s Lake)',tag:'High-mountain lake · Songluo Village trailhead',navLabel:'Trailhead directions',
+ songluohu:{name:'Songluo Lake 松蘿湖 (Seventeen-Year-Old Girl’s Lake)',tag:'High-mountain lake · Songluo Village trailhead',
   desc:'A high-mountain marsh lake at about 1,230 m; its Tayal name means “the pond of Songluo Village”. Wrapped in mist year-round, it is nicknamed the “Seventeen-Year-Old Girl’s Lake”. The lake sits on a Syue (Xueshan) Range ridge and is reached by about 5.4 km of mountain trail from the trailhead on the Yulan industrial road in Songluo Village — it is not a drive-up sight.',
   meta:[['Elevation','About 1,230 m'],['Route','About 5.4 km one way from the trailhead; allow a full day round trip'],['Note','Controlled mountain area — a mountain-entry permit is required by law; the trail is muddy after rain']]},
  hanxibridge:{name:'Hanxi Suspension Bridge 寒溪吊橋',tag:'Landmark bridge · Hanxi Village',
@@ -771,9 +772,9 @@ var SPOT_EN={
  gulu:{name:'Gulu Forest Road 古魯林道',tag:'Forest-road ecology · Hanxi Village',
   desc:'A forest road in the hills behind Hanxi Village, following upper Fanshekeng Creek deep into the mountains, with intact forest and icy creek water. Marked beside Hanxi Village on the original map, it is a mountain road for getting to know Hanxi’s ecology and old tribal paths; it is slippery after rain, so know your limits.',
   meta:[['Highlights','Creek-valley forest, mountain ecology'],['Note','Forest-road conditions change with the weather — check before setting out']]},
- lesui:{name:'Leshui Tribe · Century-Old Tunnel 樂水部落 · 百年隧道',tag:'Logging-railway remains · Leshui Village',
-  desc:'Leshui Village is made up of the Malun, Chinau and Tolui tribes. In the heyday of Taipingshan logging the forest train passed through here, and the Luodong forest railway’s century-old tunnel still stands, now listed as a Yilan County historic building. The village also holds Datong’s only broad stretch of rice paddies, golden at harvest against the mountains.',
-  meta:[['Tribes','Malun (Kbanun), Chinau, Tolui'],['Highlights','Century-old tunnel (historic building), rice paddies, logging-railway memories']]},
+ lesui:{name:'Leshui Tribe · Century-Old Tunnel (Luodong Forest Railway Tunnel No. 7) 樂水部落 · 百年隧道',tag:'Logging-railway remains · Leshui Village',
+  desc:'Leshui Village is made up of the Malun, Chinau and Tolui tribes. In the heyday of Taipingshan logging the forest train passed through here. The marker is Luodong Forest Railway Tunnel No. 7 (the Chinau Tunnel, registered as a historic building under the name “Luodong Forest Railway No. 8 Tunnel”), beside the Lanyang River embankment southwest of Chinau Tribe; the hand-dug, century-old tunnel still stands. The village also holds Datong’s only broad stretch of rice paddies, golden at harvest against the mountains.',
+  meta:[['Location','Luodong Forest Railway Tunnel No. 7 (Chinau Tunnel; registered name “No. 8 Tunnel”), about 350 m southwest of Chinau Tribe beside the Lanyang River embankment'],['Tribes','Malun (Kbanun), Chinau, Tolui'],['Highlights','Century-old tunnel (historic building), rice paddies, logging-railway memories']]},
  qilanzhuang:{name:'Qilan Villa 棲蘭山莊',tag:'Villa gateway · Taiping Village',
   desc:'Qilan Villa beside Provincial Highway 7 is the gateway to the Qilan Sacred Tree Garden: the garden lies deep along a controlled forest road and cannot be reached by private car — during opening periods you must book ahead and ride the villa’s shuttle. The villa area is also a rest stop where the Northern Cross-Island Highway meets the Yilan branch of the Central Cross-Island Highway.',
   meta:[['Address','No. 6, Sec. 4, Tayal Rd., Taiping Village, Datong Township, Yilan County'],['Note','The sacred-tree garden requires a reserved shuttle; check opening notices before you go']],
@@ -793,10 +794,7 @@ var SPOT_EN={
   desc:'Taipingshan Villa, at about 2,000 m, is the center of the recreation area; the maples along the Red Leaf Stairs and Central Stairs are its signature scene. The Bong Bong Train, a former timber train turned sightseeing ride, runs from Taipingshan Station to Maoxing Station through cypress forest and mist — services are limited, so queue early.',
   meta:[['Elevation','About 2,000 m'],['Highlights','Bong Bong Train, Red Leaf Stairs, sunrise over a sea of clouds']],
   status:'⚠ Status note (official notice from the Yilan Branch, Forestry and Nature Conservation Agency, 8 Dec 2026): the Bong Bong Train currently runs only part-way and turns back at the 1 km mark, so it cannot reach Maoxing Station, and the Maoxing Historic Trail is temporarily closed. The notice gives no reopening date — please check the latest official notice before you go: '},
- liumaian:{name:'Liumaoan · Jialan Vegetable Area 留茂安 · 嘉蘭蔬菜區',tag:'Highland vegetables · Maoan Village',
-  desc:'The Liumaoan and Jialanwan (Kinuran) settlements of Maoan Village lie below Provincial Highway 7A at about 600 m. In summer and autumn the Jialan vegetable zone is a sweep of green, cabbage fields spread down the slopes — the signature landscape of the back-range highland vegetables.',
-  meta:[['Elevation','About 600 m'],['Specialty','Highland vegetables'],['Settlements','Liumaoan, Jialanwan']]},
- jialuo:{name:'Jialuo Lake 加羅湖 (Scattered Pearls)',tag:'High-mountain lakes · Siji Village',navLabel:'Trailhead directions',
+ jialuo:{name:'Jialuo Lake 加羅湖 (Scattered Pearls)',tag:'High-mountain lakes · Siji Village',
   desc:'A group of high-mountain lakes at about 2,250 m. Legend says a fairy overturned her mirror and its shards scattered across the mountains — hence “Scattered Pearls”. Reaching them from the Siji Forest Road trailhead takes two days and one night, and afternoons often bring mist and rain. It is a dream destination for hikers, not an ordinary sightseeing trail.',
   meta:[['Elevation','About 2,250 m'],['Route','Via Siji Forest Road; about two days and one night'],['Note','Controlled mountain area — a mountain-entry permit is required']]},
  siyuan:{name:'Siyuan Pass 思源埡口',tag:'Watershed saddle · Nanshan Village',
@@ -836,15 +834,15 @@ var VILLAGE_EN={
   meta:[['Settlements','Nanshan, Miluo, Mimodeng, Madang, Tuling'],['Specialty','Highland vegetables (cabbage)'],['Nearby','Siyuan Pass, Nanshan cabbage fields']]}
 };
 var EN_HTML={
- locLine:'YILAN · DATONG · TAYAL HOMELAND · GOOGLE MAPS',
+ locLine:'YILAN · DATONG · TAYAL LIVING HALL · GOOGLE MAPS',
  mainTitle:'Datong Township 3D Map Guide',
- introText:'The base map is Google Maps itself: switch to the Terrain layer and the mountains gain shaded relief and contour-like form; the Lanyang River and Provincial Highways 7 and 7A are real roads in their real places. Drag to pan, scroll or pinch to zoom, tap a red pin for 26 sights, or tap an orange village label for introductions to all ten villages — the camera flies there.',
+ introText:'The base map is Google Maps itself: switch to the Terrain layer and the mountains gain shaded relief and contour-like form; the Lanyang River and Provincial Highways 7 and 7A are real roads in their real places. Drag to pan, scroll or pinch to zoom, tap a red pin for 22 sights, or tap an orange village label for introductions to all ten villages — the camera flies there.',
  btnOverview:'⛰ Overview', btnVillages:'🏘 Villages', btnPop:'👥 People', btnMap:'🗺 Hand map',
  gmCredit:'Base map © Google Maps · Sights at their real coordinates',
- tabSpots:'Sights (26)', tabVillages:'10 Villages',
+ tabSpots:'Sights (22)', tabVillages:'10 Villages',
  fAll:'All', fCulture:'Culture', fNature:'Nature', fSpring:'Springs',
  btnPrev:'← Prev', btnNext:'Next →',
- srcnote:'Village and sight information compiled from the <a href="https://www.datong-travel.tw/attraction_village_list.php" target="_blank" rel="noopener">Datong Township Office “Hidden Mountain Traveler” site</a>, <a href="https://travel.yilan.gov.tw/zh-tw/district-fun/10/" target="_blank" rel="noopener">Yilan Tourism</a> and Forestry and Nature Conservation Agency public information; all 26 sight and 10 village markers were rechecked against official addresses and maps on 14 Dec 2026 (for controlled or wild places such as Bonbon Hot Spring and the Qilan Sacred Tree Garden, directions lead to the lawful access point — the parking area or Qilan Villa); for population and ethnic composition see “People” above (Yilan County Civil Affairs household registration, May 2026; Hakka Affairs Council survey estimates). Please check park opening and road-condition notices before you set out.',
+ srcnote:'Village and sight information compiled from the <a href="https://www.datong-travel.tw/attraction_village_list.php" target="_blank" rel="noopener">Datong Township Office “Hidden Mountain Traveler” site</a>, <a href="https://travel.yilan.gov.tw/zh-tw/district-fun/10/" target="_blank" rel="noopener">Yilan Tourism</a> and Forestry and Nature Conservation Agency public information; all 22 sight and 10 village markers were checked against official addresses and maps (the Songluo National Trail marker is at the trailhead and the Leshui century-old tunnel marker at the Luodong forest railway tunnel entrance; for controlled or wild places such as Bonbon Hot Spring and the Qilan Sacred Tree Garden, follow on-site notices and use the lawful access point); for population and ethnic composition see “People” above (Yilan County Civil Affairs household registration, May 2026; Hakka Affairs Council survey estimates). Please check park opening and road-condition notices before you set out.',
  mmTitle:'Datong Mountain Map (original)',
  mmSub:'The sights and ten villages were matched from this hand-drawn map to their real coordinates on Google Maps. Original artwork © MINNAZOO (as signed at the lower right of the original).',
  mmNote:'How to compare: the peaks at the top of the original are the Nanhu and Syue (Xueshan) ranges; Lunpi and the Tayal Living Hall are at the bottom. Google Maps is north-up — village names and rivers are the most reliable reference points.',
@@ -878,7 +876,7 @@ var EN_TITLE='Datong Township 3D Map Guide — Yilan County';
 var WELCOME_EN={
  tag:'Welcome to Datong · Google Maps edition',
  title:'A mountain township in southwest Yilan, home of the Tayal',
- desc:'Datong Township lies in southwest Yilan County, covering about 657 km², with the Lanyang River running its length; Taipingshan, Mingchi and Qilan are all here. The population is about 6,041 (end of May 2026): Indigenous people make up about 85%, mostly Tayal; Hakka about 9%, concentrated in the Yulan community of Songluo Village; and other Han about 6%. This edition uses Google Maps as its base: the Terrain layer shows the mountains’ shaded relief, the Satellite layer the real forest. There are 26 sights, and all ten villages have introductions — tap an orange village name on the map or switch to the “10 Villages” tab; for population and ethnic composition, tap “People” above. Pick a stop from the list, or press “Auto tour” and ride the loop. On a portrait phone only a slim introduction bar stays at the bottom so the map is never covered; to choose a sight, tap “Open list” and the list fills the screen, one big button per row — just scroll.',
+ desc:'Datong Township lies in southwest Yilan County, covering about 657 km², with the Lanyang River running its length; Taipingshan, Mingchi and Qilan are all here. The population is about 6,041 (end of May 2026): Indigenous people make up about 85%, mostly Tayal; Hakka about 9%, concentrated in the Yulan community of Songluo Village; and other Han about 6%. This edition uses Google Maps as its base: the Terrain layer shows the mountains’ shaded relief, the Satellite layer the real forest. There are 22 sights, ordered village by village so the tour never jumps around, and all ten villages have introductions — tap an orange village name on the map or switch to the “10 Villages” tab; for population and ethnic composition, tap “People” above. Pick a stop from the list, or press “Auto tour” and ride the loop; to see what a place really looks like first, tap “Map photos” on its card to open that place’s photos on Google Maps. On a portrait phone only a slim introduction bar stays at the bottom so the map is never covered; to choose a sight, tap “Open list” and the list fills the screen, one big button per row — just scroll.',
  meta:'<div><b>Population:</b> 6,041 people · 2,098 households (household registration, end of May 2026)</div><div><b>Ethnic composition:</b> Indigenous 85.0% (mostly Tayal) · Hakka about 8.6% · Other Han about 6.4%</div>'
 };
 /* capture the Chinese originals before anything changes them */
@@ -894,6 +892,16 @@ var WELCOME_ZH={
  meta:document.getElementById('dMeta').innerHTML
 };
 var view={type:'welcome',id:null};
+/* 中間按鈕一律連到泰雅生活館館內線上預約導覽，不再做 Google 導航 */
+var BOOKING_URL='https://suyang6869.github.io/atayal/';
+function setBookingLink(){
+  var a=document.getElementById('btnGnav');
+  a.href=BOOKING_URL;
+  a.textContent=lang==='en'?'Book hall tour online':'館內線上預約導覽';
+  a.setAttribute('aria-label', lang==='en'
+    ? 'Book an online guided tour at the Tayal Living Hall (opens in a new tab)'
+    : '前往泰雅生活館館內線上預約導覽（另開新視窗）');
+}
 function spotText(sp){ return lang==='en' ? SPOT_EN[sp.id] : sp; }
 function villageText(v){
   var base = lang==='en' ? VILLAGE_EN[v.id] : v;
@@ -911,21 +919,61 @@ function renderWelcome(){
   var w = lang==='en' ? WELCOME_EN : WELCOME_ZH;
   dTag.textContent=w.tag; dTitle.textContent=w.title; dDesc.textContent=w.desc; dMeta.innerHTML=w.meta;
   var ds=document.getElementById('dStatus'); if(ds){ ds.innerHTML=''; ds.hidden=true; }
-  btnGnav.href='https://www.google.com/maps/search/?api=1&query=24.68058,121.60734';
-  btnGnav.textContent = lang==='en' ? 'Google Directions' : 'Google 導航';
+  setBookingLink();
+  setPhotoLink('宜蘭縣大同鄉', lang==='en'?'Datong Township':'大同鄉');
+}
+/* 「看景點照片／看村莊照片」：連到 Google 地圖該地點的頁面，
+   打開就看得到地圖上大家上傳的實景照片（搜尋字用中文，地點對得最準） */
+function setPhotoLink(query, placeName){
+  var a=document.getElementById('btnGphoto');
+  a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query);
+  a.textContent = lang==='en' ? '📷 Map photos'
+    : (view.type==='village' ? '📷 看村莊照片' : view.type==='spot' ? '📷 看景點照片' : '📷 看地圖照片');
+  a.setAttribute('aria-label', lang==='en'
+    ? 'See photos of '+placeName+' on Google Maps'
+    : '在 Google 地圖看「'+placeName+'」的照片');
+}
+/* 分類篩選時，村名分組標題只在該村還有看得見的景點時才顯示，
+   站數也跟著改成目前看得見的數量 */
+function refreshSpotFilter(){
+  var fBtn=document.querySelector('.fbtn.active'), f=fBtn?fBtn.dataset.f:'all';
+  var groupCount={};
+  document.querySelectorAll('#list .spot').forEach(function(el){
+    var show=(f==='all'||el.dataset.cat===f);
+    el.style.display=show?'':'none';
+    if(show) groupCount[el.dataset.vil]=(groupCount[el.dataset.vil]||0)+1;
+  });
+  document.querySelectorAll('#list .vgroup').forEach(function(h){
+    var c=groupCount[h.dataset.vil]||0;
+    h.style.display=c?'':'none';
+    if(c) h.textContent=h.dataset.vname+' · '+c+(lang==='en'?(c>1?' stops':' stop'):' 站');
+  });
 }
 function renderLists(){
-  var fBtn=document.querySelector('.fbtn.active'), f=fBtn?fBtn.dataset.f:'all';
   listEl.innerHTML='';
+  var vilCount={};
+  SPOTS.forEach(function(sp){ vilCount[sp.vil]=(vilCount[sp.vil]||0)+1; });
+  var lastVil=null;
   SPOTS.forEach(function(sp){
+    if(sp.vil!==lastVil){
+      lastVil=sp.vil;
+      var v=null;
+      VILLAGES.forEach(function(x){ if(x.id===sp.vil) v=x; });
+      var h=document.createElement('div');
+      h.className='vgroup'; h.dataset.vil=sp.vil;
+      h.dataset.vname = lang==='en' ? VILLAGE_EN[sp.vil].name : v.name;
+      h.textContent = h.dataset.vname+' · '+vilCount[sp.vil]
+        +(lang==='en'?(vilCount[sp.vil]>1?' stops':' stop'):' 站');
+      listEl.appendChild(h);
+    }
     var t=spotText(sp);
     var b=document.createElement('button');
-    b.type='button'; b.className='spot'+(sp.id===currentId?' sel':''); b.dataset.cat=sp.cat; b.dataset.id=sp.id;
-    b.style.display=(f==='all'||sp.cat===f)?'':'none';
+    b.type='button'; b.className='spot'+(sp.id===currentId?' sel':''); b.dataset.cat=sp.cat; b.dataset.id=sp.id; b.dataset.vil=sp.vil;
     b.innerHTML='<span class="num">'+sp.n+'</span><span class="s-main"><span class="tag">'+t.tag+'</span><span class="s-name">'+t.name+'</span><span class="s-desc">'+t.desc.slice(0,lang==='en'?95:42)+'…</span></span>';
     b.addEventListener('click',function(){ selectSpot(sp.id,true,true); });
     listEl.appendChild(b);
   });
+  refreshSpotFilter();
   villageListEl.innerHTML='';
   VILLAGES.forEach(function(v,i){
     var t=villageText(v);
@@ -1029,8 +1077,8 @@ function selectSpot(id, fly, collapseOnMobile){
   dTitle.textContent=t.name; dDesc.textContent=t.desc;
   renderStatus(t);
   dMeta.innerHTML=metaHTML(t.meta);
-  btnGnav.href='https://www.google.com/maps/search/?api=1&query='+(sp.navLat||sp.lat)+','+(sp.navLng||sp.lng);
-  btnGnav.textContent=t.navLabel||(lang==='en'?'Google Directions':'Google 導航');
+  setBookingLink();
+  setPhotoLink(sp.q, sp.name);
   document.querySelectorAll('#list .spot').forEach(function(el){ el.classList.toggle('sel', el.dataset.id===id); if(el.dataset.id===id && window.innerWidth>820) el.scrollIntoView({block:'nearest'}); });
   SPOTS.forEach(function(s){ markers[s.id].setIcon(pinIcon(s, s.id===id)); if(s.id===id) markers[s.id].setZIndexOffset(1000); else markers[s.id].setZIndexOffset(0); });
   if(window.innerWidth<=820 && collapseOnMobile){ setSheet(false); }
@@ -1063,8 +1111,8 @@ function selectVillage(id, fly, collapseOnMobile){
   dDesc.textContent=t.desc;
   renderStatus(null);
   dMeta.innerHTML=metaHTML(t.meta);
-  btnGnav.href='https://www.google.com/maps/search/?api=1&query='+v.lat+','+v.lng;
-  btnGnav.textContent=lang==='en'?'Google Directions':'Google 導航';
+  setBookingLink();
+  setPhotoLink('宜蘭縣大同鄉'+v.name, v.name);
   document.querySelectorAll('.spot.village').forEach(function(el){ el.classList.toggle('sel', el.dataset.id===id); if(el.dataset.id===id && window.innerWidth>820) el.scrollIntoView({block:'nearest'}); });
   VILLAGES.forEach(function(x){ villageMarkers[x.id].setIcon(villageIcon(x, x.id===id)); });
   if(window.innerWidth<=820 && collapseOnMobile){ setSheet(false); }
@@ -1110,7 +1158,7 @@ document.querySelectorAll('.fbtn').forEach(function(fb){
     document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('active');});
     fb.classList.add('active');
     var f=fb.dataset.f;
-    document.querySelectorAll('#list .spot').forEach(function(el){ el.style.display=(f==='all'||el.dataset.cat===f)?'':'none'; });
+    refreshSpotFilter();
     SPOTS.forEach(function(sp){
       var show=(f==='all'||sp.cat===f);
       if(show){ if(!map.hasLayer(markers[sp.id])) markers[sp.id].addTo(map); }
@@ -1120,12 +1168,12 @@ document.querySelectorAll('.fbtn').forEach(function(fb){
 });
 /* 自動導覽 */
 var tourTimer=null, tourBtn=document.getElementById('btnTour');
-function stopTour(){ if(tourTimer){clearInterval(tourTimer);tourTimer=null;} tourBtn.classList.remove('active'); tourBtn.textContent=lang==='en'?'▶ Auto tour (7s)':'▶ 自動導覽（7秒）'; }
+function stopTour(){ if(tourTimer){clearInterval(tourTimer);tourTimer=null;} tourBtn.classList.remove('active'); tourBtn.textContent=lang==='en'?'▶ Auto tour (5s)':'▶ 自動導覽（5秒）'; }
 tourBtn.addEventListener('click',function(){
   if(tourTimer){ stopTour(); return; }
   tourBtn.classList.add('active'); tourBtn.textContent=lang==='en'?'⏸ Stop tour':'⏸ 停止導覽';
   setMode('spots'); var i=currentIdx<0?0:currentIdx; selectSpot(SPOTS[i].id,true,false);
-  tourTimer=setInterval(function(){ i=(i+1)%SPOTS.length; selectSpot(SPOTS[i].id,true,false); },7000);
+  tourTimer=setInterval(function(){ i=(i+1)%SPOTS.length; selectSpot(SPOTS[i].id,true,false); },5000);
 });
 map.on('dragstart',function(){ if(tourTimer) stopTour(); });
 
@@ -1331,13 +1379,13 @@ function applyLang(next){
   btnLang.setAttribute('aria-label', lang==='en' ? '切換為中文' : 'Switch to English');
   tourBtn.textContent = tourTimer
     ? (lang==='en'?'⏸ Stop tour':'⏸ 停止導覽')
-    : (lang==='en'?'▶ Auto tour (7s)':'▶ 自動導覽（7秒）');
+    : (lang==='en'?'▶ Auto tour (5s)':'▶ 自動導覽（5秒）');
   handleTxt.textContent = panel.classList.contains('open')
     ? (lang==='en'?'Close ▼':'收合 ▼') : (lang==='en'?'Open list ▲':'展開清單 ▲');
   btnFullText.textContent = panel.classList.contains('detail-open')
     ? (lang==='en'?'Collapse ▲':'收起全文 ▲') : (lang==='en'?'Read full text ▼':'看全文 ▼');
   if(errBox.dataset.fallback && errBox.style.display==='block'){
-    errBox.textContent=lang==='en'?'The base map failed to load — please check your connection and reload. The sight list and Google directions below still work. (Tap to close)':'地圖底圖載入失敗，請確認網路後重新整理；下方景點清單與 Google 導航仍可使用。（點此關閉）';
+    errBox.textContent=lang==='en'?'The base map failed to load — please check your connection and reload. The sight list and online tour booking below still work. (Tap to close)':'地圖底圖載入失敗，請確認網路後重新整理；下方景點清單與館內線上預約導覽仍可使用。（點此關閉）';
   }
   setMode(mode);
   renderLists();
