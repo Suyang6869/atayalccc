@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>泰雅生活館｜最新開課資訊</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#302c26;font:16px/1.65 system-ui,'Noto Sans TC',sans-serif}header{background:#39372e;color:#fff;padding:40px max(5vw,20px) 28px}header small{letter-spacing:.18em;color:#dcc8a4}h1{font-size:clamp(25px,4vw,42px);margin:8px 0}header p{margin:0;color:#e6d5b8}nav{display:flex;gap:12px;flex-wrap:wrap;background:#fff;padding:12px max(5vw,20px);border-bottom:1px solid #ded8cb}nav a{color:#514632;text-decoration:none;padding:6px 10px}main{max-width:1120px;margin:auto;padding:28px 20px 50px}section{margin-bottom:36px;scroll-margin-top:15px}h2{font-size:25px;border-left:5px solid #9c443b;padding-left:12px;margin:0 0 18px}h3{margin:0 0 8px;font-size:20px}a{color:#456247}button,.btn{border:0;border-radius:7px;padding:10px 15px;background:#405b43;color:white;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.5;cursor:default}.secondary{background:#e8e3d9;color:#302c26}.danger{background:#933d36}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px}.card{background:#fff;border:1px solid #e3dccf;border-radius:12px;overflow:hidden}.inner{padding:18px}.cover{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.placeholder{aspect-ratio:16/9;display:grid;place-items:center;background:#e8e0d0;color:#6b5840;font-size:34px}.meta{color:#736a5e;font-size:14px}.tag{display:inline-block;background:#e3ebdf;color:#36543c;border-radius:4px;padding:2px 8px;font-size:13px;margin:0 6px 6px 0}.pin{color:#913e35}.body{white-space:pre-wrap;overflow-wrap:anywhere}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.empty{padding:24px;background:#fff;border:1px dashed #cfc7b8;border-radius:9px;color:#766e61}footer{padding:26px;text-align:center;background:#39372e;color:#eee0c8}footer button{background:transparent;color:#eee0c8;border:1px solid #aa9b83}dialog{border:0;border-radius:12px;width:min(760px,94vw);max-height:90vh;padding:22px;color:#302c26}dialog::backdrop{background:#0008}label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}input:not([type=checkbox]),textarea,select{width:100%;border:1px solid #c9c4b9;border-radius:6px;padding:9px;font:inherit;background:#fff;color:#302c26}textarea{min-height:140px}input[type=checkbox]{margin-right:8px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}.thumb{width:100px;height:75px;object-fit:cover;border-radius:5px}.photoRow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.photoRow div{display:grid;gap:4px}.photoRow button{padding:3px 8px;font-size:13px}.adminrow{padding:12px;border-bottom:1px solid #ddd}.notice{padding:10px;color:#8a3a31;white-space:pre-wrap} .hidden{display:none!important} .linkcard{display:block;text-decoration:none;color:inherit}.linkcard:hover{box-shadow:0 3px 12px #0002}.gallery{display:grid;gap:10px}.gallery img{max-width:100%;max-height:550px;object-fit:contain}button:focus-visible,a:focus-visible{outline:3px solid #bf8052;outline-offset:3px}
+
+header{height:320px;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:#39372e url("museum-bg.webp?v=3") center 43%/cover no-repeat;padding:24px max(5vw,20px);isolation:isolate}header::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,24,20,.68),rgba(18,24,20,.12) 55%,transparent);z-index:-1}header h1,header p,header small{text-shadow:0 2px 8px #000b}header small,header p{color:#fff5e4}header h1{font-size:clamp(25px,3vw,36px);line-height:1.25;margin:8px 0} @media(max-width:600px){header{height:240px;min-height:0;background-position:center 43%;padding:18px 20px}header h1{font-size:clamp(23px,5.5vw,30px)}header small{font-size:11px}header p{font-size:14px}}
+.lazyPhoto{background:#e8e0d0;min-height:60px}.galleryPhoto{width:100%;min-height:100px;max-height:550px;object-fit:contain}.lazyPhoto:not([src]){color:#766e61}
+/* V3.1 news carousel and basic image protection */
+img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}header{-webkit-touch-callout:none}
+#newsList{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:3px 3px 10px;overscroll-behavior-x:contain;align-items:stretch}
+#newsList>.card{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column}#newsList>.card .inner{flex:1}#newsList>.empty{width:100%}
+#newsControls{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}#newsControls button{min-width:44px;min-height:44px}#newsPosition{min-width:70px;text-align:center}
+@media(max-width:900px){#newsList>.card{flex-basis:calc((100% - 16px)/2)}}@media(max-width:600px){#newsList>.card{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){#newsList{scroll-behavior:auto}}
+
+/* V3.2 editorial news carousel */
+#news{background:#f1ede6;padding:32px 0 28px;border-radius:4px}
+#news>h2{border:0;padding:0;text-align:center;margin:0 0 22px;font-size:28px;letter-spacing:.06em;color:#302c26}
+#news>h2 small{color:#9c443b;font-size:15px;letter-spacing:.12em;margin-left:8px}#news>h2::after{content:"";display:block;width:64px;height:3px;margin:12px auto 0;background:#b58b68}
+#filters{justify-content:center;gap:8px;padding:0 12px}#filters button{border-radius:30px;padding:7px 16px;font-size:14px}#filters button.secondary{background:transparent;border:1px solid #d8cfc1;color:#655749}#filters button:not(.secondary){background:#783d35}
+.newsFrame{position:relative;padding:0 48px}.newsFrame .railArrow{position:absolute;top:43%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:white;color:#57392e;border:1px solid #ddd1c0;box-shadow:0 3px 9px #33251a18;font-size:30px;line-height:1;padding:0;display:grid;place-items:center;z-index:2}.railArrow:hover{background:#783d35;color:white}#newsPrev{left:3px}#newsNext{right:3px}.newsFrame.noScroll .railArrow{display:none}
+#newsList{gap:16px;padding:0 0 6px;scrollbar-width:none;align-items:stretch}#newsList::-webkit-scrollbar{display:none}#newsList>.card{flex:0 0 calc((100% - 64px)/5);border:1px solid #e6dfd4;border-radius:3px;box-shadow:0 2px 8px #402c1a08;cursor:pointer;transition:box-shadow .2s,transform .2s}#newsList>.card:hover{box-shadow:0 5px 16px #402c1a18}#newsList>.card .cover,#newsList>.card .placeholder{aspect-ratio:4/5;object-fit:contain;background:#e9e2d7;width:100%;min-height:0}#newsList>.card .inner{padding:15px 13px 13px;display:flex;flex-direction:column;gap:9px}#newsList>.card .meta{font-size:13px;color:#783d35;font-weight:650;line-height:1.5;min-height:39px}#newsList>.card h3{font-size:16px;line-height:1.5;margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#newsList>.card .newsSummary{font-size:13px;line-height:1.5;color:#746b60;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#newsList>.card .newsRead{margin-top:auto;background:transparent;color:#9c443b;padding:8px 0 0;text-align:left;font-weight:650;border-radius:0;font-size:14px}#newsList>.card .newsRead:hover{text-decoration:underline}#newsList>.card .pin{display:inline-block;background:#783d35;color:white;border-radius:3px;padding:1px 6px;font-size:11px;margin-right:4px}
+#newsControls{margin-top:15px;gap:12px}#newsAuto{min-height:36px!important;background:transparent;border:1px solid #d8cfc1;color:#655749;font-size:13px;padding:5px 12px}#newsPosition{font-size:13px;min-width:0}#newsMore{text-align:right;padding:0 48px}#newsMore button{background:#e4d9c8;color:#783d35;border-radius:24px;font-size:14px;padding:7px 16px}
+@media(max-width:1050px){#newsList>.card{flex-basis:calc((100% - 48px)/4)}}@media(max-width:850px){#newsList>.card{flex-basis:calc((100% - 32px)/3)}}@media(max-width:650px){#news{padding:24px 0}#news>h2{font-size:24px}.newsFrame{padding:0 34px}.newsFrame .railArrow{width:32px;height:36px;font-size:24px}#newsPrev{left:0}#newsNext{right:0}#newsList{gap:10px}#newsList>.card{flex-basis:calc((100% - 10px)/2)}#newsList>.card .inner{padding:10px}#newsList>.card h3{font-size:15px}#newsMore{padding:0 34px}}@media(max-width:440px){#newsList>.card{flex-basis:100%}#newsList>.card .cover,#newsList>.card .placeholder{aspect-ratio:4/3}}
+
+/* V3.3: balanced landscape news cards */
+#news{padding:30px 0 24px;background:#f1ede6;border-radius:10px}
+#news>h2{margin-bottom:18px;letter-spacing:.04em}
+#filters{margin-bottom:22px!important}
+.newsFrame{padding:0 48px}
+#newsList{gap:18px;padding:2px 0 8px}
+#newsList>.card{flex:0 0 calc((100% - 36px)/3);border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 3px 12px #402c1a0c}
+#newsList>.card .cover,#newsList>.card .placeholder{aspect-ratio:16/9;object-fit:contain;background:#eee7dc;flex-shrink:0;display:block}
+#newsList>.card .placeholder{display:grid;place-items:center}
+#newsList>.card .inner{padding:16px 17px 17px;gap:8px}
+#newsList>.card .meta{min-height:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:600;line-height:1.5}
+#newsList>.card .newsCategory{background:#f2e9df;color:#783d35;border-radius:4px;padding:2px 7px}
+#newsList>.card h3{font-size:18px;line-height:1.45;min-height:2.9em;-webkit-line-clamp:2}
+#newsList>.card .newsSummary{font-size:14px;line-height:1.55;min-height:3.1em}
+#newsList>.card .newsRead{padding:10px 0 0;border-top:1px solid #eee7df;margin-top:auto;min-height:38px;font-size:14px}
+.newsFrame .railArrow{top:50%}
+#newsControls{margin-top:9px}#newsMore{margin-top:10px}
+@media(max-width:900px){#newsList>.card{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:600px){#news{padding:23px 0 20px}.newsFrame{padding:0 32px}.newsFrame .railArrow{width:29px;height:34px}#newsList{gap:12px}#newsList>.card{flex-basis:100%}#newsList>.card .inner{padding:14px}#newsList>.card h3{font-size:17px}#newsMore{padding:0 32px}#filters button{padding:6px 12px}}
+
+/* V3.5: compact all-news view */
+#newsView{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:0 48px;margin:0 0 12px;font-size:13px;color:#746b60}
+#newsView button{background:#fff;border:1px solid #d8cfc1;color:#655749;padding:6px 12px;border-radius:6px;font-size:13px}
+#newsView button[aria-pressed=true]{background:#783d35;color:white;border-color:#783d35}
+#newsFrame.allNews .railArrow{display:none}#newsFrame.allNews #newsList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;scroll-snap-type:none;padding:0;align-items:stretch}
+#newsFrame.allNews #newsList>.empty{grid-column:1/-1}
+#newsFrame.allNews #newsList>.card{display:flex;flex-direction:row;align-items:stretch;min-width:0;border-radius:8px;box-shadow:none;overflow:hidden}
+#newsFrame.allNews #newsList>.card .cover,#newsFrame.allNews #newsList>.card .placeholder{width:36%;aspect-ratio:16/9;object-fit:contain;align-self:center;margin-left:10px;border-radius:4px;min-height:0}
+#newsFrame.allNews #newsList>.card .inner{padding:12px;min-width:0;gap:5px}
+#newsFrame.allNews #newsList>.card h3{font-size:16px;min-height:0;line-height:1.45;-webkit-line-clamp:2}
+#newsFrame.allNews #newsList>.card .newsRead{padding:4px 0 0;border:0;min-height:0;font-size:13px;align-self:flex-start}
+#newsFrame.allNews #newsList>.card .meta{font-size:12px;gap:4px;min-height:0}
+#newsFrame.allNews #newsList>.card .newsSummary{display:none}
+#newsFrame.textNews #newsList{grid-template-columns:1fr;gap:0;border:1px solid #e3dccf;border-radius:8px;background:white;overflow:hidden}
+#newsFrame.textNews #newsList>.card{border:0;border-bottom:1px solid #eee7df;border-radius:0}
+#newsFrame.textNews #newsList>.card:last-child{border-bottom:0}
+#newsFrame.textNews #newsList>.card .inner{display:grid;grid-template-columns:160px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px}
+#newsFrame.textNews #newsList>.card h3{display:block;overflow:visible}#newsFrame.textNews #newsList>.card .newsRead{margin:0;white-space:nowrap;align-self:center}
+@media(max-width:800px){#newsFrame.allNews #newsList{grid-template-columns:1fr}}
+@media(max-width:600px){#newsView{padding:0 12px}#newsFrame.allNews{padding:0 12px}#newsFrame.allNews #newsList>.card .cover,#newsFrame.allNews #newsList>.card .placeholder{width:33%;margin-left:8px}#newsFrame.textNews #newsList>.card .inner{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:12px}#newsFrame.textNews #newsList>.card .meta{grid-column:1/-1}#newsFrame.textNews #newsList>.card h3{font-size:15px}#newsFrame.textNews #newsList>.card .newsRead{font-size:12px}}
+/* V3.1 news carousel and basic image protection */
+img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}header{-webkit-touch-callout:none}
+#courseList{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:3px 3px 10px;overscroll-behavior-x:contain;align-items:stretch}
+#courseList>.card{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column}#courseList>.card .inner{flex:1}#courseList>.empty{width:100%}
+#courseControls{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}#courseControls button{min-width:44px;min-height:44px}#coursePosition{min-width:70px;text-align:center}
+@media(max-width:900px){#courseList>.card{flex-basis:calc((100% - 16px)/2)}}@media(max-width:600px){#courseList>.card{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){#courseList{scroll-behavior:auto}}
+
+/* V3.2 editorial news carousel */
+#courses{background:#f1ede6;padding:32px 0 28px;border-radius:4px}
+#courses>h2{border:0;padding:0;text-align:center;margin:0 0 22px;font-size:28px;letter-spacing:.06em;color:#302c26}
+#courses>h2 small{color:#9c443b;font-size:15px;letter-spacing:.12em;margin-left:8px}#courses>h2::after{content:"";display:block;width:64px;height:3px;margin:12px auto 0;background:#b58b68}
+#filters{justify-content:center;gap:8px;padding:0 12px}#filters button{border-radius:30px;padding:7px 16px;font-size:14px}#filters button.secondary{background:transparent;border:1px solid #d8cfc1;color:#655749}#filters button:not(.secondary){background:#783d35}
+.courseFrame{position:relative;padding:0 48px}.courseFrame .railArrow{position:absolute;top:43%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:white;color:#57392e;border:1px solid #ddd1c0;box-shadow:0 3px 9px #33251a18;font-size:30px;line-height:1;padding:0;display:grid;place-items:center;z-index:2}.railArrow:hover{background:#783d35;color:white}#coursePrev{left:3px}#courseNext{right:3px}.courseFrame.noScroll .railArrow{display:none}
+#courseList{gap:16px;padding:0 0 6px;scrollbar-width:none;align-items:stretch}#courseList::-webkit-scrollbar{display:none}#courseList>.card{flex:0 0 calc((100% - 64px)/5);border:1px solid #e6dfd4;border-radius:3px;box-shadow:0 2px 8px #402c1a08;cursor:pointer;transition:box-shadow .2s,transform .2s}#courseList>.card:hover{box-shadow:0 5px 16px #402c1a18}#courseList>.card .cover,#courseList>.card .placeholder{aspect-ratio:4/5;object-fit:contain;background:#e9e2d7;width:100%;min-height:0}#courseList>.card .inner{padding:15px 13px 13px;display:flex;flex-direction:column;gap:9px}#courseList>.card .meta{font-size:13px;color:#783d35;font-weight:650;line-height:1.5;min-height:39px}#courseList>.card h3{font-size:16px;line-height:1.5;margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#courseList>.card .courseSummary{font-size:13px;line-height:1.5;color:#746b60;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#courseList>.card .courseRead{margin-top:auto;background:transparent;color:#9c443b;padding:8px 0 0;text-align:left;font-weight:650;border-radius:0;font-size:14px}#courseList>.card .courseRead:hover{text-decoration:underline}#courseList>.card .pin{display:inline-block;background:#783d35;color:white;border-radius:3px;padding:1px 6px;font-size:11px;margin-right:4px}
+#courseControls{margin-top:15px;gap:12px}#courseAuto{min-height:36px!important;background:transparent;border:1px solid #d8cfc1;color:#655749;font-size:13px;padding:5px 12px}#coursePosition{font-size:13px;min-width:0}#courseMore{text-align:right;padding:0 48px}#courseMore button{background:#e4d9c8;color:#783d35;border-radius:24px;font-size:14px;padding:7px 16px}
+@media(max-width:1050px){#courseList>.card{flex-basis:calc((100% - 48px)/4)}}@media(max-width:850px){#courseList>.card{flex-basis:calc((100% - 32px)/3)}}@media(max-width:650px){#courses{padding:24px 0}#courses>h2{font-size:24px}.courseFrame{padding:0 34px}.courseFrame .railArrow{width:32px;height:36px;font-size:24px}#coursePrev{left:0}#courseNext{right:0}#courseList{gap:10px}#courseList>.card{flex-basis:calc((100% - 10px)/2)}#courseList>.card .inner{padding:10px}#courseList>.card h3{font-size:15px}#courseMore{padding:0 34px}}@media(max-width:440px){#courseList>.card{flex-basis:100%}#courseList>.card .cover,#courseList>.card .placeholder{aspect-ratio:4/3}}
+
+/* V3.3: balanced landscape news cards */
+#courses{padding:30px 0 24px;background:#f1ede6;border-radius:10px}
+#courses>h2{margin-bottom:18px;letter-spacing:.04em}
+#filters{margin-bottom:22px!important}
+.courseFrame{padding:0 48px}
+#courseList{gap:18px;padding:2px 0 8px}
+#courseList>.card{flex:0 0 calc((100% - 36px)/3);border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 3px 12px #402c1a0c}
+#courseList>.card .cover,#courseList>.card .placeholder{aspect-ratio:16/9;object-fit:contain;background:#eee7dc;flex-shrink:0;display:block}
+#courseList>.card .placeholder{display:grid;place-items:center}
+#courseList>.card .inner{padding:16px 17px 17px;gap:8px}
+#courseList>.card .meta{min-height:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:600;line-height:1.5}
+#courseList>.card .courseCategory{background:#f2e9df;color:#783d35;border-radius:4px;padding:2px 7px}
+#courseList>.card h3{font-size:18px;line-height:1.45;min-height:2.9em;-webkit-line-clamp:2}
+#courseList>.card .courseSummary{font-size:14px;line-height:1.55;min-height:3.1em}
+#courseList>.card .courseRead{padding:10px 0 0;border-top:1px solid #eee7df;margin-top:auto;min-height:38px;font-size:14px}
+.courseFrame .railArrow{top:50%}
+#courseControls{margin-top:9px}#courseMore{margin-top:10px}
+@media(max-width:900px){#courseList>.card{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:600px){#courses{padding:23px 0 20px}.courseFrame{padding:0 32px}.courseFrame .railArrow{width:29px;height:34px}#courseList{gap:12px}#courseList>.card{flex-basis:100%}#courseList>.card .inner{padding:14px}#courseList>.card h3{font-size:17px}#courseMore{padding:0 32px}#filters button{padding:6px 12px}}
+
+
+#courseView{display:flex;justify-content:center;gap:8px;margin:0 0 20px;flex-wrap:wrap}#courseView button{border:1px solid #d8cfc1;background:white;color:#655749;padding:7px 16px;border-radius:30px}#courseView button[aria-pressed=true]{background:#783d35;color:white;border-color:#783d35}
+#courseFrame.courseText{padding:0 24px}#courseFrame.courseText #courseList{display:grid;grid-template-columns:1fr;overflow:visible;gap:8px}#courseFrame.courseText #courseList>.card{display:block;cursor:default}#courseFrame.courseText #courseList>.card .inner{display:grid;grid-template-columns: minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 18px}#courseFrame.courseText .meta{grid-column:1/-1}#courseFrame.courseText #courseList>.card h3{min-height:0;display:block}#courseFrame.courseText .courseSummary{display:none!important}#courseFrame.courseText #courseList>.card .courseRead{border:0;padding:0;margin:0;grid-column:2;grid-row:2/4;white-space:nowrap}#courseFrame.courseText .courseFacts{grid-column:1;font-size:13px}#courseList .courseFacts{font-size:13px;color:#746b60;margin:0;overflow-wrap:anywhere}#courseList .courseActions{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px}#courseList .courseActions .btn{font-size:13px;padding:6px 10px}#courseFrame.courseText .courseActions{grid-column:2;grid-row:2/4;justify-content:flex-end}#courseFrame.courseText .courseActions .courseRead{min-height:32px}#courseList .courseStatus{display:inline-block;border-radius:4px;padding:2px 7px;background:#e8e3d9;color:#655749}#courseList .courseStatus.open{background:#e3ebdf;color:#36543c}
+@media(max-width:600px){#courseFrame.courseText{padding:0 12px}#courseFrame.courseText #courseList>.card .inner{grid-template-columns:minmax(0,1fr);padding:12px}#courseFrame.courseText .courseActions{grid-column:1;grid-row:auto;justify-content:flex-start}#courseFrame.courseText #courseList>.card h3{font-size:16px}}
+
+.registrationUnavailable{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.registrationUnavailable .btn{font-size:13px}.registrationUnavailable .meta{font-size:12px;line-height:1.45}
+#videoSection{background:#f1ede6;border-radius:10px;padding:30px clamp(16px,5vw,48px);text-align:center}#videoSection h2{border:0;padding:0;margin-bottom:22px;letter-spacing:.04em}#videoSection h2 small{color:#9c443b;font-size:15px;margin-left:8px}#videoSection h2::after{content:"";display:block;width:64px;height:3px;margin:12px auto 0;background:#b58b68}#videoPlayer{max-width:900px;margin:0 auto 16px;aspect-ratio:16/9;background:#171717;border-radius:9px;overflow:hidden}#videoPlayer iframe{width:100%;height:100%;border:0;display:block}#videoDesc{white-space:pre-wrap;overflow-wrap:anywhere}#videoTitle:empty,#videoDesc:empty{display:none} 
+body{background:transparent}main{max-width:1120px;padding:0 4px 8px}#courses{margin:0;padding:25px 0 20px}#courses>h2{font-size:clamp(21px,4vw,28px)}
+#courseMeta{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:0 16px;margin:0 0 16px;text-align:center;font-size:13px;color:#736a5e}
+#refresh{background:white;color:#655749;border:1px solid #d8cfc1;padding:5px 10px;font-size:13px}
+#loading{margin:16px 24px}#courseFrame.courseText .courseActions{grid-row:2/5}
+@media(max-width:600px){#courseFrame.courseText .courseActions{grid-row:auto}#courseFrame.courseText #courseList>.card .inner{gap:8px}}
+dialog{max-height:90vh;overflow:auto}#courseMore{text-align:center}
+</style></head><body><main><section id="courses"><h2>最新開課資訊 <small class="meta">COURSES</small></h2><div id="courseView" aria-label="課程顯示方式"><button id="courseCards" type="button" aria-pressed="false">▦ 卡片輪播</button><button id="courseText" type="button" aria-pressed="true">☰ 條列式</button></div><div id="courseMeta"><span id="syncNote" role="status" aria-live="polite">正在同步課程資料…</span><button id="refresh" type="button">重新整理</button></div><div class="courseFrame noScroll courseText" id="courseFrame"><button id="coursePrev" class="railArrow" type="button" aria-label="上一則課程">‹</button><div id="courseList" class="grid" tabindex="0" aria-label="課程條列"><div class="empty">讀取課程中…</div></div><button id="courseNext" class="railArrow" type="button" aria-label="下一則課程">›</button></div><div id="courseControls" class="hidden"><span id="coursePosition" class="meta"></span><button id="courseAuto" class="secondary" type="button" aria-pressed="false">暫停輪播</button></div><div id="courseMore" style="margin-top:14px"></div></section></main><dialog id="modal"><div class="row" style="justify-content:flex-end"><button class="secondary" id="closeModal">關閉</button></div><div id="modalBody"></div></dialog><script>
+'use strict';const $=id=>document.getElementById(id);const modal=$('modal'),mb=$('modalBody');let data,courseLimit=6;const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const safe=v=>/^https?:\/\/[^\s]+$/i.test(v||'')?esc(v):'';const pic=p=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p||'')?p:'';// 將下方網址改成 Apps Script 部署後的 /exec 網址（不是 /dev）。
+const API_URL = 'https://script.google.com/macros/s/AKfycbzistD-fjNZ0IUpnaYaIJh7ziKPaCS9v9IrZORezFwJ_jOzLDtzqe4KcAVX9iY2VNgZFQ/exec';
+const configured = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(API_URL);
+function rpc(name,params={}){return new Promise((resolve,reject)=>{
+ if(!configured){reject(new Error('請先在 courses.html 設定 Apps Script /exec 網址'));return;}
+ const cb='portalCallback_'+Date.now()+'_'+Math.random().toString(36).slice(2), script=document.createElement('script');
+ let timer; const cleanup=()=>{clearTimeout(timer);script.remove();delete window[cb];};
+ window[cb]=r=>{cleanup();if(r&&r.ok)resolve(r.data);else reject(new Error(r?.error||'資料載入失敗'));};
+ script.onerror=()=>{cleanup();reject(new Error('無法連線，請確認部署權限為任何人'));};
+ timer=setTimeout(()=>{cleanup();reject(new Error('連線逾時，請重新整理'));},45000);
+ script.src=API_URL+'?'+new URLSearchParams({api:name==='publicData'?'publicLite':name,callback:cb,t:Date.now(),...params});document.head.appendChild(script);
+});}
+function show(html){mb.innerHTML=html;if(!modal.open)modal.showModal()}function err(e){const t=$('msg');if(t)t.textContent=e.message||e;else alert(e.message||e)}function cover(x,symbol='◇'){const p=x.photos?.[0];if(p&&p.id)return photoMarkup(p,x.title||x.name,'cover');if(x.type==='news')return `<img class="cover" src="./default-news.webp" alt="泰雅生活館公告預設封面" loading="lazy" decoding="async" draggable="false">`;return `<div class="placeholder" aria-hidden="true">${symbol}</div>`}function empty(t){return `<div class="empty">${esc(t)}</div>`}function state(x){return x.liveStatus||'尚未同步報名狀態'}function link(a){return safe(a.url)?`<a href="${safe(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.name||'相關網頁')} ↗</a>`:''}function detail(id){const x=data.items.find(i=>i.id===id);if(!x)return;trackClick(x.type,id);show(`<h2>${esc(x.title)}</h2><p class="meta">${esc(x.publish)}</p>${x.type==='course'?`<span class="tag">${esc(state(x))}</span><p>${[['上課日期',x.courseDate],['時間',x.time],['地點',x.place],['招生對象',x.audience],['名額',x.capacity],['費用',x.fee],['開始報名',x.regStart==='0000-01-01'?'':x.regStart],['報名截止',x.deadline]].filter(a=>a[1]).map(a=>esc(a[0]+'：'+a[1])).join('<br>')}</p>`:''}<p class="body">${esc(x.body)}</p><div class="gallery">${(x.photos||[]).map(p=>photoMarkup(p,'公告照片','galleryPhoto')).join('')}</div><p>${(x.links||[]).map(link).join('<br>')}</p>${x.type==='course'?enrollmentLabel(x)+signupButton(x,'立即線上報名'):''}`);observePhotos(mb)}
+
+const photoMemo=new Map(),photoQueue=[];let photoActive=0;
+function more(id,total,limit,fn){const el=$(id);el.innerHTML=total>limit?`<button class="secondary">${id==='newsMore'?'＋ 更多消息':'顯示更多'}（尚有 ${total-limit} 則）</button>`:'';if(el.firstElementChild)el.firstElementChild.onclick=fn;}
+function photoMarkup(p,alt,cls){if(!p||!p.id)return '';return `<img class="${cls} lazyPhoto" data-photo="${esc(p.id)}" alt="${esc(alt)}" decoding="async" draggable="false">`;}
+function getPhoto(id){if(photoMemo.has(id))return photoMemo.get(id);const job=new Promise((resolve,reject)=>{photoQueue.push({id,resolve,reject});pumpPhotos()});photoMemo.set(id,job);job.catch(()=>{if(photoMemo.get(id)===job)photoMemo.delete(id)});return job;}
+function pumpPhotos(){while(photoActive<2&&photoQueue.length){const j=photoQueue.shift();photoActive++;rpc('photo',{id:j.id}).then(v=>{if(!pic(v))throw Error('圖片格式錯誤');j.resolve(v)}).catch(j.reject).finally(()=>{photoActive--;pumpPhotos()});}}
+function fillPhoto(el){if(!el.isConnected)return;getPhoto(el.dataset.photo).then(src=>{if(el.isConnected)el.src=src}).catch(()=>{if(el.isConnected){el.alt='圖片暫時無法載入（點擊重試）';el.title='點擊重試';el.addEventListener('click',function retry(e){e.preventDefault();e.stopPropagation();fillPhoto(el)},{once:true});}});}
+const photoObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){photoObserver.unobserve(e.target);fillPhoto(e.target)}})},{rootMargin:'100px'}):null;
+function observePhotos(root){root.querySelectorAll('[data-photo]:not([data-watched])').forEach(el=>{el.dataset.watched='1';if(photoObserver)photoObserver.observe(el);else fillPhoto(el);});}
+
+function trackClick(kind,key){rpc('click',{kind,key}).catch(()=>{});}
+
+
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let courseView='list';
+function signupUrl(x){return x.online?API_URL+'?page=enroll&course='+encodeURIComponent(x.id):safe(x.regUrl)}
+function signupButton(x,label){const status=state(x),url=signupUrl(x);if(status==='報名中'&&url)return `<a class="btn" data-track="registration" data-key="${esc(x.id)}" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;return `<div class="registrationUnavailable"><span class="meta">${esc(x.liveReason||status)}</span>${x.online&&url?`<a class="btn secondary" href="${url}" target="_blank" rel="noopener noreferrer">查看報名狀態 ↗</a>`:''}</div>`;}
+function enrollmentLabel(x){return x.online?`<span class="meta">已報名 ${Number(x.enrolled)||0}／${esc(x.capacity)} 人｜${esc(x.decision==='confirmed'?'確定開課':x.decision==='cancelled'?'課程取消':'最低 '+(x.minPeople||15)+' 人開課')}</span>`:''}
+function courseCard(x){const status=state(x);return `<article class="card" data-course-card="${esc(x.id)}">${courseView==='list'?'':cover(x,'❧')}<div class="inner"><div class="meta">${x.pin?'<span class="pin">置頂</span>':''}<span class="courseStatus ${status==='報名中'?'open':''}">${esc(status)}</span>${esc(x.courseDate||'')}</div><h3>${esc(x.title)}</h3><p class="courseFacts">${[x.time,x.place,x.regStart&&x.regStart!=='0000-01-01'?'開始報名：'+x.regStart:'',x.deadline?'報名截止：'+x.deadline:''].filter(Boolean).map(esc).join('　｜　')}</p>${enrollmentLabel(x)}<p class="courseSummary">${esc((x.body||'').slice(0,70))}${(x.body||'').length>70?'…':''}</p><div class="courseActions"><button type="button" class="courseRead" data-detail="${esc(x.id)}">查看課程 →</button>${signupButton(x,'立即報名')}</div></div></article>`;}
+const courseRail=$('courseList'),courseControls=$('courseControls');
+
+let coursePaused=reducedMotion.matches,courseHover=false,courseFocus=false,courseTouchUntil=0,courseVisible=false;
+function courseCards(){return Array.from(courseRail.querySelectorAll(':scope > .card'));}
+function courseMax(){return Math.max(0,courseRail.scrollWidth-courseRail.clientWidth);}
+function coursePositions(){const cards=courseCards(),max=courseMax();if(!cards.length)return [];const start=cards[0].offsetLeft;return [...new Set(cards.map(c=>Math.min(max,Math.max(0,c.offsetLeft-start))).map(Math.round))];}
+function courseIndex(){const p=coursePositions();let best=0;p.forEach((x,i)=>{if(Math.abs(x-courseRail.scrollLeft)<Math.abs(p[best]-courseRail.scrollLeft))best=i;});return best;}
+function updateCourseControls(){const p=coursePositions(),available=courseView==='cards'&&p.length>1&&courseMax()>2;courseControls.classList.toggle('hidden',!available);$('courseFrame').classList.toggle('noScroll',!available);$('coursePosition').textContent=p.length?'第 '+(courseIndex()+1)+' / '+p.length+' 組':'';$('courseAuto').textContent=coursePaused?'播放輪播':'暫停輪播';$('courseAuto').setAttribute('aria-pressed',String(coursePaused));}
+function moveCourse(dir){if(courseView==='list')return;const p=coursePositions();if(p.length<2)return;const i=(courseIndex()+dir+p.length)%p.length;courseRail.scrollTo({left:p[i],behavior:reducedMotion.matches?'auto':'smooth'});}
+courseRail.addEventListener('click',e=>{if(e.target.closest('button,a'))return;const c=e.target.closest('[data-course-card]');if(c)detail(c.dataset.courseCard)});courseRail.addEventListener('keydown',e=>{if(e.target!==courseRail||courseView==='list')return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveCourse(e.key==='ArrowLeft'?-1:1)}});$('coursePrev').onclick=()=>moveCourse(-1);$('courseNext').onclick=()=>moveCourse(1);$('courseAuto').onclick=()=>{coursePaused=!coursePaused;updateCourseControls();};
+courseRail.addEventListener('scroll',updateCourseControls,{passive:true});window.addEventListener('resize',updateCourseControls);
+if('ResizeObserver' in window)new ResizeObserver(updateCourseControls).observe(courseRail);
+const courseSection=$('courses');courseSection.addEventListener('mouseenter',()=>courseHover=true);courseSection.addEventListener('mouseleave',()=>courseHover=false);courseSection.addEventListener('focusin',()=>courseFocus=true);courseSection.addEventListener('focusout',e=>{courseFocus=courseSection.contains(e.relatedTarget)});courseRail.addEventListener('touchstart',()=>courseTouchUntil=Date.now()+10000,{passive:true});courseRail.addEventListener('touchend',()=>courseTouchUntil=Date.now()+10000,{passive:true});
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{courseVisible=e[0].isIntersecting},{threshold:0.15}).observe(courseRail);else courseVisible=true;
+setInterval(()=>{if(courseView==='cards'&&!coursePaused&&!courseHover&&!courseFocus&&Date.now()>courseTouchUntil&&courseVisible&&!document.hidden&&!modal.open)moveCourse(1)},5000);
+
+$('courseCards').onclick=()=>{courseView='cards';courseRail.scrollLeft=0;render()};$('courseText').onclick=()=>{courseView='list';courseRail.scrollLeft=0;render()};
+
+
+
+function render(){if(!data)return;const courses=data.items.filter(x=>x.type==='course').sort((a,b)=>Number(!!b.pin)-Number(!!a.pin)||Number(['報名中','即將開放'].includes(state(b)))-Number(['報名中','即將開放'].includes(state(a)))||String(a.courseDate||'9999').localeCompare(String(b.courseDate||'9999')));$('courseFrame').classList.toggle('courseText',courseView==='list');$('courseCards').setAttribute('aria-pressed',String(courseView==='cards'));$('courseText').setAttribute('aria-pressed',String(courseView==='list'));$('courseList').setAttribute('aria-label',courseView==='list'?'課程條列':'課程輪播，可左右滑動');$('courseList').innerHTML=courses.slice(0,courseLimit).map(courseCard).join('')||empty('目前尚無開課報名資訊，敬請期待。');more('courseMore',courses.length,courseLimit,()=>{courseLimit+=6;render()});document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>detail(b.dataset.detail));observePhotos(document);updateCourseControls();}
+let syncing=false,lastSignature='';
+async function refresh(){
+ if(syncing||modal.open)return;
+ syncing=true;$('refresh').disabled=true;$('syncNote').textContent='正在同步課程資料…';
+ try{
+  const next=await rpc('publicData');
+  if(!next||!Array.isArray(next.items))throw Error('課程資料格式不正確');
+  const items=next.items.filter(x=>x.type==='course'), signature=JSON.stringify(items);
+  if(!data||signature!==lastSignature){data={items};lastSignature=signature;render();}
+  $('syncNote').textContent='已同步 · '+new Date().toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'});
+ }catch(e){
+  $('syncNote').textContent=data?'暫時無法更新，以下為上次同步資料。':'無法載入課程：'+e.message;
+  if(!data)$('courseList').innerHTML=empty('請點選「重新整理」重試。');
+ }finally{syncing=false;$('refresh').disabled=false;}
+}
+$('closeModal').onclick=()=>modal.close();
+$('refresh').onclick=refresh;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-track]');if(a)trackClick(a.dataset.track,a.dataset.key);});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+setInterval(()=>{if(!document.hidden)refresh()},60000);
+refresh();
+</script></body></html>
