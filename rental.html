@@ -132,7 +132,7 @@ footer a{color:var(--mut)}
     </div>
   </div>
 </main>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v2</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -185,46 +185,66 @@ function chineseAmount(n){
 }
 function buildPrint(d){
   const c=d.calc,isSession=SESSION_VENUES.includes(d.venue);
-  const timeText=isSession?`自 ${roc(d.start)} ${sessions.includes('上午')?'8':'13'} 時 0 分<br>至 ${roc(d.end)} ${sessions.includes('下午')?'17':'12'} 時 0 分　共 ${c.units} 時段`
-    :`自 ${roc(d.start)}<br>至 ${roc(d.end)}　共 ${c.days} 天`;
+  const timeText=isSession?`自　${roc(d.start)}　${sessions.includes('上午')?'8':'13'}　時　0　分<br>至　${roc(d.end)}　${sessions.includes('下午')?'17':'12'}　時　0　分　　共　${c.units}　時段`
+    :`自　${roc(d.start)}<br>至　${roc(d.end)}　　共　${c.days}　天`;
   const today=roc(new Date().toISOString().slice(0,10));
   const collector=d.refund==='代領'?d.collector:'＿＿＿＿＿＿';
   $('printArea').innerHTML=`
   <div class="page"><h2>宜蘭縣大同鄉公所場地借用申請書（所外）</h2>
     <table>
-      <tr><td style="width:22%">場地名稱</td><td>${esc(d.venue)}</td><td style="width:16%">參加人數</td><td style="width:14%">${esc(d.people)} 人</td></tr>
-      <tr><td>活動名稱及<br>內容說明</td><td colspan="3">${esc(d.activity)}</td></tr>
-      <tr><td>使用日期及<br>時段</td><td colspan="3">${timeText}</td></tr>
-      <tr><td>借用設備</td><td colspan="3">${esc(d.equipment||'無')}</td></tr>
+      <tr><td style="width:20%">場 地 名 稱</td><td>${esc(d.venue)}</td><td style="width:16%">參 加 人 數</td><td style="width:12%">${esc(d.people)}　人</td></tr>
+      <tr><td>活 動 名 稱<br>及<br>內 容 說 明</td><td colspan="3" style="height:90px">${esc(d.activity)}</td></tr>
+      <tr><td>使 用 日 期<br>及<br>時　　　段</td><td colspan="3">${timeText}</td></tr>
+      <tr><td>借 用 設 備</td><td colspan="3">${esc(d.equipment||'')}</td></tr>
     </table>
     <p>茲申請使用上列活動場地及設備，保證遵守「宜蘭縣大同鄉公所場地使用管理自治條例」之規定，如有違反規定，接受隨時停止使用之處分及不退還場租費及保證金；若因使用不當導致任何設施或財物損壞，願負賠償責任，敬請　惠核。</p>
     <p>此致<br>宜蘭縣大同鄉公所</p>
-    <p class="sign">申請單位：${esc(d.org)}　（單位用印）<br>申　請　人：${esc(d.applicant)}　（核章）<br>聯絡電話：${esc(d.phone)}<br>聯絡地址：${esc(d.address)}</p>
+    <p class="sign">申 請 單 位：${esc(d.org)}<br>申　請　人：${esc(d.applicant)}<br>聯 絡 電 話：${esc(d.phone)}<br>聯 絡 地 址：${esc(d.address)}</p>
     <p class="center">中　華　民　國　${today}</p>
-    <table><tr><td style="width:22%">收費金額</td><td>場地費：新台幣${chineseAmount(c.fee)}元整<br>保證金：新台幣${chineseAmount(c.deposit)}元整<br>合　計：新台幣${chineseAmount(c.total)}元整</td></tr></table>
-    <p>（以下欄位由承辦單位填寫）承辦單位／會辦單位／批示：</p>
+    <p class="center" style="margin:2px 0">（以 下 欄 位 由 承 辦 單 位 填 寫）</p>
+    <table>
+      <tr><td style="width:20%">收 費 金 額</td><td>場地費：新台幣${chineseAmount(c.fee)}元整<br>保證金：新台幣${chineseAmount(c.deposit)}元整<br>合　計：新台幣${chineseAmount(c.total)}元整</td></tr>
+      <tr><td>承 辦 單 位</td><td style="padding:0"><table style="border:0"><tr><td style="width:34%;border:0;border-right:1.5px solid #000">會　辦　單　位</td><td style="border:0">批　　示</td></tr></table></td></tr>
+      <tr><td style="height:64px">承 辦 人</td><td style="padding:0"><table style="border:0;height:64px"><tr><td style="width:17%;border:0;border-right:1.5px solid #000">財經課（出納）</td><td style="width:17%;border:0;border-right:1.5px solid #000">主 計 室</td><td style="border:0"></td></tr></table></td></tr>
+      <tr><td style="height:52px">單 位 主 管</td><td style="padding:0"><table style="border:0;height:52px"><tr><td style="width:17%;border:0;border-right:1.5px solid #000">單 位 主 管</td><td style="width:17%;border:0;border-right:1.5px solid #000">單 位 主 管</td><td style="border:0"></td></tr></table></td></tr>
+    </table>
   </div>
   <div class="page"><h2>切　結　書</h2>
-    <p>本單位　${esc(d.org)}　同意將場地押金計新台幣 1,500 元由　${esc(collector)}　（員工名字）領現，特例此書，以資證明。</p>
-    <p>此致<br>宜蘭縣大同鄉公所（出納）</p>
-    <p class="sign">立書人：（單位用印）<br><br>負責人：（核章）<br><br>連絡電話：${esc(d.phone)}</p>
-    <p class="center">中　華　民　國　${today}</p>
+    <p style="margin-top:60px">本單位　${esc(d.org)}　同意將場地押金計新台幣</p>
+    <p>1,500 元由　${esc(collector)}　（員工名字）領現，特例此書，以資證明。</p>
+    <p style="margin-top:40px">此致</p>
+    <p>宜蘭縣大同鄉公所（出納）</p>
+    <p class="sign" style="margin-top:70px">立書人：（單位用印）</p>
+    <p class="sign" style="margin-top:70px">負責人：（核章）</p>
+    <p class="sign" style="margin-top:70px">連絡電話：${esc(d.phone)}</p>
+    <p class="center" style="margin-top:110px">中　華　民　國　${today}</p>
   </div>
   <div class="page"><h2>退還場地保證金申請書</h2>
-    <p>一、本單位向貴所借用場地舉辦「${esc(d.activity)}」，已於 ${roc(d.end)} 活動結束，請貴所將場地保證金新台幣壹仟伍佰元整依規定辦理退還。</p>
-    <p>二、退款方式：${d.refund==='匯款'
-      ?`■匯款（匯款手續費由申請單位支付）<br>銀行 ${esc(d.bank)}　分行 ${esc(d.branch)}<br>帳號：${esc(d.account)}<br>戶名：${esc(d.accountName)}　【提供單位（個人）帳戶存摺影本】<br>□現金`
-      :`□匯款<br>■現金（由 ${esc(d.collector)} 代領）`}</p>
+    <p>一、本單位向貴所借用場地舉辦「${esc(d.activity)}」，已於　${roc(d.end)}　活動結束，請貴所將場地保證金新台幣壹仟伍佰元整依規定辦理退還。</p>
+    <p>二、退款方式：</p>
+    <p style="margin-left:40px">${d.refund==='匯款'
+      ?`■匯款：（匯款手續費由申請單位支付）<br>銀行　${esc(d.bank)}　　分行　${esc(d.branch)}<br>帳號：${esc(d.account)}<br>戶名：${esc(d.accountName)}　　【提供單位（個人）帳戶存摺影本】<br><br>□現金`
+      :`□匯款：（匯款手續費由申請單位支付）<br>銀行　　　　　　分行<br>帳號：<br>戶名：　　【提供單位（個人）帳戶存摺影本】<br><br>■現金（由　${esc(d.collector)}　代領）`}</p>
     <p>此致<br>宜蘭縣大同鄉公所</p>
-    <p class="sign">申請單位：${esc(d.org)}　（蓋章）<br>申　請　人：${esc(d.applicant)}　（蓋章）</p>
+    <p class="sign">申請單位：${esc(d.org)}　　（蓋章）<br>申　請　人：${esc(d.applicant)}　　（蓋章）</p>
     <p class="center">中　華　民　國　${today}</p>
-    <p>承辦單位／會辦單位（財經課（出納））／單位負責人／主計室：</p>
+    <table style="margin-top:20px">
+      <tr><td style="width:30%">承 辦 單 位</td><td style="width:35%">會 辦 單 位</td><td>單 位 負 責 人</td></tr>
+      <tr><td style="height:90px"></td><td>財經課（出納）</td><td></td></tr>
+      <tr><td style="height:70px"></td><td>主 計 室</td><td></td></tr>
+    </table>
   </div>
   <div class="page"><h2>領　　據</h2>
     <p>茲領到大同鄉公所退還本單位之場地借用保證金新台幣壹仟伍佰元整，屬實無訛。</p>
-    <p>此致<br>宜蘭縣大同鄉公所</p>
-    <p class="sign">具領單位：${esc(d.org)}（單位印記圖章）<br><br>具領人：${esc(d.refund==='代領'?d.collector:d.applicant)}<br><br>電話：${esc(d.phone)}<br><br>住址：${esc(d.address)}</p>
-    <p class="center">中　華　民　國　${today}</p>
+    <p style="margin-top:30px">此致<br>宜蘭縣大同鄉公所</p>
+    <div style="margin-left:30%;margin-top:50px;position:relative">
+      <p>具領單位：${esc(d.org)}</p>
+      <div style="position:absolute;left:190px;top:-30px;width:190px;height:190px;border:1.5px solid #999;color:#999;text-align:center;line-height:190px;font-size:11pt">單位印記圖章</div>
+      <p style="margin-top:110px">具領人：${esc(d.refund==='代領'?d.collector:d.applicant)}</p>
+      <p style="margin-top:60px">電話：${esc(d.phone)}</p>
+      <p style="margin-top:60px">住址：${esc(d.address)}</p>
+    </div>
+    <p class="center" style="margin-top:90px">中　華　民　國　${today}</p>
   </div>`;
 }
 async function api(action,payload){
