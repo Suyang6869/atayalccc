@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>場地租借線上申請｜宜蘭縣大同鄉泰雅生活館</title>
+<style>
+:root{--green:#14532d;--green2:#2e7d4f;--red:#b91c1c;--pink:#db2777;--cream:#faf6eb;--ink:#1f2937;--mut:#6b7280;--line:#e5dcc8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+header{background:var(--green);color:#fff;text-align:center;padding:22px 16px}
+header h1{margin:0;font-size:30px}
+main{max-width:760px;margin:auto;padding:22px 18px 60px}
+.bubble{background:var(--pink);color:#fff;border-radius:28px;padding:20px 24px;font-size:21px;font-weight:800;line-height:1.55;margin-bottom:22px}
+.bubble .yellow{color:#ffdc78}
+label{display:block;font-weight:800;font-size:20px;margin:20px 0 8px}
+input,select,textarea{width:100%;min-height:58px;border:3px solid var(--line);border-radius:18px;padding:12px 16px;font:inherit;background:#fff}
+textarea{min-height:96px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{flex:1;min-height:60px;border-radius:999px;border:3px solid var(--green);background:#fff;color:var(--green);font:inherit;font-weight:800;font-size:20px;cursor:pointer}
+.chip.on{background:var(--green);color:#fff}
+.fee{background:#e8f5ec;border-radius:24px;padding:18px 22px;margin:24px 0}
+.fee b{color:var(--green);font-size:26px}
+.bigbtn{display:block;width:100%;border:0;border-radius:28px;background:var(--red);color:#fff;padding:20px;font:inherit;font-size:26px;font-weight:900;cursor:pointer;margin-top:18px}
+.bigbtn.green{background:var(--green)}
+.note{color:var(--mut);font-size:16px}
+.warn{background:#fff;border:3px solid var(--pink);border-radius:24px;padding:16px 20px;margin-top:14px;font-weight:700}
+.hidden{display:none!important}
+#done{background:#fff;border:3px solid var(--green);border-radius:28px;padding:24px;margin-top:26px}
+footer{text-align:center;color:var(--mut);padding:24px;font-size:15px}
+footer a{color:var(--mut)}
+/* 列印表單 */
+#printArea{display:none}
+@media print{
+  body>*{display:none!important}
+  #printArea{display:block!important}
+  .page{page-break-after:always;font-family:"DFKai-SB","BiauKai","Noto Serif TC",serif;color:#000;font-size:14pt;line-height:1.9;padding:10mm}
+  .page h2{text-align:center;font-size:20pt;margin:0 0 24px}
+  .page table{width:100%;border-collapse:collapse}
+  .page td{border:1.5px solid #000;padding:10px 14px;vertical-align:middle}
+  .page .sign{margin-left:45%}
+  .page .center{text-align:center}
+}
+</style>
+</head>
+<body>
+<header><h1>場地租借線上申請</h1></header>
+<main>
+  <div class="bubble">Lokah su！請先填寫申請資料<br>使用前 <span class="yellow">7 天</span>提出申請，核准後 <span class="yellow">3 天內</span>匯款繳費<br>填完會產出申請書，列印用印後回傳</div>
+  <form id="form">
+    <label>租借場地</label>
+    <select id="venue" required>
+      <option value="簡報室（環教教室）">簡報室（環教教室）・可容納 40 人・每時段 3,000 元含保證金</option>
+      <option value="會議室">會議室・每時段 3,000 元含保證金</option>
+      <option value="展覽室">展覽室・每天 3,000 元含保證金</option>
+      <option value="大廳">大廳・每天 3,000 元含保證金</option>
+      <option value="室外廣場">室外廣場・每天 2,000 元含保證金</option>
+    </select>
+    <label>申請單位</label><input id="org" required placeholder="例：○○社區發展協會">
+    <div class="row2">
+      <div><label>申請人</label><input id="applicant" required></div>
+      <div><label>聯絡電話</label><input id="phone" required inputmode="tel" placeholder="0912-345-678"></div>
+    </div>
+    <label>Email（核准通知寄到這裡）</label><input id="email" type="email" required>
+    <label>聯絡地址</label><input id="address" required>
+    <label>活動名稱及內容說明</label><textarea id="activity" required></textarea>
+    <div class="row2">
+      <div><label>參加人數</label><input id="people" type="number" min="1" required></div>
+      <div><label>借用設備</label><input id="equipment" placeholder="例：投影機、麥克風"></div>
+    </div>
+    <div class="row2">
+      <div><label>使用日期（起）</label><input id="start" type="date" required></div>
+      <div><label>使用日期（迄）</label><input id="end" type="date" required></div>
+    </div>
+    <div id="sessionBox">
+      <label>使用時段（可多選）</label>
+      <div class="chips">
+        <button type="button" class="chip on" data-session="上午">上午 8–12</button>
+        <button type="button" class="chip" data-session="下午">下午 13–17</button>
+      </div>
+    </div>
+    <label>退保證金方式</label>
+    <div class="chips">
+      <button type="button" class="chip on" data-refund="匯款">匯款回單位帳戶</button>
+      <button type="button" class="chip" data-refund="代領">員工代領現金</button>
+    </div>
+    <div id="bankBox">
+      <div class="row2">
+        <div><label>銀行</label><input id="bank"></div>
+        <div><label>分行</label><input id="branch"></div>
+      </div>
+      <div class="row2">
+        <div><label>帳號</label><input id="account"></div>
+        <div><label>戶名</label><input id="accountName"></div>
+      </div>
+      <p class="note">匯款手續費由申請單位支付，並請提供帳戶存摺影本。</p>
+    </div>
+    <div id="collectorBox" class="hidden">
+      <label>代領員工姓名</label><input id="collector">
+      <div class="warn">請先決定好代領人：切結書和領據都會填這位的名字，之後領保證金的人必須是同一位。</div>
+    </div>
+    <div class="fee" id="feeBox"></div>
+    <button class="bigbtn" type="submit">送出申請並產出申請書</button>
+    <p class="note">送出後請列印產出的 PDF（申請書、切結書、退還保證金申請書、領據四張），用印後掃描 PDF 回傳，或正本寄送本館。</p>
+  </form>
+  <div id="done" class="hidden">
+    <h2 style="color:var(--green);margin-top:0">申請已送出</h2>
+    <p id="doneText"></p>
+    <button class="bigbtn green" id="printBtn" type="button">下載／列印申請書 PDF（四張）</button>
+    <label>用印後掃描 PDF 回傳</label>
+    <input id="scanFile" type="file" accept="application/pdf">
+    <button class="bigbtn" id="uploadBtn" type="button">上傳用印掃描檔</button>
+    <p class="note">也可以正本寄送：宜蘭縣大同鄉崙埤村朝陽 60 號 泰雅生活館收，電話 03-9802143。</p>
+  </div>
+
+  <div id="queryBox" style="background:#fff;border:3px solid var(--line);border-radius:28px;padding:24px;margin-top:26px">
+    <h2 style="color:var(--green);margin-top:0">查詢申請／上傳用印檔</h2>
+    <p class="note">已經送出申請的，用申請編號和聯絡電話查詢進度、上傳用印掃描 PDF，或重新列印申請書。</p>
+    <label>申請編號</label><input id="qId" placeholder="例：R20261223163000">
+    <label>聯絡電話</label><input id="qPhone" inputmode="tel">
+    <button class="bigbtn green" id="queryBtn" type="button">查詢</button>
+    <div id="queryResult" class="hidden">
+      <p id="queryText" style="font-weight:800"></p>
+      <button class="bigbtn green" id="qPrintBtn" type="button">重新列印申請書 PDF（四張）</button>
+      <label>上傳用印掃描 PDF</label>
+      <input id="qScanFile" type="file" accept="application/pdf">
+      <button class="bigbtn" id="qUploadBtn" type="button">上傳用印掃描檔</button>
+    </div>
+  </div>
+</main>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a></footer>
+<div id="printArea"></div>
+<script src="./config-rental.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const API=window.RENTAL_API_URL||'';
+const SESSION_VENUES=['簡報室（環教教室）','會議室'];
+let sessions=['上午'],refund='匯款',lastData=null,lastId='';
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function roc(dateStr){const d=new Date(dateStr+'T00:00:00');return (d.getFullYear()-1911)+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日';}
+function days(){const a=new Date($('start').value),b=new Date($('end').value);if(isNaN(a)||isNaN(b)||b<a)return 0;return Math.round((b-a)/86400000)+1;}
+function calc(){
+  const v=$('venue').value,d=days(),isSession=SESSION_VENUES.includes(v);
+  const units=isSession?d*sessions.length:d;
+  const cleanUnit=v==='室外廣場'?0:500,utilUnit=v==='室外廣場'?0:500;
+  let cleaning=cleanUnit*units;
+  if(d>=3)cleaning=Math.round(cleaning*0.8);
+  const fee=500*units+cleaning+utilUnit*units,deposit=1500;
+  return {units,days:d,fee,deposit,total:fee+deposit,cleaning};
+}
+function showFee(){
+  const c=calc(),v=$('venue').value,isSession=SESSION_VENUES.includes(v);
+  $('sessionBox').classList.toggle('hidden',!isSession);
+  $('feeBox').innerHTML=c.days?`<b>費用合計 ${c.total.toLocaleString()} 元</b><br>場地費 ${c.fee.toLocaleString()} 元＋保證金 ${c.deposit.toLocaleString()} 元（${c.days} 天${isSession?'・'+sessions.length+' 時段':''}${c.days>=3?'・清潔費八折':''}）`:'請選擇使用日期，系統自動計算費用。';
+}
+document.querySelectorAll('[data-session]').forEach(b=>b.onclick=()=>{
+  const s=b.dataset.session;
+  if(sessions.includes(s)&&sessions.length===1)return;
+  sessions=sessions.includes(s)?sessions.filter(x=>x!==s):[...sessions,s];
+  b.classList.toggle('on',sessions.includes(s));showFee();
+});
+document.querySelectorAll('[data-refund]').forEach(b=>b.onclick=()=>{
+  refund=b.dataset.refund;
+  document.querySelectorAll('[data-refund]').forEach(x=>x.classList.toggle('on',x===b));
+  $('bankBox').classList.toggle('hidden',refund!=='匯款');
+  $('collectorBox').classList.toggle('hidden',refund!=='代領');
+});
+['venue','start','end'].forEach(id=>$(id).addEventListener('change',showFee));
+const minDate=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+$('start').min=minDate;$('end').min=minDate;$('start').value=minDate;$('end').value=minDate;showFee();
+
+const DIGITS=['零','壹','貳','參','肆','伍','陸','柒','捌','玖'];
+function chineseAmount(n){
+  if(n===0)return '零';
+  const units=['','拾','佰','仟'],big=['','萬','億'];let s='',part=0,idx=0;
+  while(n>0){let chunk=n%10000,cs='';
+    for(let i=0;i<4;i++){const dgt=chunk%10;if(dgt)cs=DIGITS[dgt]+units[i]+cs;chunk=Math.floor(chunk/10);}
+    if(cs)s=cs+big[idx]+s;n=Math.floor(n/10000);idx++;}
+  return s;
+}
+function buildPrint(d){
+  const c=d.calc,isSession=SESSION_VENUES.includes(d.venue);
+  const timeText=isSession?`自 ${roc(d.start)} ${sessions.includes('上午')?'8':'13'} 時 0 分<br>至 ${roc(d.end)} ${sessions.includes('下午')?'17':'12'} 時 0 分　共 ${c.units} 時段`
+    :`自 ${roc(d.start)}<br>至 ${roc(d.end)}　共 ${c.days} 天`;
+  const today=roc(new Date().toISOString().slice(0,10));
+  const collector=d.refund==='代領'?d.collector:'＿＿＿＿＿＿';
+  $('printArea').innerHTML=`
+  <div class="page"><h2>宜蘭縣大同鄉公所場地借用申請書（所外）</h2>
+    <table>
+      <tr><td style="width:22%">場地名稱</td><td>${esc(d.venue)}</td><td style="width:16%">參加人數</td><td style="width:14%">${esc(d.people)} 人</td></tr>
+      <tr><td>活動名稱及<br>內容說明</td><td colspan="3">${esc(d.activity)}</td></tr>
+      <tr><td>使用日期及<br>時段</td><td colspan="3">${timeText}</td></tr>
+      <tr><td>借用設備</td><td colspan="3">${esc(d.equipment||'無')}</td></tr>
+    </table>
+    <p>茲申請使用上列活動場地及設備，保證遵守「宜蘭縣大同鄉公所場地使用管理自治條例」之規定，如有違反規定，接受隨時停止使用之處分及不退還場租費及保證金；若因使用不當導致任何設施或財物損壞，願負賠償責任，敬請　惠核。</p>
+    <p>此致<br>宜蘭縣大同鄉公所</p>
+    <p class="sign">申請單位：${esc(d.org)}　（單位用印）<br>申　請　人：${esc(d.applicant)}　（核章）<br>聯絡電話：${esc(d.phone)}<br>聯絡地址：${esc(d.address)}</p>
+    <p class="center">中　華　民　國　${today}</p>
+    <table><tr><td style="width:22%">收費金額</td><td>場地費：新台幣${chineseAmount(c.fee)}元整<br>保證金：新台幣${chineseAmount(c.deposit)}元整<br>合　計：新台幣${chineseAmount(c.total)}元整</td></tr></table>
+    <p>（以下欄位由承辦單位填寫）承辦單位／會辦單位／批示：</p>
+  </div>
+  <div class="page"><h2>切　結　書</h2>
+    <p>本單位　${esc(d.org)}　同意將場地押金計新台幣 1,500 元由　${esc(collector)}　（員工名字）領現，特例此書，以資證明。</p>
+    <p>此致<br>宜蘭縣大同鄉公所（出納）</p>
+    <p class="sign">立書人：（單位用印）<br><br>負責人：（核章）<br><br>連絡電話：${esc(d.phone)}</p>
+    <p class="center">中　華　民　國　${today}</p>
+  </div>
+  <div class="page"><h2>退還場地保證金申請書</h2>
+    <p>一、本單位向貴所借用場地舉辦「${esc(d.activity)}」，已於 ${roc(d.end)} 活動結束，請貴所將場地保證金新台幣壹仟伍佰元整依規定辦理退還。</p>
+    <p>二、退款方式：${d.refund==='匯款'
+      ?`■匯款（匯款手續費由申請單位支付）<br>銀行 ${esc(d.bank)}　分行 ${esc(d.branch)}<br>帳號：${esc(d.account)}<br>戶名：${esc(d.accountName)}　【提供單位（個人）帳戶存摺影本】<br>□現金`
+      :`□匯款<br>■現金（由 ${esc(d.collector)} 代領）`}</p>
+    <p>此致<br>宜蘭縣大同鄉公所</p>
+    <p class="sign">申請單位：${esc(d.org)}　（蓋章）<br>申　請　人：${esc(d.applicant)}　（蓋章）</p>
+    <p class="center">中　華　民　國　${today}</p>
+    <p>承辦單位／會辦單位（財經課（出納））／單位負責人／主計室：</p>
+  </div>
+  <div class="page"><h2>領　　據</h2>
+    <p>茲領到大同鄉公所退還本單位之場地借用保證金新台幣壹仟伍佰元整，屬實無訛。</p>
+    <p>此致<br>宜蘭縣大同鄉公所</p>
+    <p class="sign">具領單位：${esc(d.org)}（單位印記圖章）<br><br>具領人：${esc(d.refund==='代領'?d.collector:d.applicant)}<br><br>電話：${esc(d.phone)}<br><br>住址：${esc(d.address)}</p>
+    <p class="center">中　華　民　國　${today}</p>
+  </div>`;
+}
+async function api(action,payload){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...payload})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'送出失敗');return j.data;
+}
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d={venue:$('venue').value,org:$('org').value.trim(),applicant:$('applicant').value.trim(),
+    phone:$('phone').value.trim(),email:$('email').value.trim(),address:$('address').value.trim(),
+    activity:$('activity').value.trim(),people:$('people').value,equipment:$('equipment').value.trim(),
+    start:$('start').value,end:$('end').value,sessions:SESSION_VENUES.includes($('venue').value)?sessions:[],
+    refund,bank:$('bank').value.trim(),branch:$('branch').value.trim(),account:$('account').value.trim(),
+    accountName:$('accountName').value.trim(),collector:$('collector').value.trim(),calc:calc()};
+  if(!d.calc.days){alert('結束日期不能早於開始日期');return;}
+  if(refund==='代領'&&!d.collector){alert('請填寫代領員工姓名');return;}
+  if(refund==='匯款'&&(!d.bank||!d.account||!d.accountName)){alert('請填寫退款銀行、帳號和戶名');return;}
+  try{
+    if(API){const res=await api('submit',{data:d});lastId=res.id;}
+    else lastId='示意模式';
+    lastData=d;buildPrint(d);
+    $('doneText').textContent=(API?'申請編號：'+lastId+'。':'目前是示意模式，申請不會真的送出。')
+      +'請列印四張表單用印，再掃描 PDF 回傳或正本寄送。館方核准後會寄 email 通知匯款，請於核准後 3 天內繳清 '+d.calc.total.toLocaleString()+' 元。';
+    $('done').classList.remove('hidden');
+    $('done').scrollIntoView({behavior:'smooth'});
+  }catch(err){alert(err.message);}
+});
+$('printBtn').onclick=()=>window.print();
+$('uploadBtn').onclick=async()=>{
+  const f=$('scanFile').files[0];
+  if(!f){alert('請先選擇用印後的掃描 PDF');return;}
+  if(f.size>10*1024*1024){alert('檔案超過 10MB，請壓縮後再上傳');return;}
+  if(!API){alert('示意模式不會真的上傳');return;}
+  const base64=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.readAsDataURL(f);});
+  try{await api('uploadScan',{id:lastId,filename:f.name,base64});alert('上傳成功，館方會審核後通知您。');}
+  catch(err){alert(err.message);}
+};
+
+let queryData=null;
+$('queryBtn').onclick=async()=>{
+  if(!API){alert('示意模式無法查詢，請部署後端後再試');return;}
+  try{
+    const res=await api('query',{id:$('qId').value.trim(),phone:$('qPhone').value.trim()});
+    queryData=res;lastId=res.id;
+    $('queryText').textContent='狀態：'+res.status+'｜'+res.venue+'｜'+res.start+' 至 '+res.end+' '+(res.sessions||[]).join('、')+'｜合計 '+Number(res.total).toLocaleString()+' 元'+(res.scanUrl?'｜用印掃描檔已收到':'｜尚未收到用印掃描檔');
+    $('queryResult').classList.remove('hidden');
+  }catch(err){alert(err.message);}
+};
+$('qPrintBtn').onclick=()=>{if(queryData){buildPrint(queryData);window.print();}};
+$('qUploadBtn').onclick=async()=>{
+  const f=$('qScanFile').files[0];
+  if(!f){alert('請先選擇用印後的掃描 PDF');return;}
+  if(f.size>10*1024*1024){alert('檔案超過 10MB，請壓縮後再上傳');return;}
+  const base64=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.readAsDataURL(f);});
+  try{await api('uploadScan',{id:lastId,phone:$('qPhone').value.trim(),filename:f.name,base64});alert('上傳成功，館方會審核後通知您。');}
+  catch(err){alert(err.message);}
+};
+</script>
+</body>
+</html>

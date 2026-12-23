@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>場地租借後台｜泰雅生活館</title>
+<style>
+:root{--green:#14532d;--red:#b91c1c;--cream:#faf6eb;--ink:#1f2937;--mut:#6b7280;--line:#e5dcc8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{background:var(--green);color:#fff;text-align:center;padding:20px}
+header h1{margin:0;font-size:26px}
+main{max-width:900px;margin:auto;padding:20px 16px 60px}
+input{width:100%;min-height:56px;border:3px solid var(--line);border-radius:16px;padding:10px 14px;font:inherit;background:#fff}
+button{border:0;border-radius:999px;background:var(--green);color:#fff;min-height:50px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer}
+button.red{background:var(--red)}button.grey{background:#e5e7eb;color:#374151}
+.card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:18px;margin-bottom:16px}
+.tag{background:#e8f5ec;color:var(--green);border-radius:999px;padding:2px 14px;font-weight:800}
+.meta{color:var(--mut)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hidden{display:none!important}
+#toast{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.4);z-index:9}
+#toast div{background:#fff;border-radius:24px;padding:28px 36px;font-size:22px;font-weight:800}
+</style>
+</head>
+<body>
+<header><h1>場地租借後台</h1></header>
+<main>
+  <div id="login">
+    <p>請輸入後台密碼</p>
+    <input id="password" type="password">
+    <p><button id="loginBtn" style="width:100%">登入</button></p>
+    <p class="meta" id="loginMsg"></p>
+  </div>
+  <div id="list" class="hidden"></div>
+</main>
+<div id="toast"><div id="toastText"></div></div>
+<script src="./config-rental.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const API=window.RENTAL_API_URL||'';
+let password='',fails=0;
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){$('toastText').textContent=t;$('toast').style.display='grid';setTimeout(()=>$('toast').style.display='none',1600);}
+async function api(action,payload){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,password,...payload})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'失敗');return j.data;
+}
+async function load(){
+  const rows=await api('adminList',{});
+  $('login').classList.add('hidden');$('list').classList.remove('hidden');
+  $('list').innerHTML=rows.length?rows.map(r=>`<div class="card">
+    <span class="tag">${esc(r['狀態'])}</span> <b>${esc(r['場地'])}</b>
+    <div>${esc(r['申請單位'])}｜${esc(r['申請人'])}｜${esc(r['電話'])}</div>
+    <div class="meta">${esc(String(r['起日']).slice(0,10))} 至 ${esc(String(r['迄日']).slice(0,10))} ${esc(r['時段'])}｜${esc(r['人數'])} 人｜合計 ${Number(r['合計']).toLocaleString()} 元</div>
+    <div>${esc(r['活動內容'])}</div>
+    <div class="meta">退保證金：${esc(r['退保證金方式'])}${r['代領人']?'（代領人：'+esc(r['代領人'])+'）':''}</div>
+    ${r['用印掃描檔']?`<div><a href="${esc(r['用印掃描檔'])}" target="_blank" rel="noopener">看用印掃描檔 ↗</a></div>`:'<div class="meta">尚未回傳用印掃描檔</div>'}
+    <div class="btns">
+      ${['待繳費','已核准','已退保證金','駁回'].map(s=>`<button data-id="${esc(r['編號'])}" data-status="${s}" class="${s==='駁回'?'red':s==='已核准'?'':'grey'}">${s}</button>`).join('')}
+    </div></div>`).join(''):'<p>目前沒有申請。</p>';
+  document.querySelectorAll('[data-status]').forEach(b=>b.onclick=async()=>{
+    try{await api('adminStatus',{id:b.dataset.id,status:b.dataset.status});toast('已改為'+b.dataset.status);load();}
+    catch(e){toast(e.message);}
+  });
+}
+$('loginBtn').onclick=async()=>{
+  if(!API){$('loginMsg').textContent='尚未設定後端網址（config-rental.js）';return;}
+  if(fails>=3){$('loginMsg').textContent='密碼錯誤太多次，請稍後再試';return;}
+  password=$('password').value;
+  try{await load();}
+  catch(e){if(e.message.includes('密碼'))fails++;$('loginMsg').textContent=e.message+(fails?'（已錯 '+fails+' 次）':'');}
+};
+</script>
+</body>
+</html>
