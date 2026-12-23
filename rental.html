@@ -132,7 +132,17 @@ footer a{color:var(--mut)}
     </div>
   </div>
 </main>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v2</span></footer>
+<div id="successModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:28px;padding:32px;max-width:520px;width:100%;text-align:center">
+    <h2 style="color:var(--green);margin-top:0">申請已送出</h2>
+    <p style="font-size:19px">您的申請編號是</p>
+    <p id="successId" style="font-size:30px;font-weight:900;color:var(--red);letter-spacing:1px"></p>
+    <p style="font-size:18px">請記下編號，之後查詢進度、上傳用印掃描檔都要用編號和聯絡電話。</p>
+    <button class="bigbtn green" id="copyIdBtn" type="button">複製編號</button>
+    <button class="bigbtn" id="successOkBtn" type="button">好，我記下了</button>
+  </div>
+</div>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v3</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -283,6 +293,8 @@ $('uploadBtn').onclick=async()=>{
   catch(err){alert(err.message);}
 };
 
+$('successOkBtn').onclick=()=>$('successModal').classList.add('hidden');
+$('copyIdBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastId);alert('編號已複製');}catch(e){alert(lastId);}};
 let queryData=null;
 $('queryBtn').onclick=async()=>{
   if(!API){alert('示意模式無法查詢，請部署後端後再試');return;}
