@@ -107,16 +107,6 @@ footer a{color:var(--mut)}
     <button class="bigbtn" type="submit">送出申請並產出申請書</button>
     <p class="note">送出後請列印產出的 PDF（申請書、切結書、退還保證金申請書、領據四張），用印後掃描 PDF 回傳，或正本寄送本館。</p>
   </form>
-  <div id="done" class="hidden">
-    <h2 style="color:var(--green);margin-top:0">申請已送出</h2>
-    <p id="doneText"></p>
-    <button class="bigbtn green" id="printBtn" type="button">下載／列印申請書 PDF（四張）</button>
-    <label>用印後掃描 PDF 回傳</label>
-    <input id="scanFile" type="file" accept="application/pdf">
-    <button class="bigbtn" id="uploadBtn" type="button">上傳用印掃描檔</button>
-    <p class="note">也可以正本寄送：宜蘭縣大同鄉崙埤村朝陽 60 號 泰雅生活館收，電話 03-9802143。</p>
-  </div>
-
   <div id="queryBox" style="background:#fff;border:3px solid var(--line);border-radius:28px;padding:24px;margin-top:26px">
     <h2 style="color:var(--green);margin-top:0">查詢申請／上傳用印檔</h2>
     <p class="note">已經送出申請的，用申請編號和聯絡電話查詢進度、上傳用印掃描 PDF，或重新列印申請書。</p>
@@ -139,10 +129,11 @@ footer a{color:var(--mut)}
     <p id="successId" style="font-size:30px;font-weight:900;color:var(--red);letter-spacing:1px"></p>
     <p style="font-size:18px">請記下編號，之後查詢進度、上傳用印掃描檔都要用編號和聯絡電話。</p>
     <button class="bigbtn green" id="copyIdBtn" type="button">複製編號</button>
-    <button class="bigbtn" id="successOkBtn" type="button">好，我記下了</button>
+    <p style="text-align:left;font-size:17px;line-height:1.7"><b>注意事項：</b><br>1. 請列印四張表單（申請書、切結書、退還保證金申請書、領據），用印後掃描 PDF 回傳，或正本寄送本館。<br>2. 館方核准後會寄 email 通知匯款，請於核准後 3 天內繳清。<br>3. 之後查詢進度、上傳用印檔，請用申請編號和聯絡電話。</p>
+    <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v4</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v5</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -276,25 +267,11 @@ $('form').addEventListener('submit',async e=>{
     if(API){const res=await api('rentalSubmit',{data:d});lastId=res.id;}
     else lastId='示意模式';
     lastData=d;buildPrint(d);
-    $('doneText').textContent=(API?'申請編號：'+lastId+'。':'目前是示意模式，申請不會真的送出。')
-      +'請列印四張表單用印，再掃描 PDF 回傳或正本寄送。館方核准後會寄 email 通知匯款，請於核准後 3 天內繳清 '+d.calc.total.toLocaleString()+' 元。';
-    $('done').classList.remove('hidden');
-    $('done').scrollIntoView({behavior:'smooth'});
     if(API){$('successId').textContent=lastId;$('successModal').classList.remove('hidden');}
   }catch(err){alert(err.message);}
 });
-$('printBtn').onclick=()=>window.print();
-$('uploadBtn').onclick=async()=>{
-  const f=$('scanFile').files[0];
-  if(!f){alert('請先選擇用印後的掃描 PDF');return;}
-  if(f.size>10*1024*1024){alert('檔案超過 10MB，請壓縮後再上傳');return;}
-  if(!API){alert('示意模式不會真的上傳');return;}
-  const base64=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.readAsDataURL(f);});
-  try{await api('rentalUploadScan',{id:lastId,filename:f.name,base64});alert('上傳成功，館方會審核後通知您。');}
-  catch(err){alert(err.message);}
-};
 
-$('successOkBtn').onclick=()=>$('successModal').classList.add('hidden');
+$('successOkBtn').onclick=()=>{$('successModal').classList.add('hidden');window.print();};
 $('copyIdBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastId);alert('編號已複製');}catch(e){alert(lastId);}};
 let queryData=null;
 $('queryBtn').onclick=async()=>{
