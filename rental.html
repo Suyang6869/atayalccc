@@ -243,7 +243,7 @@ $('form').addEventListener('submit',async e=>{
   if(refund==='代領'&&!d.collector){alert('請填寫代領員工姓名');return;}
   if(refund==='匯款'&&(!d.bank||!d.account||!d.accountName)){alert('請填寫退款銀行、帳號和戶名');return;}
   try{
-    if(API){const res=await api('submit',{data:d});lastId=res.id;}
+    if(API){const res=await api('rentalSubmit',{data:d});lastId=res.id;}
     else lastId='示意模式';
     lastData=d;buildPrint(d);
     $('doneText').textContent=(API?'申請編號：'+lastId+'。':'目前是示意模式，申請不會真的送出。')
@@ -259,7 +259,7 @@ $('uploadBtn').onclick=async()=>{
   if(f.size>10*1024*1024){alert('檔案超過 10MB，請壓縮後再上傳');return;}
   if(!API){alert('示意模式不會真的上傳');return;}
   const base64=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.readAsDataURL(f);});
-  try{await api('uploadScan',{id:lastId,filename:f.name,base64});alert('上傳成功，館方會審核後通知您。');}
+  try{await api('rentalUploadScan',{id:lastId,filename:f.name,base64});alert('上傳成功，館方會審核後通知您。');}
   catch(err){alert(err.message);}
 };
 
@@ -267,7 +267,7 @@ let queryData=null;
 $('queryBtn').onclick=async()=>{
   if(!API){alert('示意模式無法查詢，請部署後端後再試');return;}
   try{
-    const res=await api('query',{id:$('qId').value.trim(),phone:$('qPhone').value.trim()});
+    const res=await api('rentalQuery',{id:$('qId').value.trim(),phone:$('qPhone').value.trim()});
     queryData=res;lastId=res.id;
     $('queryText').textContent='狀態：'+res.status+'｜'+res.venue+'｜'+res.start+' 至 '+res.end+' '+(res.sessions||[]).join('、')+'｜合計 '+Number(res.total).toLocaleString()+' 元'+(res.scanUrl?'｜用印掃描檔已收到':'｜尚未收到用印掃描檔');
     $('queryResult').classList.remove('hidden');
@@ -279,7 +279,7 @@ $('qUploadBtn').onclick=async()=>{
   if(!f){alert('請先選擇用印後的掃描 PDF');return;}
   if(f.size>10*1024*1024){alert('檔案超過 10MB，請壓縮後再上傳');return;}
   const base64=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.readAsDataURL(f);});
-  try{await api('uploadScan',{id:lastId,phone:$('qPhone').value.trim(),filename:f.name,base64});alert('上傳成功，館方會審核後通知您。');}
+  try{await api('rentalUploadScan',{id:lastId,phone:$('qPhone').value.trim(),filename:f.name,base64});alert('上傳成功，館方會審核後通知您。');}
   catch(err){alert(err.message);}
 };
 </script>

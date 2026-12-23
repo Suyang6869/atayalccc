@@ -48,7 +48,7 @@ async function api(action,payload){
   const j=await r.json();if(!j.ok)throw new Error(j.error||'失敗');return j.data;
 }
 async function load(){
-  const rows=await api('adminList',{});
+  const rows=await api('rentalAdminList',{});
   $('login').classList.add('hidden');$('list').classList.remove('hidden');
   $('list').innerHTML=rows.length?rows.map(r=>`<div class="card">
     <span class="tag">${esc(r['狀態'])}</span> <b>${esc(r['場地'])}</b>
@@ -61,7 +61,7 @@ async function load(){
       ${['待繳費','已核准','已退保證金','駁回'].map(s=>`<button data-id="${esc(r['編號'])}" data-status="${s}" class="${s==='駁回'?'red':s==='已核准'?'':'grey'}">${s}</button>`).join('')}
     </div></div>`).join(''):'<p>目前沒有申請。</p>';
   document.querySelectorAll('[data-status]').forEach(b=>b.onclick=async()=>{
-    try{await api('adminStatus',{id:b.dataset.id,status:b.dataset.status});toast('已改為'+b.dataset.status);load();}
+    try{await api('rentalAdminStatus',{id:b.dataset.id,status:b.dataset.status});toast('已改為'+b.dataset.status);load();}
     catch(e){toast(e.message);}
   });
 }
