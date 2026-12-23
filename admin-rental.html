@@ -24,7 +24,7 @@ button.red{background:var(--red)}button.grey{background:#e5e7eb;color:#374151}
 </style>
 </head>
 <body>
-<header><h1>場地租借後台</h1></header>
+<header style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h1>場地租借後台</h1><button id="logoutBtn" class="red hidden" type="button">登出</button></header>
 <main>
   <div id="login">
     <p>請輸入後台密碼</p>
@@ -41,6 +41,7 @@ button.red{background:var(--red)}button.grey{background:#e5e7eb;color:#374151}
 const $=id=>document.getElementById(id);
 const API=window.RENTAL_API_URL||'';
 let password='',fails=0;
+const esc2=1;
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(t){$('toastText').textContent=t;$('toast').style.display='grid';setTimeout(()=>$('toast').style.display='none',1600);}
 async function api(action,payload){
@@ -49,7 +50,7 @@ async function api(action,payload){
 }
 async function load(){
   const rows=await api('rentalAdminList',{});
-  $('login').classList.add('hidden');$('list').classList.remove('hidden');
+  $('login').classList.add('hidden');$('list').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');
   $('list').innerHTML=rows.length?rows.map(r=>`<div class="card">
     <span class="tag">${esc(r['狀態'])}</span> <b>${esc(r['場地'])}</b>
     <div>${esc(r['申請單位'])}｜${esc(r['申請人'])}｜${esc(r['電話'])}</div>
@@ -72,6 +73,7 @@ $('loginBtn').onclick=async()=>{
   try{await load();}
   catch(e){if(e.message.includes('密碼'))fails++;$('loginMsg').textContent=e.message+(fails?'（已錯 '+fails+' 次）':'');}
 };
+$('logoutBtn').onclick=()=>{password='';$('password').value='';$('list').innerHTML='';$('list').classList.add('hidden');$('logoutBtn').classList.add('hidden');$('login').classList.remove('hidden');$('loginMsg').textContent='已登出';};
 </script>
 </body>
 </html>
