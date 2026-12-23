@@ -142,7 +142,7 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">好，我記下了</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v3</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v4</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -280,6 +280,7 @@ $('form').addEventListener('submit',async e=>{
       +'請列印四張表單用印，再掃描 PDF 回傳或正本寄送。館方核准後會寄 email 通知匯款，請於核准後 3 天內繳清 '+d.calc.total.toLocaleString()+' 元。';
     $('done').classList.remove('hidden');
     $('done').scrollIntoView({behavior:'smooth'});
+    if(API){$('successId').textContent=lastId;$('successModal').classList.remove('hidden');}
   }catch(err){alert(err.message);}
 });
 $('printBtn').onclick=()=>window.print();
