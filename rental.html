@@ -51,6 +51,10 @@ footer a{color:var(--mut)}
 <header><h1>場地租借線上申請</h1></header>
 <main>
   <div class="bubble">Lokah su！請先填寫申請資料<br>使用前 <span class="yellow">7 天</span>提出申請，核准後 <span class="yellow">3 天內</span>匯款繳費<br>填完會產出申請書，列印用印後回傳</div>
+  <div style="display:flex;gap:14px;margin:18px 0">
+    <button id="tabApply" type="button" style="flex:1;padding:20px 8px;font-size:24px;font-weight:900;border-radius:22px;border:3px solid var(--green);background:var(--green);color:#fff;cursor:pointer">我要申請</button>
+    <button id="tabQuery" type="button" style="flex:1;padding:20px 8px;font-size:24px;font-weight:900;border-radius:22px;border:3px solid var(--green);background:#fff;color:var(--green);cursor:pointer">查詢／上傳用印檔</button>
+  </div>
   <form id="form">
     <label>租借場地</label>
     <select id="venue" required>
@@ -106,8 +110,10 @@ footer a{color:var(--mut)}
     <div class="fee" id="feeBox"></div>
     <button class="bigbtn" type="submit">送出申請並產出申請書</button>
     <p class="note">送出後請列印產出的 PDF（申請書、切結書、退還保證金申請書、領據四張），用印後掃描 PDF 回傳，或正本寄送本館。</p>
+    <p id="idDisplay" class="hidden" style="text-align:center;font-size:26px;font-weight:900;color:var(--red);margin:14px 0"></p>
+    <button class="bigbtn green" id="printAfterBtn" type="button">列印申請書（四張）</button><p class="note" style="display:none"></p>
   </form>
-  <div id="queryBox" style="background:#fff;border:3px solid var(--line);border-radius:28px;padding:24px;margin-top:26px">
+  <div id="queryBox" class="hidden" style="background:#fff;border:3px solid var(--line);border-radius:28px;padding:24px;margin-top:26px">
     <h2 style="color:var(--green);margin-top:0">查詢申請／上傳用印檔</h2>
     <p class="note">已經送出申請的，用申請編號和聯絡電話查詢進度、上傳用印掃描 PDF，或重新列印申請書。</p>
     <label>申請編號</label><input id="qId" placeholder="例：R20261223163000">
@@ -133,7 +139,7 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v5</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v8</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -267,12 +273,24 @@ $('form').addEventListener('submit',async e=>{
     if(API){const res=await api('rentalSubmit',{data:d});lastId=res.id;}
     else lastId='示意模式';
     lastData=d;buildPrint(d);
-    if(API){$('successId').textContent=lastId;$('successModal').classList.remove('hidden');}
+    if(API){$('idDisplay').textContent='申請編號：'+lastId;$('idDisplay').classList.remove('hidden');$('successId').textContent=lastId;$('successModal').classList.remove('hidden');}
   }catch(err){alert(err.message);}
 });
 
 $('successOkBtn').onclick=()=>{$('successModal').classList.add('hidden');window.print();};
 $('copyIdBtn').onclick=async()=>{try{await navigator.clipboard.writeText(lastId);alert('編號已複製');}catch(e){alert(lastId);}};
+$('printAfterBtn').onclick=()=>{if(!lastData){alert('請先送出申請，再列印申請書');return;}buildPrint(lastData);window.print();};
+
+function showTab(q){
+  $('form').classList.toggle('hidden',q);
+  $('queryBox').classList.toggle('hidden',!q);
+  $('tabApply').style.background=q?'#fff':'var(--green)';
+  $('tabApply').style.color=q?'var(--green)':'#fff';
+  $('tabQuery').style.background=q?'var(--green)':'#fff';
+  $('tabQuery').style.color=q?'#fff':'var(--green)';
+}
+$('tabApply').onclick=()=>showTab(false);
+$('tabQuery').onclick=()=>showTab(true);
 let queryData=null;
 $('queryBtn').onclick=async()=>{
   if(!API){alert('示意模式無法查詢，請部署後端後再試');return;}
