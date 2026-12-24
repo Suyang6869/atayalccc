@@ -142,7 +142,7 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v17</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v18</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -200,7 +200,7 @@ function printForms(){setTimeout(()=>window.print(),700);}
 function buildPrint(d){
   const c=d.calc,isSession=SESSION_VENUES.includes(d.venue);
   const P=(x,y)=>`left:${(x/595.32*100).toFixed(2)}%;top:${((y+0)/841.92*100).toFixed(2)}%`;
-  const F=(x,y,t,w)=>`<span class="f" style="left:${(x/595.32*100).toFixed(2)}%;top:${(y/841.92*100).toFixed(2)}%${w?';width:'+(w/595.32*100).toFixed(2)+'%':''};background:transparent">${esc(t)}</span>`;
+  const F=(x,y,t,w)=>`<span class="f" style="left:${(x/595.32*100).toFixed(2)}%;top:${((y-2.8)/841.92*100).toFixed(2)}%${w?';width:'+(w/595.32*100).toFixed(2)+'%':''};background:transparent">${esc(t)}</span>`;
   const F1=F;
   const rocParts=iso=>{const[a,b,cc]=iso.split('-').map(Number);return[a-1911,b,cc];};
   const [sy,sm,sd]=rocParts(d.start),[ey,em,ed]=rocParts(d.end);
@@ -217,8 +217,8 @@ function buildPrint(d){
     ${F1(175,258,d.equipment||'')}
     ${F1(320,444,d.org)}${F1(320,478,d.applicant)}${F1(320,512,phoneDisp)}${F1(320,546,d.address,200)}
     ${F1(352,574,ty)}${F1(432,574,tm)}${F1(492,574,td)}
-    <span class="cover" style="left:49.7%;top:72.5%;width:20%;height:9.5%"></span>
-    ${F1(300,617,chineseAmount(c.fee)+'元整')}${F1(300,641,chineseAmount(c.deposit)+'元整')}${F1(300,665,chineseAmount(c.total)+'元整')}
+    
+    ${F1(300,617,chineseAmount(c.fee)+'元整')}${F1(300,641,chineseAmount(c.deposit)+'元整')}<b>${F1(300,665,chineseAmount(c.total)+'元整')}</b>
   </div>
   <div class="page"><img class="bg" src="${FORM_IMGS[1]}">
     ${F(190,148,d.org,150)}${F(165,202,collector,65)}
