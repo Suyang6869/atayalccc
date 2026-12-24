@@ -142,7 +142,7 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v13</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v15</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -199,7 +199,8 @@ FORM_IMGS.forEach(src=>{const i=new Image();i.src=src;});
 function printForms(){setTimeout(()=>window.print(),700);}
 function buildPrint(d){
   const c=d.calc,isSession=SESSION_VENUES.includes(d.venue);
-  const P=(x,y)=>`left:${(x/595.32*100).toFixed(2)}%;top:${((y-14.2)/841.92*100).toFixed(2)}%`;
+  const P=(x,y)=>`left:${(x/595.32*100).toFixed(2)}%;top:${((y+0)/841.92*100).toFixed(2)}%`;
+  const F1=(x,y,t,w)=>`<span class="f" style="left:${(4+0.92*x/595.32*100).toFixed(2)}%;top:${(0.8+0.92*(y)/841.92*100).toFixed(2)}%${w?';width:'+(0.92*w/595.32*100).toFixed(2)+'%':''}">${esc(t)}</span>`;
   const F=(x,y,t,w)=>`<span class="f" style="${P(x,y)}${w?';width:'+(w/595.32*100).toFixed(2)+'%':''}">${esc(t)}</span>`;
   const rocParts=iso=>{const[a,b,cc]=iso.split('-').map(Number);return[a-1911,b,cc];};
   const [sy,sm,sd]=rocParts(d.start),[ey,em,ed]=rocParts(d.end);
@@ -208,16 +209,16 @@ function buildPrint(d){
   const collector=d.refund==='代領'?d.collector:'';const phoneDisp=String(d.phone||'').startsWith('9')?'0'+d.phone:d.phone;
   $('printArea').innerHTML=`
   <div class="page"><img class="bg" src="${FORM_IMGS[0]}">
-    ${F(175,84,d.venue)}${F(445,84,d.people)}
-    ${F(175,118,d.activity,335)}
-    ${F(218,188,sy)}${F(258,188,sm)}${F(299,188,sd)}${F(340,188,sh)}${F(380,188,isSession?0:'')}
-    ${F(218,224,ey)}${F(258,224,em)}${F(299,224,ed)}${F(340,224,eh)}${F(380,224,isSession?0:'')}
-    ${F(470,206,c.units)}
-    ${F(175,258,d.equipment||'')}
-    ${F(320,444,d.org)}${F(320,478,d.applicant)}${F(320,512,phoneDisp)}${F(320,546,d.address,200)}
-    ${F(352,574,ty)}${F(432,574,tm)}${F(492,574,td)}
-    <span class="cover" style="${P(296,610)};width:20%;height:9.5%"></span>
-    ${F(300,617,chineseAmount(c.fee)+'元整')}${F(300,641,chineseAmount(c.deposit)+'元整')}${F(300,665,chineseAmount(c.total)+'元整')}
+    ${F1(175,84,d.venue)}${F1(445,84,d.people)}
+    ${F1(175,118,d.activity,335)}
+    ${F1(218,188,sy)}${F1(258,188,sm)}${F1(299,188,sd)}${F1(340,188,sh)}${F1(380,188,isSession?0:'')}
+    ${F1(218,224,ey)}${F1(258,224,em)}${F1(299,224,ed)}${F1(340,224,eh)}${F1(380,224,isSession?0:'')}
+    ${F1(470,206,c.units)}
+    ${F1(175,258,d.equipment||'')}
+    ${F1(320,444,d.org)}${F1(320,478,d.applicant)}${F1(320,512,phoneDisp)}${F1(320,546,d.address,200)}
+    ${F1(352,574,ty)}${F1(432,574,tm)}${F1(492,574,td)}
+    <span class="cover" style="left:49.7%;top:67.5%;width:18.4%;height:8.7%"></span>
+    ${F1(300,617,chineseAmount(c.fee)+'元整')}${F1(300,641,chineseAmount(c.deposit)+'元整')}${F1(300,665,chineseAmount(c.total)+'元整')}
   </div>
   <div class="page"><img class="bg" src="${FORM_IMGS[1]}">
     ${F(190,148,d.org,150)}${F(165,202,collector,65)}
