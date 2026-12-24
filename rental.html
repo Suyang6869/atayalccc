@@ -142,7 +142,7 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v18</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v19</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -200,7 +200,7 @@ function printForms(){setTimeout(()=>window.print(),700);}
 function buildPrint(d){
   const c=d.calc,isSession=SESSION_VENUES.includes(d.venue);
   const P=(x,y)=>`left:${(x/595.32*100).toFixed(2)}%;top:${((y+0)/841.92*100).toFixed(2)}%`;
-  const F=(x,y,t,w)=>`<span class="f" style="left:${(x/595.32*100).toFixed(2)}%;top:${((y-2.8)/841.92*100).toFixed(2)}%${w?';width:'+(w/595.32*100).toFixed(2)+'%':''};background:transparent">${esc(t)}</span>`;
+  const F=(x,y,t,w)=>`<span class="f" style="left:${(x/595.32*100).toFixed(2)}%;top:${((y-5.6)/841.92*100).toFixed(2)}%${w?';width:'+(w/595.32*100).toFixed(2)+'%':''};background:transparent">${esc(t)}</span>`;
   const F1=F;
   const rocParts=iso=>{const[a,b,cc]=iso.split('-').map(Number);return[a-1911,b,cc];};
   const [sy,sm,sd]=rocParts(d.start),[ey,em,ed]=rocParts(d.end);
@@ -216,25 +216,25 @@ function buildPrint(d){
     ${F1(470,206,c.units)}
     ${F1(175,258,d.equipment||'')}
     ${F1(320,444,d.org)}${F1(320,478,d.applicant)}${F1(320,512,phoneDisp)}${F1(320,546,d.address,200)}
-    ${F1(352,574,ty)}${F1(432,574,tm)}${F1(492,574,td)}
+    ${F1(318,574,ty)}${F1(398,574,tm)}${F1(458,574,td)}
     
     ${F1(300,617,chineseAmount(c.fee)+'元整')}${F1(300,641,chineseAmount(c.deposit)+'元整')}<b>${F1(300,665,chineseAmount(c.total)+'元整')}</b>
   </div>
   <div class="page"><img class="bg" src="${FORM_IMGS[1]}">
     ${F(190,148,d.org,150)}${F(165,202,collector,65)}
-    ${F(168,540,phoneDisp)}${F(255,652,ty)}${F(305,652,tm)}${F(355,652,td)}
+    ${F(168,540,phoneDisp)}${F(221,652,ty)}${F(271,652,tm)}${F(321,652,td)}
   </div>
   <div class="page"><img class="bg" src="${FORM_IMGS[2]}">
     ${F(295,106,d.activity,180)}${F(122,142,ey)}${F(172,142,em)}${F(222,142,ed)}
     ${d.refund==='匯款'?F(104,249,'✔'):F(104,393,'✔')}
     ${d.refund==='匯款'?F(150,286,d.bank,90)+F(278,286,d.branch,120)+F(165,322,d.account)+F(165,358,d.accountName,110):F(170,393,collector?'（由 '+collector+' 代領）':'')}
     ${F(165,502,d.org,105)}${F(165,538,d.applicant,105)}
-    ${F(262,574,ty)}${F(350,574,tm)}${F(440,574,td)}
+    ${F(228,574,ty)}${F(316,574,tm)}${F(406,574,td)}
   </div>
   <div class="page"><img class="bg" src="${FORM_IMGS[3]}">
     ${F(175,326,d.org,200)}${F(160,429,d.refund==='代領'?collector:d.applicant)}
     ${F(145,484,phoneDisp)}${F(145,542,d.address,360)}
-    ${F(222,686,ty)}${F(325,686,tm)}${F(435,686,td)}
+    ${F(188,686,ty)}${F(291,686,tm)}${F(401,686,td)}
   </div>`;
 }
 async function api(action,payload){
