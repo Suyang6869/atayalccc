@@ -61,7 +61,7 @@ footer a{color:var(--mut)}
   <form id="form">
     <label>租借場地</label>
     <select id="venue" required>
-      <option value="簡報室（環教教室）">簡報室（環教教室）・可容納 40 人・每時段 3,000 元含保證金</option>
+      <option value="簡報室">簡報室・可容納 40 人・每時段 3,000 元含保證金</option>
       <option value="會議室">會議室・每時段 3,000 元含保證金</option>
       <option value="展覽室">展覽室・每天 3,000 元含保證金</option>
       <option value="大廳">大廳・每天 3,000 元含保證金</option>
@@ -142,14 +142,14 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v20</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v21</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const API=window.RENTAL_API_URL||'';
-const SESSION_VENUES=['簡報室（環教教室）','會議室'];
+const SESSION_VENUES=['簡報室','會議室'];
 let sessions=['上午'],refund='匯款',lastData=null,lastId='';
 const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function roc(dateStr){const d=new Date(dateStr+'T00:00:00');return (d.getFullYear()-1911)+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日';}
