@@ -142,7 +142,7 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v15</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v16</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -200,8 +200,8 @@ function printForms(){setTimeout(()=>window.print(),700);}
 function buildPrint(d){
   const c=d.calc,isSession=SESSION_VENUES.includes(d.venue);
   const P=(x,y)=>`left:${(x/595.32*100).toFixed(2)}%;top:${((y+0)/841.92*100).toFixed(2)}%`;
-  const F1=(x,y,t,w)=>`<span class="f" style="left:${(4+0.92*x/595.32*100).toFixed(2)}%;top:${(0.8+0.92*(y)/841.92*100).toFixed(2)}%${w?';width:'+(0.92*w/595.32*100).toFixed(2)+'%':''}">${esc(t)}</span>`;
-  const F=(x,y,t,w)=>`<span class="f" style="${P(x,y)}${w?';width:'+(w/595.32*100).toFixed(2)+'%':''}">${esc(t)}</span>`;
+  const F=(x,y,t,w)=>`<span class="f" style="left:${(4+0.92*x/595.32*100).toFixed(2)}%;top:${(0.8+0.92*y/841.92*100).toFixed(2)}%${w?';width:'+(0.92*w/595.32*100).toFixed(2)+'%':''};background:transparent">${esc(t)}</span>`;
+  const F1=F;
   const rocParts=iso=>{const[a,b,cc]=iso.split('-').map(Number);return[a-1911,b,cc];};
   const [sy,sm,sd]=rocParts(d.start),[ey,em,ed]=rocParts(d.end);
   const today=new Date();const ty=today.getFullYear()-1911,tm=today.getMonth()+1,td=today.getDate();
