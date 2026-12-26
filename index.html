@@ -102,6 +102,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .wxcard a.cam{background:var(--green);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:12px 16px;white-space:nowrap}
 .wxcard.blue{border-left-color:#1e5a8c}.wxcard.blue .temp{color:#1e5a8c}.wxcard.blue a.cam{background:#1e5a8c}
 .wxcard.purple{border-left-color:#7a46a0}.wxcard.purple .temp{color:#7a46a0}.wxcard.purple a.cam{background:#7a46a0}
+.wx{gap:0;background:#fff;border:2px solid #e3ddcf;border-radius:20px;padding:8px 18px}
+.wxcard{border:none;border-radius:0;padding:10px 4px;border-bottom:1px solid #eee}
+.wxcard:last-child{border-bottom:none}
+.wxcard h3{font-size:20px}.wxcard .sub{display:none}.wxcard .cond{font-size:16px;margin:0}
+.wxcard .temp{font-size:30px}.wxcard a.cam{padding:8px 12px;font-size:15px}
+#videoPlayer{max-width:640px}
 </style>
 </head>
 <body>
@@ -129,14 +135,6 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   </div>
   <div id="loading" class="empty">載入網站資料中…</div>
   <div id="front" class="hidden">
-    <section id="videoSection">
-      <h2>影音探索<small>VIDEO</small></h2>
-      <div id="videoPlayer"><button id="muteBadge" type="button">🔇 靜音中・點我開聲音</button></div>
-      <h3 id="videoTitle"></h3>
-      <p id="videoDesc"></p>
-      <p><a id="videoLink" target="_blank" rel="noopener noreferrer">在 YouTube 觀看 ↗</a></p>
-      <p class="meta">介紹影片靜音自動播放，點右上角開聲音看完整版。</p>
-    </section>
     <section id="weather">
       <h2>今日天氣<small>WEATHER</small></h2>
       <p class="meta">每小時自動更新</p>
@@ -147,6 +145,14 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <div id="filters"></div>
       <div id="newsList" class="rows"></div>
       <div id="newsMore" class="more"></div>
+    </section>
+    <section id="videoSection">
+      <h2>影音探索<small>VIDEO</small></h2>
+      <div id="videoPlayer"><button id="muteBadge" type="button">🔇 靜音中・點我開聲音</button></div>
+      <h3 id="videoTitle"></h3>
+      <p id="videoDesc"></p>
+      <p><a id="videoLink" target="_blank" rel="noopener noreferrer">在 YouTube 觀看 ↗</a></p>
+      <p class="meta">介紹影片靜音自動播放，點右上角開聲音看完整版。</p>
     </section>
     <section id="explore">
       <h2>文化探索<small>EXPLORE</small></h2>
