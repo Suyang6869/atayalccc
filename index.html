@@ -202,7 +202,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v3・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v4・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -453,7 +453,7 @@ loadWeather();setInterval(loadWeather,3600000);
 </script>
 <script>
 fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'rentalNotes'})})
-.then(r=>r.json()).then(d=>{if(d&&d.notes)document.querySelectorAll('.venueNote').forEach(el=>{el.textContent=d.notes[el.dataset.venue]||'';});}).catch(()=>{});
+.then(r=>r.json()).then(d=>{if(d&&d.data&&d.data.notes)document.querySelectorAll('.venueNote').forEach(el=>{el.textContent=d.data.notes[el.dataset.venue]||'';});}).catch(()=>{});
 </script>
 </body>
 </html>
