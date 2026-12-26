@@ -170,11 +170,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <h2>場地租借<small>RENTAL</small></h2>
       <div class="bubble" style="margin-bottom:18px">使用前 7 天提出申請<br><span class="yellow">核准後 3 天內匯款繳費</span></div>
       <div class="rows">
-        <article class="row" style="cursor:default"><div class="main"><h3>簡報室</h3><p class="meta" style="margin:0">可容納 40 人</p><p class="meta" id="briefNote" style="margin:4px 0 0;color:var(--red);font-weight:700"></p></div><div style="text-align:right"><b style="color:var(--red)">每時段 3,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
-        <article class="row" style="cursor:default"><div class="main"><h3>會議室</h3></div><div style="text-align:right"><b style="color:var(--red)">每時段 3,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
-        <article class="row" style="cursor:default"><div class="main"><h3>展覽室</h3></div><div style="text-align:right"><b style="color:var(--red)">每天 3,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
-        <article class="row" style="cursor:default"><div class="main"><h3>大廳</h3></div><div style="text-align:right"><b style="color:var(--red)">每天 3,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
-        <article class="row" style="cursor:default"><div class="main"><h3>室外廣場</h3></div><div style="text-align:right"><b style="color:var(--red)">每天 2,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>簡報室</h3><p class="meta" style="margin:0">可容納 40 人</p><p class="meta" class="meta venueNote" data-venue="簡報室" style="margin:4px 0 0;color:var(--red);font-weight:700"></p></div><div style="text-align:right"><b style="color:var(--red)">每時段 3,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>會議室</h3><p class="meta venueNote" data-venue="會議室" style="margin:4px 0 0;color:var(--red);font-weight:700"></p></div><div style="text-align:right"><b style="color:var(--red)">每時段 3,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>展覽室</h3><p class="meta venueNote" data-venue="展覽室" style="margin:4px 0 0;color:var(--red);font-weight:700"></p></div><div style="text-align:right"><b style="color:var(--red)">每天 3,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>大廳</h3><p class="meta venueNote" data-venue="大廳" style="margin:4px 0 0;color:var(--red);font-weight:700"></p></div><div style="text-align:right"><b style="color:var(--red)">每天 3,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>室外廣場</h3><p class="meta venueNote" data-venue="室外廣場" style="margin:4px 0 0;color:var(--red);font-weight:700"></p></div><div style="text-align:right"><b style="color:var(--red)">每天 2,000 元</b><br><span class="meta">含保證金 1,500</span></div></article>
       </div>
       <p class="meta">上午 8–12、下午 13–17 兩個時段，沒有晚上。申請流程：線上填寫 → 下載申請書列印用印 → 掃描 PDF 回傳或正本寄送 → 館方核准 → 匯款繳費。依宜蘭縣大同鄉公所場地使用管理自治條例辦理。</p>
       <a class="btn btnRed" style="display:flex;font-size:24px;min-height:64px" href="./rental.html">線上申請租借 →</a>
@@ -202,7 +202,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v2・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v3・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -452,8 +452,8 @@ async function loadWeather(){
 loadWeather();setInterval(loadWeather,3600000);
 </script>
 <script>
-fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'rentalNote'})})
-.then(r=>r.json()).then(d=>{if(d&&d.note)document.getElementById('briefNote').textContent=d.note;}).catch(()=>{});
+fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'rentalNotes'})})
+.then(r=>r.json()).then(d=>{if(d&&d.notes)document.querySelectorAll('.venueNote').forEach(el=>{el.textContent=d.notes[el.dataset.venue]||'';});}).catch(()=>{});
 </script>
 </body>
 </html>
