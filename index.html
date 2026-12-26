@@ -93,6 +93,15 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   .bigbtn{font-size:23px;padding:16px 6px}
   h2{font-size:28px}
 }
+.wx{display:grid;gap:12px}
+.wxcard{background:#fff;border:2px solid #e3ddcf;border-left:10px solid var(--green);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.wxcard h3{margin:0;font-size:24px;color:#222}
+.wxcard .sub{color:#777;font-size:15px}
+.wxcard .cond{color:#444;font-size:17px;margin-top:4px}
+.wxcard .temp{margin-left:auto;font-size:44px;font-weight:900;color:var(--green)}
+.wxcard a.cam{background:var(--green);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:12px 16px;white-space:nowrap}
+.wxcard.blue{border-left-color:#1e5a8c}.wxcard.blue .temp{color:#1e5a8c}.wxcard.blue a.cam{background:#1e5a8c}
+.wxcard.purple{border-left-color:#7a46a0}.wxcard.purple .temp{color:#7a46a0}.wxcard.purple a.cam{background:#7a46a0}
 </style>
 </head>
 <body>
@@ -127,6 +136,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <p id="videoDesc"></p>
       <p><a id="videoLink" target="_blank" rel="noopener noreferrer">在 YouTube 觀看 ↗</a></p>
       <p class="meta">介紹影片靜音自動播放，點右上角開聲音看完整版。</p>
+    </section>
+    <section id="weather">
+      <h2>今日天氣<small>WEATHER</small></h2>
+      <p class="meta">每小時自動更新</p>
+      <div class="wx" id="wxList"></div>
     </section>
     <section id="news">
       <h2>最新消息<small>NEWS</small></h2>
@@ -391,6 +405,25 @@ async function refreshCourseStatus(){
 setInterval(refreshCourseStatus,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCourseStatus();});
 load().finally(()=>setTimeout(countVisit,300));
+
+const WX=[{n:'泰雅生活館',s:'崙埤',lat:24.6806,lon:121.6074,c:''},
+{n:'太平山',s:'海拔約 1,950 公尺',lat:24.505,lon:121.53,c:'blue',cam:'https://www.forest.gov.tw/0010162'},
+{n:'思源啞口',s:'台7甲線・海拔約 1,948 公尺',lat:24.391,lon:121.352,c:'purple',cam:'https://www.twipcam.com/cam/t7a-46k-020'}];
+const WXCODE={0:'晴天',1:'大致晴朗',2:'多雲',3:'陰天',45:'有霧',48:'霧淞',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'雨',65:'大雨',71:'小雪',73:'雪',75:'大雪',80:'陣雨',81:'陣雨',82:'大陣雨',95:'雷雨'};
+async function loadWeather(){
+  const el=document.getElementById('wxList');if(!el)return;
+  el.innerHTML=WX.map((w,i)=>`<div class="wxcard ${w.c}"><div><h3>${w.n}</h3><div class="sub">${w.s}</div><div class="cond" id="wxc${i}">載入中…</div></div><div class="temp" id="wxt${i}">--°</div>${w.cam?`<a class="cam" href="${w.cam}" target="_blank" rel="noopener noreferrer">即時影像</a>`:''}</div>`).join('');
+  WX.forEach(async(w,i)=>{
+    try{
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lon}&current=temperature_2m,weather_code,wind_speed_10m&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FTaipei`);
+      const j=await r.json();const cur=j.current;
+      const hr=new Date().getHours();const rain=j.hourly&&j.hourly.precipitation_probability?j.hourly.precipitation_probability[hr]:null;
+      document.getElementById('wxt'+i).textContent=Math.round(cur.temperature_2m)+'°';
+      document.getElementById('wxc'+i).textContent=(WXCODE[cur.weather_code]||'天氣')+(rain!=null?`・降雨 ${rain}%`:'')+`・風速 ${Math.round(cur.wind_speed_10m)} km/h`;
+    }catch(e){document.getElementById('wxc'+i).textContent='暫時無法取得';}
+  });
+}
+loadWeather();setInterval(loadWeather,3600000);
 </script>
 </body>
 </html>
