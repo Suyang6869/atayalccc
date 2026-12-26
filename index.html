@@ -108,6 +108,13 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .wxcard h3{font-size:20px}.wxcard .sub{display:none}.wxcard .cond{font-size:16px;margin:0}
 .wxcard .temp{font-size:30px}.wxcard a.cam{padding:8px 12px;font-size:15px}
 #videoPlayer{max-width:640px}
+.dir-card{background:#fff;border:2px solid #e3ddcf;border-radius:24px;overflow:hidden;margin-bottom:16px}
+.dir-card h3{margin:0;padding:14px 20px;color:#fff;font-size:24px}
+.dir-card .body{padding:16px 20px;font-size:18px;line-height:1.7;color:#333}
+.dir-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.dir-links a{color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:12px 22px;font-size:18px}
+.mapwrap{border:3px solid var(--green);border-radius:24px;overflow:hidden;margin-bottom:16px}
+.mapwrap iframe{width:100%;height:320px;border:0;display:block}
 </style>
 </head>
 <body>
@@ -176,6 +183,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <h2>環境教育開課報名<small>COURSES</small></h2>
       <div id="courseList" class="rows"></div>
       <div id="courseMore" class="more"></div>
+    </section>
+<section id="directions">
+      <h2>如何來本館<small>DIRECTIONS</small></h2>
+      <div class="mapwrap"><iframe loading="lazy" title="泰雅生活館地圖" src="https://www.google.com/maps?q=宜蘭縣大同鄉崙埤村朝陽60號+泰雅生活館&output=embed"></iframe></div>
+      <div class="dir-card"><h3 style="background:var(--red)">自行開車</h3><div class="body">國道5號下宜蘭交流道 → 台7線往大同／太平山方向 → 崙埤村朝陽60號，館旁有停車場（含無障礙車位）。</div></div>
+      <div class="dir-card"><h3 style="background:#1e5a8c">大眾運輸</h3><div class="body">搭國光客運往大同鄉／太平山方向，於崙埤一帶下車步行即達。班次請點下面連結查詢，以客運公告為準。
+      <div class="dir-links">
+        <a style="background:var(--red)" href="https://www.kingbus.com.tw/page.html?seq=3" target="_blank" rel="noopener noreferrer">國光客運時刻表 ↗</a>
+        <a style="background:var(--green)" href="https://www.taiwanbus.tw" target="_blank" rel="noopener noreferrer">宜蘭轉運站 ↗</a>
+        <a style="background:var(--pink)" href="https://www.taiwanbus.tw" target="_blank" rel="noopener noreferrer">羅東轉運站 ↗</a>
+      </div></div></div>
     </section>
   </div>
 </main>
