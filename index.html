@@ -133,6 +133,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <a href="#courses">開課報名</a>
   <a href="#rental">場地租借</a>
   <a id="bookingNav" data-track="link" data-key="booking" target="_blank" rel="noopener noreferrer">線上預約 ↗</a>
+<a href="#" id="langBtn" style="background:#db2777;border-color:#fff">EN</a>
 </nav>
 <main>
   <section id="welcome">
@@ -217,7 +218,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v14・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v15・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -537,5 +538,17 @@ setTimeout(()=>{const b=document.getElementById('bookingBig'),v=document.getElem
 fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'rentalNotes'})})
 .then(r=>r.json()).then(d=>{if(d&&d.data&&d.data.notes)document.querySelectorAll('.venueNote').forEach(el=>{el.textContent=d.data.notes[el.dataset.venue]||'';});}).catch(()=>{});
 </script>
+
+<div id="google_translate_element" style="display:none"></div>
+<script>
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'zh-TW',includedLanguages:'en',autoDisplay:false},'google_translate_element');}
+document.getElementById('langBtn').onclick=e=>{e.preventDefault();
+  const en=document.cookie.includes('googtrans=/zh-TW/en');
+  document.cookie='googtrans='+(en?'/zh-TW/zh-TW':'/zh-TW/en')+';path=/';
+  location.reload();};
+if(document.cookie.includes('googtrans=/zh-TW/en'))document.getElementById('langBtn').textContent='中文';
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>.goog-te-banner-frame{display:none!important}body{top:0!important}</style>
 </body>
 </html>
