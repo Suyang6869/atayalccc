@@ -167,7 +167,7 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v24</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v25</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -291,6 +291,9 @@ function renderCal(){
     else if($('start').value&&$('end').value&&ds>$('start').value&&ds<$('end').value)cls+=' range';
     h+='<button type="button" class="'+cls+'" data-ds="'+ds+'" '+(st!=='open'?'disabled':'')+'>'+d+(tag?'<small>'+tag+'</small>':'')+'</button>';}
   $('calGrid').innerHTML=h;
+  const b=calBounds();
+  $('calPrev').disabled=calMonth<=b.minM;$('calPrev').style.opacity=calMonth<=b.minM?.35:1;
+  $('calNext').disabled=calMonth>=b.maxM;$('calNext').style.opacity=calMonth>=b.maxM?.35:1;
   document.querySelectorAll('.day.open').forEach(b=>b.onclick=()=>pickDay(b.dataset.ds));
   $('calHint').textContent=$('start').value?($('end').value?'已選 '+$('start').value+' 至 '+$('end').value:'開始 '+$('start').value+'，請點結束日期（同一天再點一次）'):'請點選開始日期';
 }
@@ -302,8 +305,11 @@ function pickDay(ds){
     $('end').value=ds;}
   renderCal();showFee();
 }
-$('calPrev').onclick=()=>{calMonth.setMonth(calMonth.getMonth()-1);renderCal();};
-$('calNext').onclick=()=>{calMonth.setMonth(calMonth.getMonth()+1);renderCal();};
+function calBounds(){const now=new Date();const minM=new Date(now.getFullYear(),now.getMonth(),1);
+  const maxD=new Date(now);maxD.setMonth(maxD.getMonth()+(calInfo.openMonths||2));
+  return{minM,maxM:new Date(maxD.getFullYear(),maxD.getMonth(),1)};}
+$('calPrev').onclick=()=>{const b=calBounds();if(calMonth>b.minM){calMonth.setMonth(calMonth.getMonth()-1);renderCal();}};
+$('calNext').onclick=()=>{const b=calBounds();if(calMonth<b.maxM){calMonth.setMonth(calMonth.getMonth()+1);renderCal();}};
 $('venue').addEventListener('change',loadCal);
 loadCal();
 
