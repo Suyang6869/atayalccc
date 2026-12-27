@@ -218,7 +218,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v15・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v16・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -549,6 +549,6 @@ document.getElementById('langBtn').onclick=e=>{e.preventDefault();
 if(document.cookie.includes('googtrans=/zh-TW/en'))document.getElementById('langBtn').textContent='中文';
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-<style>.goog-te-banner-frame{display:none!important}body{top:0!important}</style>
+<style>.goog-te-banner-frame,iframe.skiptranslate{display:none!important;visibility:hidden!important;height:0!important}body{top:0!important;position:static!important}.skiptranslate{display:none!important}</style>
 </body>
 </html>
