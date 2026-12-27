@@ -203,7 +203,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v11・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v12・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -437,15 +437,20 @@ const CWA_KEY='CWA-14F35A7A-5A48-46C0-B9DD-867B700C0C52'; /* 中央氣象署金�
 const WXICON=c=>c===0?'☀️':c<=2?'⛅':c===3?'☁️':c>=45&&c<=48?'🌫️':c>=71&&c<=77?'❄️':c>=95?'⛈️':'🌧️';
 const WXCODE={0:'晴天',1:'大致晴朗',2:'多雲',3:'陰天',45:'有霧',48:'霧淞',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'雨',65:'大雨',71:'小雪',73:'雪',75:'大雪',80:'陣雨',81:'陣雨',82:'大陣雨',95:'雷雨'};
 const WX_MORE=[
+{n:'松羅村',lat:24.665,lon:121.635},
+{n:'復興村',lat:24.625,lon:121.565},
+{n:'英士村',lat:24.645,lon:121.505},
+{n:'樂水村',lat:24.575,lon:121.495},
+{n:'太平村',lat:24.535,lon:121.545},
+{n:'寒溪村',lat:24.615,lon:121.665},
+{n:'茂安村',lat:24.455,lon:121.475},
+{n:'四季村',lat:24.425,lon:121.425},
+{n:'南山村',lat:24.415,lon:121.375},
+{n:'棲蘭',lat:24.575,lon:121.495},
+{n:'明池',lat:24.645,lon:121.465},
+{n:'清水地熱',lat:24.625,lon:121.635},
 {n:'太平山',lat:24.505,lon:121.53,cam:'https://www.forest.gov.tw/0010162'},
-{n:'思源啞口',lat:24.391,lon:121.352,cam:'https://www.twipcam.com/cam/t7a-46k-020'},
-{n:'崙埤村',lat:24.6806,lon:121.6074},{n:'松羅村',lat:24.665,lon:121.635},
-{n:'復興村',lat:24.625,lon:121.565},{n:'英士村',lat:24.645,lon:121.505},
-{n:'樂水村',lat:24.575,lon:121.495},{n:'太平村',lat:24.535,lon:121.545},
-{n:'寒溪村',lat:24.615,lon:121.665},{n:'茂安村',lat:24.455,lon:121.475},
-{n:'四季村',lat:24.425,lon:121.425},{n:'南山村',lat:24.415,lon:121.375},
-{n:'棲蘭',lat:24.575,lon:121.495},{n:'明池',lat:24.645,lon:121.465},
-{n:'清水地熱',lat:24.625,lon:121.635}];
+{n:'思源啞口',lat:24.391,lon:121.352,cam:'https://www.twipcam.com/cam/t7a-46k-020'}];
 async function wxFetch(places){
   const lats=places.map(w=>w.lat).join(','),lons=places.map(w=>w.lon).join(',');
   const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FTaipei`);
