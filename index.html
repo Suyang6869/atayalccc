@@ -202,7 +202,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v9・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v10・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -464,32 +464,32 @@ async function loadCWA(){
   const temps=get('溫度').Time.filter(t=>t.DataTime.slice(0,10)===now.toISOString().slice(0,10)||true).slice(0,8).map(t=>+t.ElementValue[0].Temperature);
   const icon={'01':'☀️','02':'⛅','03':'⛅','04':'☁️','05':'☁️','06':'☁️','07':'☁️'}[code]||(code>='15'&&code<='22'?'⛈️':code>='23'?'❄️':'🌧️');
   document.getElementById('wxMain').innerHTML=
-    `<div style="display:flex;align-items:center;gap:14px;margin-top:8px"><span style="font-size:56px">${icon}</span><span style="font-size:56px;font-weight:900">${temp}°</span><span style="font-size:24px;font-weight:700">${wx}</span></div>
-     <div style="margin-top:6px;font-size:17px">今日 ${Math.min(...temps)}°–${Math.max(...temps)}°・降雨機率 ${pop}%・${wdir} ${wind} m/s</div>
-     <div style="font-size:13px;opacity:.85;margin-top:4px">資料來源：中央氣象署大同鄉預報</div>`;
+    `<div style="display:flex;align-items:center;gap:14px;margin-top:8px"><span style="font-size:44px">${icon}</span><span style="font-size:48px;font-weight:900;color:#b91c1c">${temp}°</span><span style="font-size:24px;font-weight:700;color:#222">${wx}</span></div>
+     <div style="margin-top:4px;font-size:16px;color:#666">今日 ${Math.min(...temps)}°–${Math.max(...temps)}°・降雨機率 ${pop}%・${wdir} ${wind} m/s</div>
+     `;
   const wt=get('溫度').Time,ww=get('天氣現象').Time;
   let h='';const idx=Math.max(0,wt.findIndex(t=>new Date(t.DataTime)>now)-1);
   for(let k=0;k<5;k++){const t=wt[idx+k];if(!t)break;
     const w2=ww.find(x=>new Date(x.StartTime)<=new Date(t.DataTime)&&new Date(x.EndTime)>new Date(t.DataTime))||ww[0];
     const c2=w2.ElementValue[0].WeatherCode;
     const ic={'01':'☀️','02':'⛅','03':'⛅','04':'☁️','05':'☁️','06':'☁️','07':'☁️'}[c2]||'🌧️';
-    h+=`<div style="background:#fff;color:#333;border-radius:14px;padding:8px 12px;text-align:center;min-width:64px"><div style="font-size:14px;color:#888">${k===0?'現在':t.DataTime.slice(11,13)+'時'}</div><div style="font-size:26px">${ic}</div><b>${t.ElementValue[0].Temperature}°</b></div>`;}
+    h+=`<div style="background:#fdf8ec;color:#333;border:1px solid #e3ddcf;border-radius:14px;padding:6px 10px;text-align:center;min-width:64px"><div style="font-size:14px;color:#888">${k===0?'現在':t.DataTime.slice(11,13)+'時'}</div><div style="font-size:26px">${ic}</div><b>${t.ElementValue[0].Temperature}°</b></div>`;}
   document.getElementById('wxHours').innerHTML=h;
 }
 async function loadWeather(){
   const el=document.getElementById('wxList');if(!el)return;
-  el.innerHTML='<div style="background:#1e64aa;color:#fff;border-radius:24px;padding:20px"><h3 style="margin:0;font-size:24px">泰雅生活館（崙埤）</h3><div id="wxMain">載入中…</div><div id="wxHours" style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"></div></div>';
+  el.innerHTML='<div style="background:#fff;border:2px solid #e3ddcf;border-top:10px solid #b91c1c;border-radius:24px;padding:16px 20px"><h3 style="margin:0;font-size:22px;color:#14532d">泰雅生活館（崙埤）<span style="float:right;font-size:13px;color:#999;font-weight:400">中央氣象署</span></h3><div id="wxMain">載入中…</div><div id="wxHours" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"></div></div>';
   if(CWA_KEY){try{await loadCWA();return;}catch(e){}}
   try{
     const j=(await wxFetch([{lat:24.6806,lon:121.6074}]))[0];
     const cur=j.current,hr=new Date().getHours();
     const rain=j.hourly.precipitation_probability?j.hourly.precipitation_probability[hr]:null;
     document.getElementById('wxMain').innerHTML=
-      `<div style="display:flex;align-items:center;gap:14px;margin-top:8px"><span style="font-size:56px">${WXICON(cur.weather_code)}</span><span style="font-size:56px;font-weight:900">${Math.round(cur.temperature_2m)}°</span><span style="font-size:24px;font-weight:700">${WXCODE[cur.weather_code]||''}</span></div>
-       <div style="margin-top:6px;font-size:17px">今日 ${Math.round(j.daily.temperature_2m_min[0])}°–${Math.round(j.daily.temperature_2m_max[0])}°${rain!=null?'・降雨機率 '+rain+'%':''}・風速 ${Math.round(cur.wind_speed_10m)} km/h</div>`;
+      `<div style="display:flex;align-items:center;gap:14px;margin-top:8px"><span style="font-size:44px">${WXICON(cur.weather_code)}</span><span style="font-size:48px;font-weight:900;color:#b91c1c">${Math.round(cur.temperature_2m)}°</span><span style="font-size:24px;font-weight:700">${WXCODE[cur.weather_code]||''}</span></div>
+       <div style="margin-top:4px;font-size:16px;color:#666">今日 ${Math.round(j.daily.temperature_2m_min[0])}°–${Math.round(j.daily.temperature_2m_max[0])}°${rain!=null?'・降雨機率 '+rain+'%':''}・風速 ${Math.round(cur.wind_speed_10m)} km/h</div>`;
     let h='';
     for(let k=0;k<5;k++){const i2=Math.min(hr+k*2,23);
-      h+=`<div style="background:#fff;color:#333;border-radius:14px;padding:8px 12px;text-align:center;min-width:64px"><div style="font-size:14px;color:#888">${k===0?'現在':i2+'時'}</div><div style="font-size:26px">${WXICON(j.hourly.weather_code[i2])}</div><b>${Math.round(j.hourly.temperature_2m[i2])}°</b></div>`;}
+      h+=`<div style="background:#fdf8ec;color:#333;border:1px solid #e3ddcf;border-radius:14px;padding:6px 10px;text-align:center;min-width:64px"><div style="font-size:14px;color:#888">${k===0?'現在':i2+'時'}</div><div style="font-size:26px">${WXICON(j.hourly.weather_code[i2])}</div><b>${Math.round(j.hourly.temperature_2m[i2])}°</b></div>`;}
     document.getElementById('wxHours').innerHTML=h;
   }catch(e){document.getElementById('wxMain').textContent='暫時無法取得';}
 }
