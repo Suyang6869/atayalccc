@@ -144,7 +144,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     </section>
   <div class="bigrow">
     <a id="bookingBig" class="bigbtn" target="_blank" rel="noopener noreferrer">線上預約導覽<small>免費・中文導覽</small></a>
-    <a class="bigbtn ghost" href="#footerInfo">參觀資訊<small>時間・地址・電話</small></a>
+    <a class="bigbtn ghost" href="#visit">參觀資訊<small>時間・地址・電話</small></a>
   </div>
   <div id="loading" class="empty">載入網站資料中…</div>
   <div id="front" class="hidden">
@@ -198,12 +198,25 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       </div></div></div>
     </section>
   </div>
+    <section id="visit">
+      <h2>參觀資訊<small>VISIT</small></h2>
+      <div class="rows">
+        <article class="row" style="cursor:default"><div class="main"><h3>全票</h3><p class="meta">一般觀眾進場</p></div><b style="color:var(--red);font-size:24px">40 元</b></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>優待票</h3><p class="meta">著制服或持證之學生及軍警消人員</p></div><b style="color:var(--red);font-size:24px">20 元</b></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>團體票</h3><p class="meta">二十人以上之一般團體</p></div><b style="color:var(--red);font-size:24px">20 元</b></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>免費</h3><p class="meta">大同鄉民・六十五歲以上老人・身高未滿一百二十公分幼童・身心障礙者及其必要之陪伴者一人・持有低收入戶證明者</p></div><b style="color:var(--red);font-size:24px">—</b></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>開放時間</h3><p class="meta">週二至週日 08:00–17:00，週一休館</p></div></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>地址電話</h3><p class="meta">宜蘭縣大同鄉崙埤村朝陽60號・03-9802143</p></div></article>
+        <article class="row" style="cursor:default"><div class="main"><h3>停車</h3><p class="meta">館旁停車場，含無障礙車位</p></div></article>
+      </div>
+      <a id="bookingVisit" class="btn btnRed" style="display:flex;font-size:24px;min-height:64px;margin-top:14px" target="_blank" rel="noopener noreferrer">線上預約免費導覽 →</a>
+    </section>
 </main>
 <footer>
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v12・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v13・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -517,6 +530,7 @@ document.getElementById('wxMoreBtn').onclick=async()=>{
   }catch(e){WX_MORE.forEach((w,i)=>document.getElementById('wxmc'+i).textContent='暫時無法取得');}
 };
 loadWeather();setInterval(loadWeather,3600000);
+setTimeout(()=>{const b=document.getElementById('bookingBig'),v=document.getElementById('bookingVisit');if(b&&v&&b.href)v.href=b.href;},1500);
 </script>
 <script>
 fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'rentalNotes'})})
