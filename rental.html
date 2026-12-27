@@ -48,6 +48,18 @@ footer a{color:var(--mut)}
 .page img.bg{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page .f{position:absolute;font-size:13pt;line-height:1.35;white-space:pre-wrap;word-break:break-all}
 .page .cover{position:absolute;background:#dcf3f3}
+.cal{border:2px solid #e3ddcf;border-radius:18px;padding:14px;background:#fff}
+.calhead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px;color:var(--green)}
+.calhead button{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:6px 16px;font-weight:900}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;text-align:center}
+.calgrid .wd{font-weight:900;color:#888;padding:4px 0}
+.day{border:2px solid #e3ddcf;border-radius:12px;padding:8px 0;font-size:17px;background:#fff;cursor:pointer}
+.day small{display:block;font-size:12px}
+.day.off{background:#f0f0f0;color:#aaa;cursor:not-allowed}
+.day.closed{background:#fdecec;color:#b91c1c;cursor:not-allowed}
+.day.booked{background:#fff3e0;color:#b45309;cursor:not-allowed}
+.day.sel{background:var(--green);color:#fff;border-color:var(--green)}
+.day.range{background:#dcfce7}
 </style>
 </head>
 <body>
@@ -79,10 +91,11 @@ footer a{color:var(--mut)}
       <div><label>參加人數</label><input id="people" type="number" min="1" required></div>
       <div><label>借用設備</label><input id="equipment" placeholder="例：投影機、麥克風"></div>
     </div>
-    <div class="row2">
-      <div><label>使用日期（起）</label><input id="start" type="date" required></div>
-      <div><label>使用日期（迄）</label><input id="end" type="date" required></div>
-    </div>
+    <label>使用日期（點月曆選，起訖各點一次）</label>
+    <div class="cal"><div class="calhead"><button type="button" id="calPrev">‹ 上月</button><span id="calTitle"></span><button type="button" id="calNext">下月 ›</button></div>
+    <div class="calgrid" id="calGrid"></div>
+    <p id="calHint" style="margin:10px 0 0;font-weight:700;color:var(--green)">請點選開始日期</p></div>
+    <input id="start" type="hidden"><input id="end" type="hidden">
     <div id="sessionBox">
       <label>使用時段（可多選）</label>
       <div class="chips">
@@ -142,7 +155,7 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v22</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v23</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -182,7 +195,7 @@ document.querySelectorAll('[data-refund]').forEach(b=>b.onclick=()=>{
 });
 ['venue','start','end'].forEach(id=>$(id).addEventListener('change',showFee));
 const minDate=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
-$('start').min=minDate;$('end').min=minDate;$('start').value=minDate;$('end').value=minDate;showFee();
+showFee();
 
 const DIGITS=['零','壹','貳','參','肆','伍','陸','柒','捌','玖'];
 function chineseAmount(n){
@@ -241,6 +254,47 @@ async function api(action,payload){
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...payload})});
   const j=await r.json();if(!j.ok)throw new Error(j.error||'送出失敗');return j.data;
 }
+
+let calInfo={closedDates:[],openMonths:2,booked:[]},calMonth=new Date();calMonth.setDate(1);
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+async function loadCal(){if(API){try{calInfo=await api('rentalCalendar',{venue:$('venue').value});}catch(e){}}renderCal();}
+function dayState(ds,dt){
+  const today=new Date();today.setHours(0,0,0,0);
+  const min=new Date(today);min.setDate(min.getDate()+7);
+  const max=new Date(today);max.setMonth(max.getMonth()+(calInfo.openMonths||2));
+  if(dt<min||dt>max)return'off';
+  if(dt.getDay()===1||(calInfo.closedDates||[]).includes(ds))return'closed';
+  if((calInfo.booked||[]).some(b=>ds>=b.start&&ds<=b.end))return'booked';
+  return'open';
+}
+function renderCal(){
+  const y=calMonth.getFullYear(),m=calMonth.getMonth();
+  $('calTitle').textContent=y+' 年 '+(m+1)+' 月';
+  let h=['日','一','二','三','四','五','六'].map(w=>'<div class="wd">'+w+'</div>').join('');
+  const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=days;d++){const dt=new Date(y,m,d),ds=dstr(dt),st=dayState(ds,dt);
+    let cls='day '+st,tag=st==='closed'?'休館':st==='booked'?'已租':'';
+    if(ds===$('start').value||ds===$('end').value)cls+=' sel';
+    else if($('start').value&&$('end').value&&ds>$('start').value&&ds<$('end').value)cls+=' range';
+    h+='<button type="button" class="'+cls+'" data-ds="'+ds+'" '+(st!=='open'?'disabled':'')+'>'+d+(tag?'<small>'+tag+'</small>':'')+'</button>';}
+  $('calGrid').innerHTML=h;
+  document.querySelectorAll('.day.open').forEach(b=>b.onclick=()=>pickDay(b.dataset.ds));
+  $('calHint').textContent=$('start').value?($('end').value?'已選 '+$('start').value+' 至 '+$('end').value:'開始 '+$('start').value+'，請點結束日期（同一天再點一次）'):'請點選開始日期';
+}
+function pickDay(ds){
+  if(!$('start').value||($('start').value&&$('end').value)){$('start').value=ds;$('end').value='';}
+  else if(ds<$('start').value){$('start').value=ds;}
+  else{let cur=new Date($('start').value+'T00:00:00'),end=new Date(ds+'T00:00:00');
+    while(cur<=end){if(dayState(dstr(cur),cur)!=='open'){alert('所選期間包含休館或已租日期，請改選');return;}cur.setDate(cur.getDate()+1);}
+    $('end').value=ds;}
+  renderCal();showFee();
+}
+$('calPrev').onclick=()=>{calMonth.setMonth(calMonth.getMonth()-1);renderCal();};
+$('calNext').onclick=()=>{calMonth.setMonth(calMonth.getMonth()+1);renderCal();};
+$('venue').addEventListener('change',loadCal);
+loadCal();
+
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();
   const d={venue:$('venue').value,org:$('org').value.trim(),applicant:$('applicant').value.trim(),
@@ -249,7 +303,7 @@ $('form').addEventListener('submit',async e=>{
     start:$('start').value,end:$('end').value,sessions:SESSION_VENUES.includes($('venue').value)?sessions:[],
     refund,bank:$('bank').value.trim(),branch:$('branch').value.trim(),account:$('account').value.trim(),
     accountName:$('accountName').value.trim(),collector:$('collector').value.trim(),calc:calc()};
-  if(!d.calc.days){alert('結束日期不能早於開始日期');return;}
+  if(!d.start||!d.end){alert('請在月曆點選使用日期');return;} if(!d.calc.days){alert('結束日期不能早於開始日期');return;}
   if(refund==='代領'&&!d.collector){alert('請填寫代領員工姓名');return;}
   if(refund==='匯款'&&(!d.bank||!d.account||!d.accountName)){alert('請填寫退款銀行、帳號和戶名');return;}
   try{
