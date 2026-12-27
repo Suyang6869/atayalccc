@@ -202,7 +202,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v7・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v9・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -432,51 +432,85 @@ setInterval(refreshCourseStatus,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCourseStatus();});
 load().finally(()=>setTimeout(countVisit,300));
 
-const WX=[{n:'泰雅生活館',s:'崙埤',lat:24.6806,lon:121.6074,c:''},
-{n:'太平山',s:'海拔約 1,950 公尺',lat:24.505,lon:121.53,c:'blue',cam:'https://www.forest.gov.tw/0010162'},
-{n:'思源啞口',s:'台7甲線・海拔約 1,948 公尺',lat:24.391,lon:121.352,c:'purple',cam:'https://www.twipcam.com/cam/t7a-46k-020'}];
+const CWA_KEY='CWA-14F35A7A-5A48-46C0-B9DD-867B700C0C52'; /* 中央氣象署金鑰，申請後貼在引號裡，主卡自動改用官方預報 */
+const WXICON=c=>c===0?'☀️':c<=2?'⛅':c===3?'☁️':c>=45&&c<=48?'🌫️':c>=71&&c<=77?'❄️':c>=95?'⛈️':'🌧️';
 const WXCODE={0:'晴天',1:'大致晴朗',2:'多雲',3:'陰天',45:'有霧',48:'霧淞',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'雨',65:'大雨',71:'小雪',73:'雪',75:'大雪',80:'陣雨',81:'陣雨',82:'大陣雨',95:'雷雨'};
-async function loadWeather(){
-  const el=document.getElementById('wxList');if(!el)return;
-  el.innerHTML=WX.map((w,i)=>`<div class="wxcard ${w.c}"><div><h3>${w.n}</h3><div class="sub">${w.s}</div><div class="cond" id="wxc${i}">載入中…</div></div><div class="temp" id="wxt${i}">--°</div>${w.cam?`<a class="cam" href="${w.cam}" target="_blank" rel="noopener noreferrer">即時影像</a>`:''}</div>`).join('');
-  WX.forEach(async(w,i)=>{
-    try{
-      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lon}&current=temperature_2m,weather_code,wind_speed_10m&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FTaipei`);
-      const j=await r.json();const cur=j.current;
-      const hr=new Date().getHours();const rain=j.hourly&&j.hourly.precipitation_probability?j.hourly.precipitation_probability[hr]:null;
-      document.getElementById('wxt'+i).textContent=Math.round(cur.temperature_2m)+'°';
-      document.getElementById('wxc'+i).textContent=(WXCODE[cur.weather_code]||'天氣')+(rain!=null?`・降雨 ${rain}%`:'')+`・風速 ${Math.round(cur.wind_speed_10m)} km/h`;
-    }catch(e){document.getElementById('wxc'+i).textContent='暫時無法取得';}
-  });
-}
-loadWeather();setInterval(loadWeather,3600000);
 const WX_MORE=[
+{n:'太平山',lat:24.505,lon:121.53,cam:'https://www.forest.gov.tw/0010162'},
+{n:'思源啞口',lat:24.391,lon:121.352,cam:'https://www.twipcam.com/cam/t7a-46k-020'},
 {n:'崙埤村',lat:24.6806,lon:121.6074},{n:'松羅村',lat:24.665,lon:121.635},
 {n:'復興村',lat:24.625,lon:121.565},{n:'英士村',lat:24.645,lon:121.505},
 {n:'樂水村',lat:24.575,lon:121.495},{n:'太平村',lat:24.535,lon:121.545},
 {n:'寒溪村',lat:24.615,lon:121.665},{n:'茂安村',lat:24.455,lon:121.475},
 {n:'四季村',lat:24.425,lon:121.425},{n:'南山村',lat:24.415,lon:121.375},
-{n:'棲蘭',s:'大景點',lat:24.575,lon:121.495},{n:'明池',s:'大景點',lat:24.645,lon:121.465},
-{n:'清水地熱',s:'大景點',lat:24.625,lon:121.635}];
+{n:'棲蘭',lat:24.575,lon:121.495},{n:'明池',lat:24.645,lon:121.465},
+{n:'清水地熱',lat:24.625,lon:121.635}];
+async function wxFetch(places){
+  const lats=places.map(w=>w.lat).join(','),lons=places.map(w=>w.lon).join(',');
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=Asia%2FTaipei`);
+  const arr=await r.json();return Array.isArray(arr)?arr:[arr];
+}
+
+async function loadCWA(){
+  const r=await fetch(`https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-D0047-001?Authorization=${CWA_KEY}&format=JSON&LocationName=${encodeURIComponent('大同鄉')}`);
+  const j=await r.json();
+  const loc=j.records.Locations[0].Location[0];
+  const get=n=>loc.WeatherElement.find(e=>e.ElementName===n);
+  const now=new Date();
+  const pick=(e,key)=>{const t=e.Time.find(t=>new Date(t.DataTime||t.StartTime)<=now&&(!t.EndTime||new Date(t.EndTime)>now))||e.Time[0];return t.ElementValue[0][key];};
+  const temp=pick(get('溫度'),'Temperature'),wx=pick(get('天氣現象'),'Weather'),code=pick(get('天氣現象'),'WeatherCode');
+  const pop=pick(get('3小時降雨機率'),'ProbabilityOfPrecipitation');
+  const wind=pick(get('風速'),'WindSpeed'),wdir=pick(get('風向'),'WindDirection');
+  const temps=get('溫度').Time.filter(t=>t.DataTime.slice(0,10)===now.toISOString().slice(0,10)||true).slice(0,8).map(t=>+t.ElementValue[0].Temperature);
+  const icon={'01':'☀️','02':'⛅','03':'⛅','04':'☁️','05':'☁️','06':'☁️','07':'☁️'}[code]||(code>='15'&&code<='22'?'⛈️':code>='23'?'❄️':'🌧️');
+  document.getElementById('wxMain').innerHTML=
+    `<div style="display:flex;align-items:center;gap:14px;margin-top:8px"><span style="font-size:56px">${icon}</span><span style="font-size:56px;font-weight:900">${temp}°</span><span style="font-size:24px;font-weight:700">${wx}</span></div>
+     <div style="margin-top:6px;font-size:17px">今日 ${Math.min(...temps)}°–${Math.max(...temps)}°・降雨機率 ${pop}%・${wdir} ${wind} m/s</div>
+     <div style="font-size:13px;opacity:.85;margin-top:4px">資料來源：中央氣象署大同鄉預報</div>`;
+  const wt=get('溫度').Time,ww=get('天氣現象').Time;
+  let h='';const idx=Math.max(0,wt.findIndex(t=>new Date(t.DataTime)>now)-1);
+  for(let k=0;k<5;k++){const t=wt[idx+k];if(!t)break;
+    const w2=ww.find(x=>new Date(x.StartTime)<=new Date(t.DataTime)&&new Date(x.EndTime)>new Date(t.DataTime))||ww[0];
+    const c2=w2.ElementValue[0].WeatherCode;
+    const ic={'01':'☀️','02':'⛅','03':'⛅','04':'☁️','05':'☁️','06':'☁️','07':'☁️'}[c2]||'🌧️';
+    h+=`<div style="background:#fff;color:#333;border-radius:14px;padding:8px 12px;text-align:center;min-width:64px"><div style="font-size:14px;color:#888">${k===0?'現在':t.DataTime.slice(11,13)+'時'}</div><div style="font-size:26px">${ic}</div><b>${t.ElementValue[0].Temperature}°</b></div>`;}
+  document.getElementById('wxHours').innerHTML=h;
+}
+async function loadWeather(){
+  const el=document.getElementById('wxList');if(!el)return;
+  el.innerHTML='<div style="background:#1e64aa;color:#fff;border-radius:24px;padding:20px"><h3 style="margin:0;font-size:24px">泰雅生活館（崙埤）</h3><div id="wxMain">載入中…</div><div id="wxHours" style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"></div></div>';
+  if(CWA_KEY){try{await loadCWA();return;}catch(e){}}
+  try{
+    const j=(await wxFetch([{lat:24.6806,lon:121.6074}]))[0];
+    const cur=j.current,hr=new Date().getHours();
+    const rain=j.hourly.precipitation_probability?j.hourly.precipitation_probability[hr]:null;
+    document.getElementById('wxMain').innerHTML=
+      `<div style="display:flex;align-items:center;gap:14px;margin-top:8px"><span style="font-size:56px">${WXICON(cur.weather_code)}</span><span style="font-size:56px;font-weight:900">${Math.round(cur.temperature_2m)}°</span><span style="font-size:24px;font-weight:700">${WXCODE[cur.weather_code]||''}</span></div>
+       <div style="margin-top:6px;font-size:17px">今日 ${Math.round(j.daily.temperature_2m_min[0])}°–${Math.round(j.daily.temperature_2m_max[0])}°${rain!=null?'・降雨機率 '+rain+'%':''}・風速 ${Math.round(cur.wind_speed_10m)} km/h</div>`;
+    let h='';
+    for(let k=0;k<5;k++){const i2=Math.min(hr+k*2,23);
+      h+=`<div style="background:#fff;color:#333;border-radius:14px;padding:8px 12px;text-align:center;min-width:64px"><div style="font-size:14px;color:#888">${k===0?'現在':i2+'時'}</div><div style="font-size:26px">${WXICON(j.hourly.weather_code[i2])}</div><b>${Math.round(j.hourly.temperature_2m[i2])}°</b></div>`;}
+    document.getElementById('wxHours').innerHTML=h;
+  }catch(e){document.getElementById('wxMain').textContent='暫時無法取得';}
+}
 let wxMoreLoaded=false;
 document.getElementById('wxMoreBtn').onclick=async()=>{
   const box=document.getElementById('wxMore'),btn=document.getElementById('wxMoreBtn');
   const open=box.classList.toggle('hidden')===false;
   btn.textContent=open?'收起 ▴':'看十村與大景點天氣 ▾';
   if(!open||wxMoreLoaded)return;wxMoreLoaded=true;
-  box.innerHTML=WX_MORE.map((w,i)=>`<div class="wxcard"><div><h3>${w.n}</h3><div class="cond" id="wxmc${i}">載入中…</div></div><div class="temp" id="wxmt${i}">--°</div></div>`).join('');
+  box.innerHTML=WX_MORE.map((w,i)=>`<div class="wxcard"><div><h3><span id="wxmi${i}"></span> ${w.n}</h3><div class="cond" id="wxmc${i}">載入中…</div></div><div class="temp" id="wxmt${i}">--°</div>${w.cam?`<a class="cam" href="${w.cam}" target="_blank" rel="noopener noreferrer">即時影像</a>`:''}</div>`).join('');
   try{
-    const lats=WX_MORE.map(w=>w.lat).join(','),lons=WX_MORE.map(w=>w.lon).join(',');
-    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FTaipei`);
-    const arr=await r.json();const hr=new Date().getHours();
-    (Array.isArray(arr)?arr:[arr]).forEach((j,i)=>{
+    const arr=await wxFetch(WX_MORE);const hr=new Date().getHours();
+    arr.forEach((j,i)=>{
+      document.getElementById('wxmi'+i).textContent=WXICON(j.current.weather_code);
       document.getElementById('wxmt'+i).textContent=Math.round(j.current.temperature_2m)+'°';
-      const rain=j.hourly&&j.hourly.precipitation_probability?j.hourly.precipitation_probability[hr]:null;
-      document.getElementById('wxmc'+i).textContent=(WXCODE[j.current.weather_code]||'天氣')+(rain!=null?`・降雨 ${rain}%`:'');
+      const rain=j.hourly.precipitation_probability?j.hourly.precipitation_probability[hr]:null;
+      document.getElementById('wxmc'+i).textContent=(WXCODE[j.current.weather_code]||'')+`・${Math.round(j.daily.temperature_2m_min[0])}°–${Math.round(j.daily.temperature_2m_max[0])}°`+(rain!=null?'・降雨 '+rain+'%':'');
     });
   }catch(e){WX_MORE.forEach((w,i)=>document.getElementById('wxmc'+i).textContent='暫時無法取得');}
 };
-
+loadWeather();setInterval(loadWeather,3600000);
 </script>
 <script>
 fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'rentalNotes'})})
