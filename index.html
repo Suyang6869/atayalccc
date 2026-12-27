@@ -22,9 +22,9 @@ header small{letter-spacing:.18em;color:#ffdc78;font-weight:800}
 header h1{font-size:clamp(30px,5vw,48px);margin:6px 0;line-height:1.25}
 header p{margin:0;font-size:20px;font-weight:700}
 /* 固定選單 */
-nav{position:sticky;top:0;z-index:50;background:var(--green);display:flex;gap:8px;padding:10px max(3vw,12px);overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:50;background:var(--green);display:flex;flex-wrap:wrap;gap:8px;padding:10px max(3vw,12px)}
 nav::-webkit-scrollbar{display:none}
-nav a{color:#fff;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:10px 20px;font-weight:800;text-decoration:none;white-space:nowrap;min-height:52px;display:flex;align-items:center}
+nav a{flex:1 1 30%;justify-content:center;color:#fff;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:10px 20px;font-weight:800;text-decoration:none;white-space:nowrap;min-height:52px;display:flex;align-items:center}
 nav a:first-child{background:#fff;color:var(--green)}
 main{max-width:1120px;margin:auto;padding:22px 20px 50px}
 section{margin-bottom:40px;scroll-margin-top:84px}
@@ -34,7 +34,7 @@ h3{margin:0 0 8px;font-size:22px;line-height:1.45}
 .meta{color:var(--mut);font-size:16px}
 /* Q版小姐 */
 #welcome{display:flex;align-items:flex-end;gap:6px;margin-bottom:16px}
-.bubble{position:relative;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border-radius:32px;box-shadow:0 10px 24px rgba(20,83,45,.25);padding:22px 26px;font-size:22px;line-height:1.55;font-weight:800;flex:1}
+.bubble{position:relative;background:var(--pink);color:#fff;border-radius:32px;box-shadow:0 10px 24px rgba(219,39,119,.35);padding:22px 26px;font-size:22px;line-height:1.55;font-weight:800;flex:1}
 .bubble .yellow{color:#ffdc78}
 #welcome img{width:140px;max-width:28vw}
 .bigrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px}
@@ -43,8 +43,9 @@ h3{margin:0 0 8px;font-size:22px;line-height:1.45}
 .bigbtn small{display:block;font-size:16px;font-weight:400;color:#ffd9d9;margin-top:4px}
 .bigbtn.ghost{background:linear-gradient(180deg,#1a6b3c,var(--green));color:#fff;border:none}
 .bigbtn.ghost small{color:#ffe9b8}
+.bigbtn.ghost small{color:var(--mut)}
 /* 影音 */
-#videoPlayer{position:relative;aspect-ratio:16/9;background:#171717;border-radius:28px;overflow:hidden;max-width:860px;margin:0 auto;box-shadow:0 12px 28px rgba(0,0,0,.14)}
+#videoPlayer{position:relative;aspect-ratio:16/9;background:#171717;border-radius:28px;overflow:hidden}
 #videoPlayer iframe{width:100%;height:100%;border:0;display:block}
 #muteBadge{position:absolute;top:14px;right:14px;z-index:2;background:rgba(0,0,0,.8);min-height:52px}
 #videoTitle{margin-top:14px}
@@ -62,8 +63,7 @@ h3{margin:0 0 8px;font-size:22px;line-height:1.45}
 #filters button.secondary{border-width:3px}
 .more{margin-top:18px;text-align:center}
 .empty{padding:22px;background:#fff;border:2px dashed var(--line);border-radius:24px;color:var(--mut);text-align:center}
-#linkList{grid-template-columns:1fr}
-@media(min-width:680px){#linkList{grid-template-columns:repeat(2,1fr)}}
+#linkList{grid-template-columns:repeat(2,1fr)}
 .linkcard{text-decoration:none;color:inherit}
 .linkcard h3{color:var(--green)}
 footer{background:var(--green);color:#fff;text-align:center;padding:30px 20px;line-height:1.9;font-size:18px}
@@ -73,9 +73,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .body{white-space:pre-wrap;overflow-wrap:anywhere}
 .gallery{display:grid;gap:12px}
 .gallery img{width:100%;max-height:550px;object-fit:contain;border-radius:16px;background:#eee7dc}
-/* 場地租借提醒框 */
-#rental .bubble{background:#fff8eb;color:var(--ink);border:2px solid var(--line);border-left:10px solid var(--red);border-radius:20px;box-shadow:none;font-size:20px;padding:18px 22px}
-#rental .bubble .yellow{color:var(--red)}
+
 /* 條列大字版（最新消息／環教開課） */
 .rows{display:grid;gap:14px}
 .row{background:#fff;border:2px solid var(--line);border-radius:28px;padding:20px 22px;display:flex;gap:16px;align-items:center;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
@@ -95,24 +93,30 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   .bigbtn{font-size:23px;padding:16px 6px}
   h2{font-size:28px}
 }
-.wx{display:grid;gap:0;background:#fff;border:2px solid #e3ddcf;border-radius:20px;padding:8px 18px}
-.wxcard{background:#fff;border:none;border-radius:0;padding:10px 4px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:14px}
-.wxcard:last-child{border-bottom:none}
-.wxcard h3{margin:0;font-size:20px;color:#222}
-.wxcard .sub{display:none}
-.wxcard .cond{color:#444;font-size:16px;margin:0}
-.wxcard .temp{margin-left:auto;font-size:30px;font-weight:900;color:var(--green)}
-.wxcard a.cam{background:var(--green);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:8px 12px;font-size:15px;white-space:nowrap}
+.wx{display:grid;gap:12px}
+.wxcard{background:#fff;border:2px solid #e3ddcf;border-left:10px solid var(--green);border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.wxcard h3{margin:0;font-size:24px;color:#222}
+.wxcard .sub{color:#777;font-size:15px}
+.wxcard .cond{color:#444;font-size:17px;margin-top:4px}
+.wxcard .temp{margin-left:auto;font-size:44px;font-weight:900;color:var(--green)}
+.wxcard a.cam{background:var(--green);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:12px 16px;white-space:nowrap}
 .wxcard.blue{border-left-color:#1e5a8c}.wxcard.blue .temp{color:#1e5a8c}.wxcard.blue a.cam{background:#1e5a8c}
 .wxcard.purple{border-left-color:#7a46a0}.wxcard.purple .temp{color:#7a46a0}.wxcard.purple a.cam{background:#7a46a0}
+.wx{gap:0;background:#fff;border:2px solid #e3ddcf;border-radius:20px;padding:8px 18px}
+.wxcard{border:none;border-radius:0;padding:10px 4px;border-bottom:1px solid #eee}
+.wxcard:last-child{border-bottom:none}
+.wxcard h3{font-size:20px}.wxcard .sub{display:none}.wxcard .cond{font-size:16px;margin:0}
+.wxcard .temp{font-size:30px}.wxcard a.cam{padding:8px 12px;font-size:15px}
+#videoPlayer{max-width:640px}
 .dir-card{background:#fff;border:2px solid #e3ddcf;border-radius:24px;overflow:hidden;margin-bottom:16px}
 .dir-card h3{margin:0;padding:14px 20px;color:#fff;font-size:24px}
 .dir-card .body{padding:16px 20px;font-size:18px;line-height:1.7;color:#333}
 .dir-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 .dir-links a{color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:12px 22px;font-size:18px}
-.dir-links a[style*="var(--pink)"]{background:#334155!important}
 .mapwrap{border:3px solid var(--green);border-radius:24px;overflow:hidden;margin-bottom:16px}
 .mapwrap iframe{width:100%;height:320px;border:0;display:block}
+#linkList{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#linkList .card h3{font-size:19px}
 </style>
 </head>
 <body>
@@ -134,6 +138,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <div class="bubble">Lokah su！歡迎來到泰雅生活館<br>週二至週日 08:00–17:00 開放<br><span class="yellow">想預約免費館內導覽嗎？</span></div>
     <img src="./guide.png" alt="泰雅導覽小姐">
   </section>
+    <section id="weather">
+      
+      <div class="wx" id="wxList"></div><button id="wxMoreBtn" type="button" style="width:100%;margin-top:10px;padding:14px;border:2px solid #14532d;border-radius:999px;background:#fff;color:#14532d;font-weight:900;font-size:18px">看十村與大景點天氣 ▾</button><div class="wx hidden" id="wxMore" style="margin-top:10px"></div>
+    </section>
   <div class="bigrow">
     <a id="bookingBig" class="bigbtn" target="_blank" rel="noopener noreferrer">線上預約導覽<small>免費・中文導覽</small></a>
     <a class="bigbtn ghost" href="#footerInfo">參觀資訊<small>時間・地址・電話</small></a>
@@ -158,11 +166,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <h2>文化探索<small>EXPLORE</small></h2>
       <div id="linkList" class="grid"></div>
     </section>
-    <section id="courses">
-      <h2>環境教育開課報名<small>COURSES</small></h2>
-      <div id="courseList" class="rows"></div>
-      <div id="courseMore" class="more"></div>
-    </section>
+
     <section id="rental">
       <h2>場地租借<small>RENTAL</small></h2>
       <div class="bubble" style="margin-bottom:18px">使用前 7 天提出申請<br><span class="yellow">核准後 3 天內匯款繳費</span></div>
@@ -176,12 +180,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <p class="meta">上午 8–12、下午 13–17 兩個時段，沒有晚上。申請流程：線上填寫 → 下載申請書列印用印 → 掃描 PDF 回傳或正本寄送 → 館方核准 → 匯款繳費。依宜蘭縣大同鄉公所場地使用管理自治條例辦理。</p>
       <a class="btn btnRed" style="display:flex;font-size:24px;min-height:64px" href="./rental.html">線上申請租借 →</a>
     </section>
-    <section id="weather">
-      <h2>今日天氣<small>WEATHER</small></h2>
-      <p class="meta">每小時自動更新</p>
-      <div class="wx" id="wxList"></div><button id="wxMoreBtn" type="button" style="width:100%;margin-top:10px;padding:14px;border:2px solid #14532d;border-radius:999px;background:#fff;color:#14532d;font-weight:900;font-size:18px">看十村與大景點天氣 ▾</button><div class="wx hidden" id="wxMore" style="margin-top:10px"></div>
+    <section id="courses">
+      <h2>環境教育開課報名<small>COURSES</small></h2>
+      <div id="courseList" class="rows"></div>
+      <div id="courseMore" class="more"></div>
     </section>
-    <section id="directions">
+<section id="directions">
       <h2>如何來本館<small>DIRECTIONS</small></h2>
       <div style="position:relative;border:3px solid var(--green);border-radius:24px;overflow:hidden;margin-bottom:14px;background:#fff"><img src="./traffic-map.jpg" alt="泰雅生活館交通地圖" style="width:100%;display:block"><img src="./guide.png" alt="" style="position:absolute;right:18%;bottom:2%;width:20%;pointer-events:none"></div>
       <a class="bigbtn" style="margin-bottom:16px" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭縣大同鄉崙埤村朝陽60號+泰雅生活館" target="_blank" rel="noopener noreferrer">開啟 Google 地圖導航規劃<small>點我規劃路線到本館</small></a>
@@ -199,7 +203,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v11・2026-12-27</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v11・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -212,7 +216,7 @@ const API_URL='https://script.google.com/macros/s/AKfycbzistD-fjNZ0IUpnaYaIJh7zi
 $('adminLink').href=API_URL;
 let data=null,filter='全部',newsLimit=6,courseLimit=6;
 const cats=['全部','展覽','活動','館務','新聞','其他'];
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=v=>String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=v=>/^https?:\/\/[^\s]+$/i.test(v||'')?esc(v):'';
 const pic=p=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p||'')?p:'';
 const state=x=>x.liveStatus||'尚未同步報名狀態';
