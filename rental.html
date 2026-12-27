@@ -60,6 +60,18 @@ footer a{color:var(--mut)}
 .day.booked{background:#fff3e0;color:#b45309;cursor:not-allowed}
 .day.sel{background:var(--green);color:#fff;border-color:var(--green)}
 .day.range{background:#dcfce7}
+.cal{border:none;border-radius:24px;padding:18px;background:#f7f7f5}
+.calhead button{border:2px solid #ccc;background:#fff;color:#333;border-radius:14px;padding:8px 18px;font-size:18px}
+.calgrid{gap:8px}
+.calgrid .wd{color:#555}.calgrid .wd:first-child{color:#b91c1c}
+.day{border:none;border-radius:16px;padding:12px 0 10px;font-size:19px;background:#eef6ee;color:#222;font-weight:700;min-height:64px}
+.day small{font-size:13px;margin-top:2px}
+.day.off{background:#f0f0f0;color:#bbb;font-weight:400}
+.day.closed{background:#f0f0f0;color:#bbb;font-weight:400}
+.day.closed small{color:#b91c1c;font-weight:700}
+.day.booked{background:#fff3e0;color:#b45309}
+.day.sel{background:var(--green);color:#fff}
+.day.range{background:#bbf7d0}
 </style>
 </head>
 <body>
@@ -155,7 +167,7 @@ footer a{color:var(--mut)}
     <button class="bigbtn" id="successOkBtn" type="button">列印申請書（四張）</button>
   </div>
 </div>
-<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v23</span></footer>
+<footer>宜蘭縣大同鄉泰雅生活館｜週二至週日 08:00–17:00｜03-9802143<br><a href="./admin-rental.html">館員登入</a> <span style="color:#999">表單版 v24</span></footer>
 <div id="printArea"></div>
 <script src="./config-rental.js"></script>
 <script>
@@ -274,7 +286,7 @@ function renderCal(){
   const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
   for(let i=0;i<first;i++)h+='<div></div>';
   for(let d=1;d<=days;d++){const dt=new Date(y,m,d),ds=dstr(dt),st=dayState(ds,dt);
-    let cls='day '+st,tag=st==='closed'?'休館':st==='booked'?'已租':'';
+    let cls='day '+st,tag=st==='closed'?'休館':st==='booked'?'已租':st==='open'?'可選':'';
     if(ds===$('start').value||ds===$('end').value)cls+=' sel';
     else if($('start').value&&$('end').value&&ds>$('start').value&&ds<$('end').value)cls+=' range';
     h+='<button type="button" class="'+cls+'" data-ds="'+ds+'" '+(st!=='open'?'disabled':'')+'>'+d+(tag?'<small>'+tag+'</small>':'')+'</button>';}
