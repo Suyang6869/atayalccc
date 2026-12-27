@@ -145,7 +145,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <section id="weather">
       <h2>今日天氣<small>WEATHER</small></h2>
       <p class="meta">每小時自動更新</p>
-      <div class="wx" id="wxList"></div>
+      <div class="wx" id="wxList"></div><button id="wxMoreBtn" type="button" style="width:100%;margin-top:10px;padding:14px;border:2px solid #14532d;border-radius:999px;background:#fff;color:#14532d;font-weight:900;font-size:18px">看十村與大景點天氣 ▾</button><div class="wx hidden" id="wxMore" style="margin-top:10px"></div>
     </section>
     <section id="news">
       <h2>最新消息<small>NEWS</small></h2>
@@ -202,7 +202,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v6・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v7・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -450,6 +450,33 @@ async function loadWeather(){
   });
 }
 loadWeather();setInterval(loadWeather,3600000);
+const WX_MORE=[
+{n:'崙埤村',lat:24.6806,lon:121.6074},{n:'松羅村',lat:24.665,lon:121.635},
+{n:'復興村',lat:24.625,lon:121.565},{n:'英士村',lat:24.645,lon:121.505},
+{n:'樂水村',lat:24.575,lon:121.495},{n:'太平村',lat:24.535,lon:121.545},
+{n:'寒溪村',lat:24.615,lon:121.665},{n:'茂安村',lat:24.455,lon:121.475},
+{n:'四季村',lat:24.425,lon:121.425},{n:'南山村',lat:24.415,lon:121.375},
+{n:'棲蘭',s:'大景點',lat:24.575,lon:121.495},{n:'明池',s:'大景點',lat:24.645,lon:121.465},
+{n:'清水地熱',s:'大景點',lat:24.625,lon:121.635}];
+let wxMoreLoaded=false;
+document.getElementById('wxMoreBtn').onclick=async()=>{
+  const box=document.getElementById('wxMore'),btn=document.getElementById('wxMoreBtn');
+  const open=box.classList.toggle('hidden')===false;
+  btn.textContent=open?'收起 ▴':'看十村與大景點天氣 ▾';
+  if(!open||wxMoreLoaded)return;wxMoreLoaded=true;
+  box.innerHTML=WX_MORE.map((w,i)=>`<div class="wxcard"><div><h3>${w.n}</h3><div class="cond" id="wxmc${i}">載入中…</div></div><div class="temp" id="wxmt${i}">--°</div></div>`).join('');
+  try{
+    const lats=WX_MORE.map(w=>w.lat).join(','),lons=WX_MORE.map(w=>w.lon).join(',');
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FTaipei`);
+    const arr=await r.json();const hr=new Date().getHours();
+    (Array.isArray(arr)?arr:[arr]).forEach((j,i)=>{
+      document.getElementById('wxmt'+i).textContent=Math.round(j.current.temperature_2m)+'°';
+      const rain=j.hourly&&j.hourly.precipitation_probability?j.hourly.precipitation_probability[hr]:null;
+      document.getElementById('wxmc'+i).textContent=(WXCODE[j.current.weather_code]||'天氣')+(rain!=null?`・降雨 ${rain}%`:'');
+    });
+  }catch(e){WX_MORE.forEach((w,i)=>document.getElementById('wxmc'+i).textContent='暫時無法取得');}
+};
+
 </script>
 <script>
 fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'rentalNotes'})})
