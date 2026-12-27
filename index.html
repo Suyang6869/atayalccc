@@ -218,7 +218,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div id="footerInfo">宜蘭縣大同鄉泰雅生活館</div>
   <div id="visitCount" aria-live="polite">瀏覽統計載入中…</div>
   <a id="adminLink" target="_blank" rel="noopener noreferrer">館員登入</a>
-<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v16・2026-12-26</div>
+<div style="font-size:13px;opacity:.75;margin-top:6px">首頁版 v17・2026-12-26</div>
 </footer>
 <dialog id="modal">
   <div style="text-align:right"><button class="secondary" onclick="document.getElementById('modal').close()">關閉</button></div>
@@ -544,7 +544,11 @@ fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.str
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'zh-TW',includedLanguages:'en',autoDisplay:false},'google_translate_element');}
 document.getElementById('langBtn').onclick=e=>{e.preventDefault();
   const en=document.cookie.includes('googtrans=/zh-TW/en');
-  document.cookie='googtrans='+(en?'/zh-TW/zh-TW':'/zh-TW/en')+';path=/';
+  const host=location.hostname;
+  if(en){document.cookie='googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    document.cookie='googtrans=;path=/;domain='+host+';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    document.cookie='googtrans=;path=/;domain=.'+host+';expires=Thu, 01 Jan 1970 00:00:00 GMT';}
+  else document.cookie='googtrans=/zh-TW/en;path=/';
   location.reload();};
 if(document.cookie.includes('googtrans=/zh-TW/en'))document.getElementById('langBtn').textContent='中文';
 </script>
